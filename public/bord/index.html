@@ -18,22 +18,17 @@
 <link rel="stylesheet" href="start.css">
 </head>
 <body>
-<main class="install">
-  <div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Борд на екран iPhone</h1><p>Три кроки, усе безкоштовно й без App Store.</p></div>
-  <div class="body"><ol>
-    <li><b>Отримай ключ</b>Відкриється GitHub. У полі Repository access вибери Only select repositories і там bord-prodazhiv. Унизу натисни Generate token і скопіюй ключ.<a class="btn" href="https://github.com/settings/personal-access-tokens/new?name=Bord-iPhone&amp;description=%D0%91%D0%BE%D1%80%D0%B4%20%D0%BD%D0%B0%20iPhone%3A%20%D0%BB%D0%B8%D1%88%D0%B5%20%D1%81%D1%85%D0%BE%D0%B2%D0%B8%D1%89%D0%B5%20bord-prodazhiv&amp;target_name=MrFrocor&amp;expires_in=366&amp;contents=write">Отримати ключ</a></li>
-    <li><b>Додай на початковий екран</b>У Safari натисни «Поділитися» <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8.500 6.500 12 3l3.500 3.500M7.500 10H5.500v10.500h13V10h-2"/></svg>, прогорни список і вибери «На початковий екран», потім «Додати». Якщо кнопки не видно, вона під трьома крапками внизу.</li>
-    <li><b>Відкрий «Борд» з екрана</b>Там встав ключ. Після цього борд відкривається одразу, також без інтернету.</li>
-  </ol><p class="hint">Сторінка має бути відкрита саме в Safari.</p></div>
-</main>
 <main class="key">
-  <div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Встав ключ, щоб відкрити борд</h1><p>Це потрібно один раз.</p></div>
+  <div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Встав ключ, щоб відкрити борд</h1></div>
   <div class="body"><form id="f">
-    <div id="key-field"><label for="k">Ключ із GitHub</label><input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></div>
+    <div id="key-field"><label for="k">Ключ із GitHub</label><div class="row"><input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button type="button" id="paste" class="second">Вставити</button></div></div>
     <p id="bad" role="alert" hidden></p>
     <button id="go">Відкрити борд</button></form>
-    <p class="hint">Ще немає ключа? <a href="https://github.com/settings/personal-access-tokens/new?name=Bord-iPhone&amp;description=%D0%91%D0%BE%D1%80%D0%B4%20%D0%BD%D0%B0%20iPhone%3A%20%D0%BB%D0%B8%D1%88%D0%B5%20%D1%81%D1%85%D0%BE%D0%B2%D0%B8%D1%89%D0%B5%20bord-prodazhiv&amp;target_name=MrFrocor&amp;expires_in=366&amp;contents=write">Отримай його на GitHub</a>: у полі Repository access вибери Only select repositories і там bord-prodazhiv.</p>
-    <p class="hint">Ключ лежить тільки в цьому телефоні. Нікому його не надсилай, у чат теж.</p></div>
+    <p class="hint">Ключ лежить тільки в цьому телефоні. Нікому його не надсилай, у чат теж.</p>
+    <ol>
+      <li><b>Ще немає ключа?</b>Відкриється GitHub. У полі Repository access вибери Only select repositories і там bord-prodazhiv. Унизу натисни Generate token, скопіюй ключ і повернись сюди.<a class="btn" href="https://github.com/settings/personal-access-tokens/new?name=Bord-iPhone&amp;description=%D0%91%D0%BE%D1%80%D0%B4%20%D0%BD%D0%B0%20iPhone%3A%20%D0%BB%D0%B8%D1%88%D0%B5%20%D1%81%D1%85%D0%BE%D0%B2%D0%B8%D1%89%D0%B5%20bord-prodazhiv&amp;target_name=MrFrocor&amp;expires_in=366&amp;contents=write">Отримати ключ</a></li>
+      <li class="icon"><b>Хочеш іконку на екрані?</b>У Safari натисни «Поділитися» <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8.500 6.500 12 3l3.500 3.500M7.500 10H5.500v10.500h13V10h-2"/></svg>, далі «На початковий екран» і «Додати». Відкрий «Борд» з екрана і встав той самий ключ ще раз: iPhone зберігає дані іконки окремо від Safari.</li>
+    </ol></div>
 </main>
 <main class="safari"><div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Відкрий це посилання в Safari</h1><p>У цьому вікні борд не працює.</p></div></main>
 <script src="sync.js"></script>

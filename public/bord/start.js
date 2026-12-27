@@ -10,7 +10,7 @@
   /* Борд уже в телефоні: відкриваємо одразу. Якщо він двічі не запустився, забираємо сторінки ще раз. */
   const c = S.get('ver') && await caches.open('bord-app'), have = c && await c.match(S.HOME + 'app/ios.html');
   if (have && +(S.get('tries') || 0) < 2) return go();
-  show(ios && !home ? 'install' : 'key');
+  show('key'); $('.icon').hidden = !ios || home;
   const load = async force => {
     $('#go').disabled = true; $('#go').textContent = 'Завантажую борд…'; say('');
     if (force) S.set('ver', null);
@@ -18,6 +18,9 @@
     say(S.get('error') || 'Не вдалося завантажити борд. Спробуй ще раз.'); $('#go').disabled = false; $('#go').textContent = 'Спробувати ще раз';
   };
   if (S.linked()) { $('#key-field').hidden = true; load(true); }
+  $('#paste').addEventListener('click', async () => {
+    try { $('#k').value = (await navigator.clipboard.readText()).trim(); say(''); } catch { $('#k').focus(); say('Затисни палець на полі й вибери «Вставити».'); }
+  });
   $('#f').addEventListener('submit', async e => {
     e.preventDefault();
     if (S.linked()) return load(true);

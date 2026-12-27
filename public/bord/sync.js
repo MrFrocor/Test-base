@@ -90,7 +90,7 @@ window.Sync = (() => {
     window.Bord = {
       load: () => JSON.stringify(live()),
       put(p, b) { put(p, b == null ? null : JSON.parse(b)); clearTimeout(push); push = setTimeout(run, 6000); },
-      state: () => JSON.stringify({linked: linked(), synced: +get('synced') || 0, error: get('error') || '', dirty: !!get('dirty'), alarm: 0, web: +get('ver') || 0, notes: true}),
+      state: () => JSON.stringify({linked: linked(), synced: +get('synced') || 0, error: get('error') || '', dirty: !!get('dirty'), alarm: 0, web: +get('ver') || 0, notes: navigator.standalone !== false}),
       link: k => link(k).then(() => { window.bordLinked(''); run(); }, e => window.bordLinked(e.message)),
       unlink() { ['key', 'synced', 'error'].forEach(k => set(k, null)); },
       refresh: run, ready: () => set('tries', null), askNotes() {},

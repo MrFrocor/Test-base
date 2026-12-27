@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="uk" style="--ink: #17211d; --dark: #1f3a31; --soft: #e4e7e2; --wall: #e4e8e4; --eve: #343e4b; --bar: #e4e8e4;"><head>
+<meta charset="utf-8">
+<title>Вікна і двері у Львові з монтажем | Тепла рама</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/d-cyrillic-600.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="shryft/t-cyrillic-400.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Тепла рама",
+  phone: "067 000 00 00",
+  hours: "пн–сб 9:00–19:00",
+  address: "Львів і область",
+  links: { Instagram: "", Telegram: "", Viber: "" },   // порожні посилання не показуються
+  colors: { ink: "#17211d", dark: "#1f3a31", soft: "#e4e7e2", wall: "#e4e8e4", eve: "#343e4b", bar: "#e4e8e4" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,                           // false, коли сайт уже для справжнього клієнта
+  demoNote: "Зразок сайту. Назва, телефон, ціни, терміни й оплата частинами умовні, фото з Unsplash.",
+  demoWorks: "У зразку стоять фото з Unsplash, розміри й ціни умовні. На вашому сайті тут будуть ваші об'єкти.",
+
+  // те, що бачать Google і месенджери. Впишіть url (адресу сайту), коли він матиме домен
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/vikna/",
+    title: "Вікна і двері у Львові з монтажем | Тепла рама",
+    description: "Пластикові, розсувні та дерев'яні вікна, вхідні й міжкімнатні двері у Львові та області. Вікно від 6 500 грн з монтажем. Безкоштовний замір і калькулятор ціни.",
+    business: { street: "", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "09:00", closes: "19:00" }
+  },
+
+  // перший екран: той самий будинок удень і ввечері, для комп'ютера і для телефону
+  hero: { day: "foto/dim-den.webp", eve: "foto/dim-vechir.webp", dayPhone: "foto/dim-den-tel.webp", evePhone: "foto/dim-vechir-tel.webp" },
+  title: "Вікна і двері у Львові з монтажем під ключ",
+  lead: "Заміряємо, виготовимо, встановимо і вивеземо старі рами. Ціна в договорі остаточна.",
+  cta: "Записатися на замір",
+  ctaNote: "Замір безкоштовний",
+
+  servicesTitle: "Що ставимо",
+  // wide: true — широке фото; calc: true — картка веде до калькулятора вікна
+  services: [
+    { name: "Розсувні двері",    price: "від 28 000 грн", photo: "foto/rozsuvni.webp",     text: "Вихід на терасу або в сад без порога", wide: true },
+    { name: "Вхідні двері",      price: "від 12 500 грн", photo: "foto/vkhidni.webp",      text: "Утеплені, з двома замками" },
+    { name: "Міжкімнатні двері", price: "від 5 200 грн",  photo: "foto/mizhkimnatni.webp", text: "Полотно, коробка, фурнітура і монтаж" },
+    { name: "Панорамні вікна",   price: "від 9 000 грн/м²", photo: "foto/panoramni.webp",  text: "Скло від підлоги до стелі" },
+    { name: "Вікно у квартиру",  price: "від 6 500 грн",  photo: "foto/kvartyra.webp",     text: "Енергоощадний склопакет", calc: true },
+    { name: "Дерев'яні вікна",   price: "від 14 000 грн/м²", photo: "foto/derevyani.webp", text: "Клеєний дуб або сосна, фарбуємо в потрібний тон", wide: true }
+  ],
+
+  // підбір за кілька запитань. У відповіді: [текст, код, фото]
+  quizTitle: "Не знаєте, яке вікно обрати?",
+  quizLead: "Дайте відповідь на чотири запитання. Підкажемо склопакет і порахуємо ціну.",
+  quiz: {
+    what:  { q: "Куди потрібне вікно?", a: [["Квартира", "Для квартири", "foto/kvartyra.webp"], ["Будинок", "Для будинку", "foto/r1.webp"], ["Балкон або лоджія", "Для балкона", "foto/panoramni.webp"], ["Дача", "Для дачі", "foto/r4.webp"]] },
+    want:  { q: "Що для вас найважливіше?", a: [["Тепло взимку", 2], ["Тиша, вікна на дорогу", 3], ["Ціна і якість порівну", 1], ["Найменша ціна", 0]] },   // код — номер склопакета з packs
+    count: { q: "Скільки вікон міняєте?", a: [["Одне", 1], ["Два або три", 3], ["Чотири і більше", 5]] },
+    when:  { q: "Коли плануєте монтаж?", a: [["Якнайшвидше", ""], ["Протягом місяця", ""], ["Пізніше, ще триває ремонт", ""]] }
+  },
+
+  // склопакети. layers — шари знадвору всередину: скло ["g", мм, "e" = енергоощадне, "t" = триплекс], камера ["c", мм, "ar" = з аргоном]
+  // heat — опір теплопередачі скла, м²К/Вт; noise — на скільки дБ тихіше; m2 — ціна вікна за м²
+  packTitle: "Почуйте різницю між склопакетами",
+  packLead: "Оберіть склопакет і ввімкніть звук вулиці.",
+  packNote: "Числа для типових склопакетів, звук змодельовано. Тепло в м²·К/Вт: що більше число, то тепліше. Точні дані вашого вікна назвемо на замірі.",
+  packs: [
+    { name: "Базовий",  code: "4-16-4",           for: "Дача, холодний балкон",       heat: 0.32, noise: 29, m2: 3100, layers: [["g", 4], ["c", 16], ["g", 4]] },
+    { name: "Стандарт", code: "4-10-4-10-4i",     for: "Квартира на тихій вулиці",    heat: 0.6,  noise: 31, m2: 3800, layers: [["g", 4], ["c", 10], ["g", 4], ["c", 10], ["g", 4, "e"]] },
+    { name: "Теплий",   code: "4i-14Ar-4-14Ar-4i", for: "Будинок, північна сторона",  heat: 0.93, noise: 31, m2: 4700, layers: [["g", 4, "e"], ["c", 14, "ar"], ["g", 4], ["c", 14, "ar"], ["g", 4, "e"]] },
+    { name: "Тихий",    code: "6-10-4-10Ar-3.3.1i", for: "Вікна на дорогу або колію", heat: 0.67, noise: 40, m2: 5600, layers: [["g", 6], ["c", 10], ["g", 4], ["c", 10, "ar"], ["g", 7, "t"]] }
+  ],
+
+  calcTitle: "Порахуйте своє вікно",
+  calcLead: "Сума орієнтовна. Точну назвемо на замірі й запишемо в договір.",
+  calc: {
+    view: "foto/krayevyd.webp",
+    width: [60, 300, 180], height: [60, 240, 140],      // найменше, найбільше, на початку, см
+    part: 500, mount: 1500, least: 5000, pack: 1, parts: 5,     // за кожну додаткову стулку, монтаж, найменша ціна вікна, склопакет на початку (з нуля), на скільки платежів розбити оплату (0 = не показувати)
+    opens: [["Глуха", 0], ["Поворотна", 600], ["Поворотно-відкидна", 1100]],   // доплата за стулку
+    colors: [["Білий", "#f3f3f0", 0], ["Антрацит", "#3a4045", 0.25], ["Золотий дуб", "#a4652f", 0.25], ["Горіх", "#5a3726", 0.25]],   // назва, колір, націнка
+    extras: [["Підвіконня і відлив", 700, "ширина"], ["Укоси", 550, "периметр"], ["Москітна сітка", 600, "штука"]]
+  },
+
+  worksTitle: "Наші роботи",
+  works: [
+    { photo: "foto/r1.webp", name: "Кухня-їдальня в будинку", text: "Шість вікон у два ряди, антрацит", size: "13 м²", price: "77 500 грн" },
+    { photo: "foto/r2.webp", name: "Зала",                    text: "Вікно на всю стіну з розкладкою", size: "5,8 м²", price: "33 000 грн" },
+    { photo: "foto/r3.webp", name: "Вхід у будинок",          text: "Двостулкові двері зі скляними вставками", size: "4,2 м²", price: "41 000 грн", type: 1 },
+    { photo: "foto/r4.webp", name: "Старий будинок",          text: "Три стулки з розкладкою під оригінал", size: "3,6 м²", price: "21 300 грн" }
+  ],
+
+  stepsTitle: "Від дзвінка до нових вікон",
+  stepsPhoto: "foto/zamir.webp",
+  steps: [
+    ["Дзвінок",  "Передзвонюємо за 15 хвилин, питаємо, що міняємо, і домовляємося про час заміру."],
+    ["Замір",    "Приїжджаємо зі зразками профілю і рахуємо точну ціну на місці."],
+    ["Договір",  "Ціна в договорі не змінюється. Виготовляємо за 7–14 днів."],
+    ["Монтаж",   "За один день знімаємо старі рами, ставимо нові й вивозимо сміття."]
+  ],
+
+  reviewsTitle: "Відгуки",
+  reviews: [],   // { name:"", text:"" } — додавайте тільки справжні. Поки порожньо, розділу немає
+
+  faqTitle: "Про що питають до заміру",
+  faq: [
+    ["Чи можна ставити вікна взимку?", "Так. Використовуємо зимову піну, а кімната стоїть відкритою 30–60 хвилин на одне вікно."],
+    ["Який склопакет обрати?", "Для квартири зазвичай вистачає двокамерного з енергоощадним склом. Якщо вікно виходить на шумну вулицю, порадимо шумозахисний."],
+    ["Чому вікна пітніють?", "Найчастіше бракує провітрювання або підвіконня перекриває тепло від батареї. На замірі перевіримо обидві причини."],
+    ["Ви робите укоси й підвіконня?", "Так. На замірі порахуємо їх окремим рядком, щоб ви бачили ціну кожної роботи."],
+    ["Коли платити?", "Аванс після договору, решта після того, як ви прийняли роботу."]
+  ],
+
+  privacy: [   // показується за кнопкою «Як ми використовуємо дані» під формою; власник сайту має прочитати й підтвердити
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон, вибрану послугу, розрахунок, спосіб зв'язку і зручний час для дзвінка.",
+    "Дані потрібні, щоб передзвонити вам і домовитися про замір. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+
+  formTitle: "Запишіться на безкоштовний замір",
+  formLead: "Залиште номер, передзвонимо протягом 15 хвилин у робочий час.",
+  formPhoto: "foto/forma.webp",
+  formPick: "Що потрібно",
+  formTimes: ["Зранку", "Вдень", "Ввечері"],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  formDone: "Передзвонимо протягом 15 хвилин у робочий час і домовимося про замір."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/derevyani.webp":[1500,1250,800,"UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoUABEAPu1wsFIppiSiqAgBMB2JYwCdMy/BElvlnrQauvSlXYXV4+l+AAD8eEk4lcFPiNT4ZIHC5fu8JAURbVtttSoMIPvMIEU1mU3I2MDESVsyqOK9E/ZaApbu0IU2Usn7j7LsJgLvYHcrJB3LKrx4/Or1q2jndf5+msR3mEulAEbgYjpINgZp9eR9h+EhHpfgjeAAAAA="],"foto/dim-den-tel.webp":[1100,1379,900,"UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoUABkAPu1oqk+ppiOiKA1RMB2JYgC06BEYJ0W+HY2gO8hBWjTvYAAA/eO2pN1FX6vu9rTbGkmKCBfA7DtK8hBeUZCiIRIvwgAuWNlVOna69SbA3jWHdruwbjxNob6eqJKM5Vcob8eIIRuRlaYXK+OQZNdccWmQLbpWDS/lrtWUZ/fsqEZTNfjVlOl8mAAA"],"foto/dim-den.webp":[2400,1529,1440,"UklGRoQAAABXRUJQVlA4IHgAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQAALfXSFYETTMpgA4DREWv3x+CSunIw7soE1NadZI25HKyWEtbirqlgqWCFJoeZJOm8gV/1j24eym3eXxv0W2fiUGINhjKZ/1Nv1UReCcgxgP1KP7qpzxdzrNsQAAAA="],"foto/dim-vechir-tel.webp":[1100,1379,900,"UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoUABkAPu1osFAppaSiqAqpMB2JaACdL46qAAL+rX5tTeVzcTqNQICsQqcAAAD+zbHitWaCvW5Qi7dq2g3xULfzxmF+iJlQhUGHjsH0aGORMJIeDPEVz6OGIR6/qcuo5USZ+iUbMqXOH1Sx8XkqdZ3DU8nKoAEBTj55Rk8L5JIu8Ct8lnVPEZYM1jgZfEH/5Rfvkovl9xW0AAAA"],"foto/dim-vechir.webp":[2400,1529,1440,"UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JZAC7ACFrzf4FmHBhI+f74AD+5EFEeq4qhDpP2W6Q9BlClpMezc91yWqnGPkZYwFdziRrF/Zf2T7aJ8r+XzGSbl0kmYJywJBAqnntqddBQS6wVTyBOwPZkOGAAA=="],"foto/forma.webp":[1300,1625,800,"UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASoUABkAPu1grFAppSQisBgIATAdiUATpmM1/8A3AtdygqTrnxSiPZbESWRsNZdCxAD+jOmw0tRg1wlTnRvlUUaONCmuDb5l97q0RN0Gf0rTsoqZm/7q6g89TcTqQJI4O57O9FQLY/rZv5gnPP2cUbrAUsDgi/i5BqyjBaafSwatLadGwHhda+L1cLsYgPK/viTgxMQkvMGdXoPTOxhH3uWF0cRexzDmXIVb5EPdGM6cMmCgAAA="],"foto/krayevyd.webp":[1400,909,0,"UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JYwCdGuAAWacDZq8yCygvmAD+1z2DNa1Gr/wjsKpaGaXAd/IlPryaKg4NBh7hRzMw5mWyoszEZTxze25xDAls41XIVNCv8iZ/KAAA"],"foto/kvartyra.webp":[1000,1667,800,"UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASoUACEAPu1qrFCppaQjqqgBMB2JYwDI1A8lxDQpHQM5c+ApUcrntRppWZDN5AAA/qI+IwNxGDzalWJNfE6vXvLpLzFI6Bw9FKSsk4bhuPZY3ksAtmAWmNB9F5x8PwZitXGjpxsiRzYZctBAlui1nkNLtIYrVg4cZIeAsph3jcDaPGy1a6oz+tgaqLfp988gAAA="],"foto/mizhkimnatni.webp":[900,1500,800,"UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoUACEAPuVWqU2pJKQiNVgMASAciWMAxnwUPAakPKl0CuouZc6ELCZ639woAPyN9rJSloc18aCVS92SnV4FGfgJhLaTCLKhakUfDNbhbPYU/DeUCeIKkqkVRAbj34MdZ4GZ96RigWD1jw8ADXyAIe78dwAAAA=="],"foto/panoramni.webp":[1000,1667,800,"UklGRt4AAABXRUJQVlA4INIAAABQBgCdASoUACEAPu1srVEppaQipWzJMB2JZQDGvaxClsRUpnar4CLIwHKE5uTULwqDPfZeiBX1NHjlAAD7kZpwAhuIvJ+QhAryeD1d0EW8/bgTjVnfWRGkWfV5yMQ9gJFKoxfIppN9fWJ/01FlKBHw+sLXigCu8lb2XMs1ouiMtzNe1eIT/xe6d8z0DwpZWR8IsIRyH0oSrnNU8QPyxsrpmwcjS1ReMMGkhoe+K1oRKy4to8hQ63LnY9EdJbuuTqUD7IfoZA6eXMT47TO3nCGEAAA="],"foto/r1.webp":[1600,1067,800,"UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBWAAfMAMo01cQlAAP5mMzW/tmdZZbLtv7IwISuxSdPPg638aOfKl005jHB/rozB/tdaFC/GeoG0CivUKMe3lOwO/vHU/qVVpoqX5O3Dcpa65QDRFcAA"],"foto/r2.webp":[1100,1375,800,"UklGRowAAABXRUJQVlA4IIAAAAAQBQCdASoUABkAPu1qrlCppaQiqAqpMB2JZwDE2BF+R0Pho5DcNNK4gQ795Dv+JW4AAP6VdQ7eomKJ1bn74u9RDP8p9+21+qNJvPXjY+rI8c05BhORn8fRcQGBLYQfIfZNd12w3TF5Dxf+D1L1pvBLNBkYunl9hhmKjd4gHmWgAA=="],"foto/r3.webp":[1500,1125,800,"UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoUAA8APu1iqU2ppaQiMAgBMB2JZgC7FQAAZOC6z4yt4JpIETzFoAD9/Pc+NnoDDr0eD07XeoPuujMsz6V5ORVj8Vy8LPPDwX2WvpYQSY2MJH8uIkZKK+B6fD7mOfzRwrh4S5fXiuduxm/Sr9CMOMacOThT77v0KvPeemKOAAA="],"foto/r4.webp":[1500,1125,800,"UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQCdAB6Py6LvYIQHunVEAP1Q+aXX6BpGI+gJbnqoLnPYYTzOnLi/2VeJ0YoxVA1h8X1W6Osnj4RWirGcVfLSLFFrrgBol+x6F0jpEn4Xb8ktUoHXK50JQDXFaClOv5DAAA=="],"foto/rozsuvni.webp":[1500,1250,800,"UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoUABEAPu1ur1IppiQiqAgBMB2JYwCC5QR3eTeaRUVoWjI34Du+j+GGOyMAAP6we06B1zagGZpypsQ8tpytCjdmqaR1jjPvk4ull+t/gYP1fIfM5eBZyk9Kuwuw+yoDOnJUovU5Pr1CbPZ5EigIrNOPjBwNIuDEVTKkBjW1w0LtB4DwzwDyAA=="],"foto/vkhidni.webp":[900,1500,800,"UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoUACEAPu1sqk+ppiOiKrgMATAdiWkAAGBAH45jBm52cvNls8gL4LSKtTJZWAAA/uca7NoK6ehaA9K0NX2i5xiHZhAxaCF0X8PtPrmaF8G25oCDG4af+rrqt3w7oGhTilRBNN+pB08bhU9S0Ht70Wah+Uj0hw4fO1WpcoO1yum645gZtKc/mAAAAAA="],"foto/zamir.webp":[1200,1500,800,"UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUABkAPu1oqU+ppiOiKA1RMB2JQBYj0AAlvEVwr7RCH013AAD+7P0iTaykdMqbnfUaWX6f7q4XP8ClXZyPjMsVCDEJUd2S7UPbD2DmkfXXewiMC9LJFMholnE1vPevB72x4FCaFaKFyViAW4pxHCAAAAA="]},WORKS_SIZES=()=>'(max-width:760px) 82vw, 57vw';
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('dusk')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:75px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 "Fixel Text","Fixel zapas",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:"Fixel Display","Fixel zapas D",system-ui,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.5vw,88px);line-height:1;letter-spacing:-.03em}
+h2{font-size:clamp(33px,4.2vw,64px);line-height:1.04;letter-spacing:-.025em}
+h3,.h3{font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.012em}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.btn:active{opacity:.82}.ic:active,.chips label:active{opacity:.7}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8.4vw,128px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:4px;background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.w{background:#fff;color:var(--ink)}@media(hover:hover){.btn.w:hover{background:var(--soft)}}
+header{position:sticky;top:0;z-index:20;background:var(--page)}
+header .in{display:flex;align-items:center;gap:36px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:#fff;border-radius:4px}.skip:focus{top:10px}
+.logo{font:600 23px/1 "Fixel Display",sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:30px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}
+header .btn{min-height:46px;padding:0 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}
+form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:4px;background:#fff;color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:#b3261e;outline-color:#b3261e}
+.err{color:#b3261e;font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border-radius:4px;border:1px solid var(--field);cursor:pointer;font-size:16px;transition:background .2s,color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small button{padding:12px 0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+form .btn:disabled{opacity:.65;cursor:progress}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--soft);border-radius:4px;font-size:16px;line-height:1.4}
+.sum button{flex:none;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* підбір */
+.quiz{background:var(--soft)}
+.quiz .in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:36px 80px;align-items:start}
+.qh .lead{margin-top:20px;color:var(--mute);max-width:34ch}
+.qb{background:#fff;border-radius:4px;padding:clamp(22px,2.6vw,40px);outline:0;scroll-margin-top:92px}
+.qp{height:3px;background:var(--soft);border-radius:2px;overflow:hidden}.qp i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.qn{display:flex;align-items:center;gap:18px;min-height:44px;margin:12px 0 6px;color:var(--mute);font-size:15px}
+.qn button{padding:10px 0;border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;cursor:pointer}
+#q-t{font-size:clamp(24px,2.3vw,34px)}#q-o{margin-top:22px}
+.qf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qf button{padding:0;border:0;background:none;text-align:left;cursor:pointer;font-weight:600}
+.qf img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;transition:opacity .2s}.qf span{display:block;padding:10px 0 0;line-height:1.25}
+.qf .is img{outline:3px solid var(--ink);outline-offset:-3px}
+.qt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qt button{min-height:64px;padding:12px 18px;border:1px solid var(--field);border-radius:4px;background:#fff;text-align:left;line-height:1.25;cursor:pointer;transition:background .2s,color .2s}
+.qt .is{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(hover:hover){.qt button:hover{border-color:var(--ink)}.qf button:hover img{opacity:.86}}
+.qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 36px;align-items:center}
+.qr img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}.qr p.d{margin:18px 0 6px;font-size:clamp(34px,3.4vw,52px);line-height:1;letter-spacing:-.03em}.qs{color:var(--mute);font-size:15px;line-height:1.45}
+.rb{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn.o{background:none;color:inherit;border:1px solid currentColor}
+@media(hover:hover){.btn.o:hover{background:var(--ink);color:#fff}}
+/* розрахунок: кілька кімнат або вікон */
+.tl{font-weight:600;margin-bottom:8px}.parts{margin-top:10px;font-size:17px}
+.res .saved{border-top:1px solid var(--line);padding-top:14px;margin-top:-8px}.res .saved li{align-items:center;gap:12px;min-height:44px;justify-content:flex-start}.res .saved li span:first-child{margin-right:auto}
+.res .saved li span:last-of-type{color:var(--ink);flex:none;white-space:nowrap}.res .saved li{padding-block:4px}.saved button{flex:none;width:44px;height:44px;margin-right:-12px;border:0;background:none;display:grid;place-items:center;cursor:pointer}.saved em{flex:none;font-style:normal;font-size:14px;min-width:32px;text-align:right}
+.works figcaption{align-items:baseline}.works figcaption .fx{flex-basis:100%;color:var(--ink)}.works figcaption .link{margin:2px 0 0;min-height:44px}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:24px 0;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary h3{font-weight:500}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}
+.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 28px 0;color:var(--mute);max-width:62ch;font-size:18px}
+/* перегляд фото */
+#box{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;background:#141210;color:#fff}
+#box[open]{display:grid;grid-template-rows:1fr auto}
+#box::backdrop{background:#141210}
+#pryv{border:0;border-radius:4px;width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:#fff;color:var(--ink)}
+#pryv::backdrop{background:#141210b3}
+#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+#box img{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;width:100%;height:100%;object-fit:contain;min-height:0}
+.dbar{display:flex;align-items:center;gap:8px;padding:14px clamp(16px,4vw,40px) calc(14px + env(safe-area-inset-bottom,0px))}
+.dbar p{margin-right:auto;line-height:1.35}
+.ic{flex:none;width:48px;height:48px;border:1px solid currentColor;border-radius:4px;background:none;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+@media(hover:hover){.dbar .ic:hover{background:#fff;color:#141210}}
+.bar{display:none}.cost{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:1000px){.quiz .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+html{scroll-padding-top:59px}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.in{width:calc(100% - 40px)}
+header .in{height:60px;gap:16px}header .btn{display:none}.logo{font-size:21px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}.btn{width:100%}form{gap:18px}
+#times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chips label{justify-content:center;padding:6px 10px;min-height:50px;line-height:1.2;text-align:center}
+.faq summary{padding:20px 0}.faq details p{padding-right:20px;font-size:17px}
+.bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--page)}
+.js .bar{transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility .3s}.js .bar.on{transform:none;visibility:visible}
+.bar .btn{min-height:54px;padding:0 14px;font-size:16px;white-space:nowrap}.bar .call{background:var(--soft);color:var(--ink)}
+.bar.sum .call{display:none}.bar.sum .cost{display:grid;align-content:center;padding-right:8px;white-space:nowrap;line-height:1.15}
+.cost small{color:var(--mute);font-size:13px}.cost b{font:600 23px/1.1 "Fixel Display","Fixel zapas D",sans-serif;letter-spacing:-.02em}
+.band{padding-block:64px}
+.quiz .in{grid-template-columns:minmax(0,1fr);gap:24px}.qh .lead{margin-top:14px}.qb{margin-inline:-8px;padding:18px 16px 20px;scroll-margin-top:72px}.qf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.qf img{aspect-ratio:4/3}.qt{grid-template-columns:minmax(0,1fr);gap:8px}.qt button{min-height:54px}
+.qr{grid-template-columns:minmax(0,1fr);gap:18px}.qr img{aspect-ratio:16/10}.rb .btn{width:100%}#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chips#via label{padding-inline:6px}h2{font-size:clamp(30px,8.6vw,38px)}
+footer.foot{padding:44px 0 28px}footer.foot .in{display:grid;justify-items:start;gap:4px}footer.foot .logo{font-size:30px}footer.foot .tel{padding:10px 0}form small button{display:block;margin-top:2px}footer.foot #note{margin-top:14px}
+html:has(dialog[open]){overflow:hidden}
+}
+@media(max-height:500px) and (min-width:761px){html{scroll-padding-top:55px}header .in{height:56px}header .btn{min-height:44px}}
+@media(max-width:350px){.bar{padding-inline:14px;gap:8px}.bar .btn{padding:0 9px;font-size:15px}.cost b{font-size:21px}.row{gap:10px}form select{padding:0 36px 0 14px;font-size:17px;background-position:right 13px center}}
+@media(max-width:760px) and (max-height:430px){header{position:static}html{scroll-padding-top:0}.bar{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}.bar .btn{min-height:46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+:root{color-scheme:light;--page:#fff;--mute:#5d6963;--line:#d3d8d2;--field:#aab4ad;--btn:var(--dark);--onbtn:#fff;--btnh:#2c5145}
+.in{width:min(1560px,92.5%,100% - 2*env(safe-area-inset-left,0px) - 28px)}
+header,.hero{transition:background-color 1.4s,color 1.4s}
+header{background:var(--wall)}header .in{width:min(92.5%,100% - 2*env(safe-area-inset-left,0px) - 28px)}
+.eve.top header{background:var(--eve);color:#fff}
+.eve.top header .btn,.eve .hero .btn{background:#fff;color:var(--ink)}
+/* перший екран: сторінка продовжує стіну будинку */
+.hero{background:var(--wall);overflow:hidden}
+.eve .hero{background:var(--eve);color:#fff}
+.hero .in{width:min(92.5%,100% - 2*env(safe-area-inset-left,0px) - 28px);display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:28px 72px;align-items:end;padding-top:clamp(28px,3.4vw,56px)}
+.hero h1{max-width:11.5em;font-size:clamp(39px,5.3vw,92px)}
+.act{display:grid;gap:20px;justify-items:start;padding-bottom:6px}
+.act .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.house{position:relative;margin-top:14px}
+.house picture,.house img{display:block;width:100%}.house img{background:var(--b) 50%/cover}
+.house img{height:auto;aspect-ratio:2400/1529}
+.fade{position:relative;-webkit-mask-image:linear-gradient(transparent,#000 7%);mask-image:linear-gradient(transparent,#000 7%)}
+.house .e{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}.eve .house .e{opacity:1}
+.tod{position:absolute;z-index:2;right:3.65vw;top:max(2px,calc(5.6vw - 58px));display:flex;gap:4px;padding:4px;border-radius:4px;background:#17211d14;transition:background-color 1.4s}
+.eve .tod{background:#ffffff24}
+.tod label{position:relative;display:grid;place-items:center;min-height:44px;padding:0 18px;border-radius:3px;font-weight:600;font-size:16px;cursor:pointer;transition:background-color .3s,color .3s}
+.tod input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tod label:has(:checked){background:#fff;color:var(--ink)}.tod label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+/* послуги */
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 24px;margin-top:48px}
+.mos article{display:flex;flex-direction:column}
+.mos .wide{grid-column:span 2}
+.mos .ph{height:clamp(320px,38vw,620px);overflow:hidden;background:var(--soft)}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.mos article:hover img{transform:scale(1.025)}}
+.mos .cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 20px;padding-top:16px}
+.mos .cap span{font-weight:600;white-space:nowrap}
+.mos article:not(.wide) .cap{flex-direction:column}
+.mos p{color:var(--mute);margin-top:6px}
+.link{align-self:flex-start;text-align:left;margin-top:6px;padding:10px 0;border:0;background:none;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
+@media(hover:hover){.link:hover{text-decoration-thickness:2px}}
+/* склопакети */
+.pack{background:var(--dark);color:#fff;--mute:#b9c9c0;--line:#ffffff2e}
+.pack .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 88px;align-items:center}
+.pack .lead{margin-top:18px;color:var(--mute);max-width:40ch}
+.g3{height:clamp(300px,31vw,460px);perspective:1500px;display:grid;place-items:center;overflow:hidden}
+.g3>div{position:relative;width:min(62%,300px);height:78%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(-9deg) rotateY(-47deg)}
+.g3 i{--z:0px;--w:20px;position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:translateZ(var(--z));transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s;background:linear-gradient(118deg,#ffffff4d,#d6f0e41f 34%,#ffffff33 35%,#d6f0e414 58%);border:1px solid #ffffff8c}
+.g3 i::before{content:"";position:absolute;top:-1px;bottom:-1px;left:-1px;width:var(--w);transform-origin:0 0;transform:rotateY(90deg);background:linear-gradient(#bfe6d4,#7fb9a2);transition:width .7s}
+.g3 i::after{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:var(--w);transform-origin:0 0;transform:rotateX(-90deg);background:#cdeedd99;transition:height .7s}
+.g3 i.e{background:linear-gradient(118deg,#ffe3ad80,#ffcf8533 34%,#ffe9c266 35%,#ffcf8526 58%)}
+.g3 i.t::before{background:linear-gradient(90deg,#8fc7b0 44%,#fff 45% 55%,#8fc7b0 56%)}
+.g3 i.no{opacity:0}.g3 i b{display:none}
+.pv{display:grid;gap:18px}#g-cap{color:var(--mute);font-size:16px;line-height:1.45;min-height:4.4em}
+.snd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 24px;align-items:center;border-top:1px solid var(--line);padding-top:22px}
+.snd canvas{width:100%;height:48px}.snd p{grid-column:1/-1;color:var(--mute);font-size:16px;line-height:1.4;min-height:2.8em}
+.pk{display:grid;margin-top:30px;border-top:1px solid var(--line)}
+.pc{position:relative;display:grid;gap:7px;padding:17px 0 17px 40px;border-bottom:1px solid var(--line);cursor:pointer}
+.pc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pc::before{content:"";box-sizing:border-box;position:absolute;left:0;top:21px;width:22px;height:22px;border-radius:50%;border:2px solid #ffffff80;transition:border-width .2s,border-color .2s}
+.pc:has(:checked)::before{border-color:#fff;border-width:7px}.pc:has(:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.pc .h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;white-space:nowrap}.pc .h .d{font-size:clamp(23px,1.9vw,28px);line-height:1.1;letter-spacing:-.015em}.pc .h span{font-weight:600;font-size:16px}
+.pc .f{color:var(--mute);font-size:16px;line-height:1.35}
+.pc .m{display:none;grid-template-columns:52px minmax(0,1fr) 58px;gap:12px;align-items:center;font-size:15px;line-height:1.3}.pc .m span:last-child{text-align:right;white-space:nowrap}
+.pc:has(:checked) .m{display:grid}
+.pc .m i{height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--v),#ffffff33 var(--v))}
+.pnote{margin-top:18px;color:var(--mute);font-size:15px;line-height:1.45}
+/* розрахунок */
+.calc{background:var(--soft);--line:#c3cac3}
+.calc .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px 96px;align-items:center}
+.win{width:100%;height:auto;aspect-ratio:640/560;overflow:visible}
+.win text{font:500 17px "Fixel Text",sans-serif;fill:var(--mute)}
+.wv{display:grid;justify-items:center}.wv .btn{margin-top:-14px}.wv .btn{min-height:48px;width:auto;padding:0 22px;font-size:16px}
+#c-op{display:grid;gap:8px}.os{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center;gap:12px}.calc #c-op .os.os{display:grid;color:inherit;min-height:0;padding:0;border:0;background:none;justify-content:normal;text-align:left}.os select{width:100%;min-height:48px;padding:0 40px 0 16px;border:1px solid #fff;border-radius:4px;appearance:none;-webkit-appearance:none;color:var(--ink);font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23333' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.calc .lead{color:var(--mute);margin-top:18px;max-width:42ch}
+.ctl{display:grid;gap:26px;margin-top:36px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.row b{font:600 clamp(22px,1.8vw,28px)/1 "Fixel Display",sans-serif}.row label{font-weight:600;font-size:15px}
+.calc input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:none;cursor:grab}
+.calc input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--dark) var(--p),#b3bcb4 var(--p))}
+.calc input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--dark) var(--p),#b3bcb4 var(--p))}
+.calc input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-12.5px;border-radius:50%;background:var(--dark);border:0}
+.calc input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--dark);border:0}
+.calc .chips label{background:#fff;border-color:#fff}.calc .chips label:has(:checked){background:var(--dark);border-color:var(--dark)}
+.calc .chips i{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 1px #0003;margin-left:-6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px}
+.res{border-top:1px solid var(--line);padding-top:24px;margin-top:4px}
+.res .tot{font-size:clamp(44px,4.8vw,78px);line-height:1;letter-spacing:-.035em}
+.res ul{list-style:none;margin:18px 0 26px;padding:0;color:var(--mute);font-size:16px;display:grid;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:20px}.res li span:last-child{flex:none;white-space:nowrap}
+/* роботи: стрічка */
+.wh{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:44px}.wh p{color:var(--mute);margin-top:14px}
+.wh .nv{display:flex;gap:8px}@media(hover:hover){.wh .ic:hover{background:var(--dark);color:#fff}}
+.works{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-inline:max(3.75%,calc((100% - 1560px)/2),env(safe-area-inset-left,0px) + 14px);scroll-padding-inline:max(3.75vw,calc((100vw - 1560px)/2))}
+.works::-webkit-scrollbar{display:none}
+.works figure{flex:none;margin:0;scroll-snap-align:start}
+.works button:not(.link){display:block;padding:0;border:0;background:var(--soft);cursor:zoom-in}
+.works img{height:clamp(320px,38vw,600px);width:auto;max-width:none}
+.works figcaption{display:flex;flex-wrap:wrap;gap:2px 14px;padding-top:14px;line-height:1.4}.works figcaption span{color:var(--mute)}
+/* етапи */
+.how{background:var(--dark);color:#fff}
+.how .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px 96px;align-items:center}
+.how img{width:100%;aspect-ratio:4/5;object-fit:cover;order:2}
+.how ol{list-style:none;margin:48px 0 0;padding:0}
+.how li{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid #ffffff38}
+.how li p{color:#d2ddd6;font-size:18px}.how li h3{font-size:clamp(26px,2.5vw,38px)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:48px;margin-top:48px}
+.rev blockquote{margin:0;font-size:20px}.rev footer{margin-top:16px;font-weight:600}
+.faqs{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr);gap:36px 72px;align-items:start}
+/* заявка */
+.ask{background:var(--soft);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.ask>img{width:100%;height:100%;min-height:720px;object-fit:cover}
+.ask>div{padding:clamp(56px,7vw,112px) max(3.75vw,calc((100vw - 1560px)/2)) clamp(56px,7vw,112px) clamp(32px,6vw,104px);align-self:center}
+.ask h2{font-size:clamp(33px,3.7vw,56px)}
+.ask .lead{margin:18px 0 0;color:var(--mute);max-width:44ch}
+.ask .or{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin:0 0 26px}.ask .or span{white-space:nowrap}.ask .or a{display:inline-block;padding:11px 0;font-weight:600;white-space:nowrap}
+.ask form .chips label{background:#fff}.ask form .chips label:has(:checked){background:var(--dark);border-color:var(--dark)}
+.ask .sum{background:#fff}
+.foot{padding:56px 0 44px}
+.foot .in{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline}
+.foot .logo{font-size:clamp(30px,3vw,44px)}.foot #links{display:flex;gap:22px}.foot #links:empty{display:none}
+.foot #note{flex-basis:100%;color:var(--mute);font-size:15px;margin-top:18px}
+@media(max-width:1000px){
+.calc .in,.how .in,.faqs,.ask,.pack .in{grid-template-columns:minmax(0,1fr)}
+.how img{order:0;aspect-ratio:4/3}
+.calc .in{gap:0}.calc .in>div:last-child{display:contents}.calc h2{order:1}.calc .lead{order:2}.calc .in>div:first-child{order:3;margin-top:24px}.ctl{order:4;margin-top:8px}
+.ask>img{min-height:0;aspect-ratio:4/3;order:2}.ask>div{padding-inline:max(3.75vw,env(safe-area-inset-left,0px) + 14px)}
+.mos{grid-template-columns:1fr 1fr}.mos .ph{height:58vw}.mos article:not(.wide) .ph{height:72vw}
+}
+@media(max-width:760px){
+.in,header .in,.hero .in{width:calc(100% - 40px)}
+.hero .in{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:22px}
+.hero h1{font-size:clamp(30px,8.6vw,42px)}
+.act{gap:16px;padding:0}.act .go{width:100%}.act .go span{display:none}
+.house{margin-top:0;display:grid}
+.house img{aspect-ratio:1220/1529;height:min(118vw,520px);object-fit:cover;object-position:60% 62%}
+.tod{position:relative;right:auto;top:auto;justify-self:start;margin:16px 0 -12px 20px}
+.tod label{min-height:44px}
+.mos{gap:32px 14px;margin-top:28px}.mos .ph{height:88vw}.mos article:not(.wide) .ph{height:74vw}
+.mos .cap{padding-top:12px;flex-direction:column}.mos p{font-size:16px}.mos h3{font-size:21px}
+.mos .wide h3{font-size:25px}
+.link{font-size:16px}
+.win{margin-inline:-6px;width:calc(100% + 12px)}.win text{font-size:25px}
+.pair{grid-template-columns:minmax(0,1fr);gap:10px}
+.pack .in{gap:28px}.pack .in>div:last-child{order:-1}.pack .in,.pack .in>div:last-child{align-items:start}.g3{height:270px}.g3>div{width:200px;height:190px}#g-cap{min-height:0}.snd{grid-template-columns:minmax(0,1fr)}.wv .btn{margin-bottom:4px}
+#c-p{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#c-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#c-c,#c-x{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#c-c label{justify-content:flex-start;text-align:left;padding-left:20px}#c-x label:first-child{grid-column:1/-1}
+.how{padding-top:0}.how img{width:calc(100% + 40px);max-width:none;margin-inline:-20px}
+.res .tot{font-size:clamp(44px,13vw,60px)}
+.wh{margin-bottom:26px}.wh .nv{display:none}
+.works{gap:14px;padding-inline:20px;scroll-padding-inline:20px;scroll-snap-type:x mandatory}
+.works figure{width:82vw}.works img{height:104vw;width:100%;object-fit:cover}.works button:not(.link){width:100%}
+.how li{grid-template-columns:minmax(0,1fr);padding:20px 0}.how li p{font-size:17px}.how ol{margin-top:30px}
+.ask>div{padding:44px 20px 56px}
+}
+
+@media(max-width:350px){.os{grid-template-columns:64px minmax(0,1fr);gap:8px}.os select{padding:0 30px 0 12px;font-size:15px;background-position:right 10px center}}
+@media(max-width:760px){.house img{background-image:var(--bt)}}
+/* шрифт Fixel, MacPaw, вільна ліцензія OFL */
+@font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-latin-500.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
+@font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-cyrillic-500.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-extra-500.woff2) format("woff2");unicode-range:U+20B4,U+2248}
+@font-face{font-family:"Fixel Display";font-weight:600;font-display:swap;src:url(shryft/d-latin-600.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
+@font-face{font-family:"Fixel Display";font-weight:600;font-display:swap;src:url(shryft/d-cyrillic-600.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:"Fixel Display";font-weight:600;font-display:swap;src:url(shryft/d-extra-600.woff2) format("woff2");unicode-range:U+20B4,U+2248}
+@font-face{font-family:"Fixel Text";font-weight:400;font-display:swap;src:url(shryft/t-latin-400.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
+@font-face{font-family:"Fixel Text";font-weight:400;font-display:swap;src:url(shryft/t-cyrillic-400.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:"Fixel Text";font-weight:400;font-display:swap;src:url(shryft/t-extra-400.woff2) format("woff2");unicode-range:U+20B4,U+2248}
+@font-face{font-family:"Fixel Text";font-weight:600;font-display:swap;src:url(shryft/t-latin-600.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
+@font-face{font-family:"Fixel Text";font-weight:600;font-display:swap;src:url(shryft/t-cyrillic-600.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
+@font-face{font-family:"Fixel Text";font-weight:600;font-display:swap;src:url(shryft/t-extra-600.woff2) format("woff2");unicode-range:U+20B4,U+2248}
+@font-face{font-family:"Fixel zapas";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:101.9%;ascent-override:88.3%;descent-override:18.6%;line-gap-override:0%}
+@font-face{font-family:"Fixel zapas D";font-weight:500 600;src:local("Arial Bold"),local("Liberation Sans Bold"),local("Roboto Bold");size-adjust:100.2%;ascent-override:89.8%;descent-override:19.0%;line-gap-override:0%}
+</style>
+
+<meta name="description" content="Пластикові, розсувні та дерев'яні вікна, вхідні й міжкімнатні двері у Львові та області. Вікно від 6 500 грн з монтажем. Безкоштовний замір і калькулятор ціни."><meta name="theme-color" content="#e4e8e4"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Тепла рама"><meta property="og:title" content="Вікна і двері у Львові з монтажем | Тепла рама"><meta property="og:description" content="Пластикові, розсувні та дерев'яні вікна, вхідні й міжкімнатні двері у Львові та області. Вікно від 6 500 грн з монтажем. Безкоштовний замір і калькулятор ціни."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Тепла рама","description":"Пластикові, розсувні та дерев'яні вікна, вхідні й міжкімнатні двері у Львові та області. Вікно від 6 500 грн з монтажем. Безкоштовний замір і калькулятор ціни.","telephone":"+380670000000","address":{"@type":"PostalAddress","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"19:00"}],"url":"https://mrfrocor.github.io/Test-base/vikna/","image":"https://mrfrocor.github.io/Test-base/vikna/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/vikna/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/vikna/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/vikna/"></head>
+<body>
+<a class="skip" href="#vikna">До змісту</a>
+<header><div class="in"><a class="logo" href="#top" data-t="name">Тепла рама</a>
+<nav aria-label="Розділи"><a href="#vikna">Вікна й двері</a><a href="#pidbir">Підбір</a><a href="#rozrakhunok">Калькулятор</a><a href="#roboty">Роботи</a><a href="#pytannia">Питання</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a></div></header>
+<main id="top">
+<section class="hero" id="hero"><div class="in"><h1 data-t="title">Вікна і&nbsp;двері у&nbsp;Львові з&nbsp;монтажем під ключ</h1>
+<div class="act"><p class="lead" data-t="lead">Заміряємо, виготовимо, встановимо і&nbsp;вивеземо старі рами. Ціна в&nbsp;договорі остаточна.</p><div class="go"><a class="btn" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a><span data-t="ctaNote">Замір безкоштовний</span></div></div></div>
+<div class="house"><div class="tod" role="radiogroup" aria-label="Час доби на фото"><label><input type="radio" name="tod" id="tod-day" value="day" checked="">День</label><label><input type="radio" name="tod" id="tod-eve" value="eve">Вечір</label></div>
+<div class="fade"><picture><source media="(max-width:760px)" id="h-day-s" srcset="foto/dim-den-tel-900.webp 900w, foto/dim-den-tel.webp 1100w" sizes="(min-resolution:2.5dppx) 68vw, 100vw"><img id="h-day" alt="Будинок із розсувними дверима на терасу" width="2400" height="1529" fetchpriority="high" srcset="foto/dim-den-1440.webp 1440w, foto/dim-den.webp 2400w" sizes="100vw" src="foto/dim-den.webp" style="--b:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQAALfXSFYETTMpgA4DREWv3x+CSunIw7soE1NadZI25HKyWEtbirqlgqWCFJoeZJOm8gV/1j24eym3eXxv0W2fiUGINhjKZ/1Nv1UReCcgxgP1KP7qpzxdzrNsQAAAA=);--bt:url(data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAACQBACdASoUABkAPu1oqk+ppiOiKA1RMB2JYgC06BEYJ0W+HY2gO8hBWjTvYAAA/eO2pN1FX6vu9rTbGkmKCBfA7DtK8hBeUZCiIRIvwgAuWNlVOna69SbA3jWHdruwbjxNob6eqJKM5Vcob8eIIRuRlaYXK+OQZNdccWmQLbpWDS/lrtWUZ/fsqEZTNfjVlOl8mAAA)"></picture>
+<picture class="e"><source media="(max-width:760px)" id="h-eve-s" srcset="foto/dim-vechir-tel-900.webp 900w, foto/dim-vechir-tel.webp 1100w" sizes="(min-resolution:2.5dppx) 68vw, 100vw"><img id="h-eve" alt="" width="2400" height="1529" fetchpriority="low" srcset="foto/dim-vechir-1440.webp 1440w, foto/dim-vechir.webp 2400w" sizes="100vw" src="foto/dim-vechir.webp" style="--b:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoUAA0APu1iqk4ppaQiMAgBMB2JZAC7ACFrzf4FmHBhI+f74AD+5EFEeq4qhDpP2W6Q9BlClpMezc91yWqnGPkZYwFdziRrF/Zf2T7aJ8r+XzGSbl0kmYJywJBAqnntqddBQS6wVTyBOwPZkOGAAA==);--bt:url(data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAAAwBQCdASoUABkAPu1osFAppaSiqAqpMB2JaACdL46qAAL+rX5tTeVzcTqNQICsQqcAAAD+zbHitWaCvW5Qi7dq2g3xULfzxmF+iJlQhUGHjsH0aGORMJIeDPEVz6OGIR6/qcuo5USZ+iUbMqXOH1Sx8XkqdZ3DU8nKoAEBTj55Rk8L5JIu8Ct8lnVPEZYM1jgZfEH/5Rfvkovl9xW0AAAA)"></picture></div></div></section>
+<section class="band" id="vikna"><div class="in"><h2 data-t="servicesTitle">Що&nbsp;ставимо</h2><div class="mos" id="mos"><article class="wide"><div class="ph"><img src="foto/rozsuvni.webp" alt="Розсувні двері" width="1500" height="1250" srcset="foto/rozsuvni-800.webp 800w, foto/rozsuvni.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 55vw, (max-width:1000px) 92vw, 46vw" style="background:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAAAQBQCdASoUABEAPu1ur1IppiQiqAgBMB2JYwCC5QR3eTeaRUVoWjI34Du+j+GGOyMAAP6we06B1zagGZpypsQ8tpytCjdmqaR1jjPvk4ull+t/gYP1fIfM5eBZyk9Kuwuw+yoDOnJUovU5Pr1CbPZ5EigIrNOPjBwNIuDEVTKkBjW1w0LtB4DwzwDyAA==) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Розсувні двері</h3><span>від 28&nbsp;000&nbsp;грн</span></div><p>Вихід на&nbsp;терасу або в&nbsp;сад без порога</p><button class="link" type="button" id="s-0">Додати до заявки</button></article><article class=""><div class="ph"><img src="foto/vkhidni.webp" alt="Вхідні двері" width="900" height="1500" srcset="foto/vkhidni-800.webp 800w, foto/vkhidni.webp 900w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 28vw, (max-width:1000px) 46vw, 23vw" style="background:url(data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABQBQCdASoUACEAPu1sqk+ppiOiKrgMATAdiWkAAGBAH45jBm52cvNls8gL4LSKtTJZWAAA/uca7NoK6ehaA9K0NX2i5xiHZhAxaCF0X8PtPrmaF8G25oCDG4af+rrqt3w7oGhTilRBNN+pB08bhU9S0Ht70Wah+Uj0hw4fO1WpcoO1yum645gZtKc/mAAAAAA=) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Вхідні двері</h3><span>від 12&nbsp;500&nbsp;грн</span></div><p>Утеплені, з&nbsp;двома замками</p><button class="link" type="button" id="s-1">Додати до заявки</button></article><article class=""><div class="ph"><img src="foto/mizhkimnatni.webp" alt="Міжкімнатні двері" width="900" height="1500" srcset="foto/mizhkimnatni-800.webp 800w, foto/mizhkimnatni.webp 900w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 28vw, (max-width:1000px) 46vw, 23vw" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAQBQCdASoUACEAPuVWqU2pJKQiNVgMASAciWMAxnwUPAakPKl0CuouZc6ELCZ639woAPyN9rJSloc18aCVS92SnV4FGfgJhLaTCLKhakUfDNbhbPYU/DeUCeIKkqkVRAbj34MdZ4GZ96RigWD1jw8ADXyAIe78dwAAAA==) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Міжкімнатні двері</h3><span>від 5&nbsp;200&nbsp;грн</span></div><p>Полотно, коробка, фурнітура і&nbsp;монтаж</p><button class="link" type="button" id="s-2">Додати до заявки</button></article><article class=""><div class="ph"><img src="foto/panoramni.webp" alt="Панорамні вікна" width="1000" height="1667" srcset="foto/panoramni-800.webp 800w, foto/panoramni.webp 1000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 28vw, (max-width:1000px) 46vw, 23vw" style="background:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABQBgCdASoUACEAPu1srVEppaQipWzJMB2JZQDGvaxClsRUpnar4CLIwHKE5uTULwqDPfZeiBX1NHjlAAD7kZpwAhuIvJ+QhAryeD1d0EW8/bgTjVnfWRGkWfV5yMQ9gJFKoxfIppN9fWJ/01FlKBHw+sLXigCu8lb2XMs1ouiMtzNe1eIT/xe6d8z0DwpZWR8IsIRyH0oSrnNU8QPyxsrpmwcjS1ReMMGkhoe+K1oRKy4to8hQ63LnY9EdJbuuTqUD7IfoZA6eXMT47TO3nCGEAAA=) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Панорамні вікна</h3><span>від 9&nbsp;000&nbsp;грн/м²</span></div><p>Скло від підлоги до&nbsp;стелі</p><button class="link" type="button" id="s-3">Додати до заявки</button></article><article class=""><div class="ph"><img src="foto/kvartyra.webp" alt="Вікно у квартиру" width="1000" height="1667" srcset="foto/kvartyra-800.webp 800w, foto/kvartyra.webp 1000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 28vw, (max-width:1000px) 46vw, 23vw" style="background:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASoUACEAPu1qrFCppaQjqqgBMB2JYwDI1A8lxDQpHQM5c+ApUcrntRppWZDN5AAA/qI+IwNxGDzalWJNfE6vXvLpLzFI6Bw9FKSsk4bhuPZY3ksAtmAWmNB9F5x8PwZitXGjpxsiRzYZctBAlui1nkNLtIYrVg4cZIeAsph3jcDaPGy1a6oz+tgaqLfp988gAAA=) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Вікно у&nbsp;квартиру</h3><span>від 6&nbsp;500&nbsp;грн</span></div><p>Енергоощадний склопакет</p><button class="link" type="button" id="s-4">Порахувати</button></article><article class="wide"><div class="ph"><img src="foto/derevyani.webp" alt="Дерев'яні вікна" width="1500" height="1250" srcset="foto/derevyani-800.webp 800w, foto/derevyani.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 55vw, (max-width:1000px) 92vw, 46vw" style="background:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAADQBACdASoUABEAPu1wsFIppiSiqAgBMB2JYwCdMy/BElvlnrQauvSlXYXV4+l+AAD8eEk4lcFPiNT4ZIHC5fu8JAURbVtttSoMIPvMIEU1mU3I2MDESVsyqOK9E/ZaApbu0IU2Usn7j7LsJgLvYHcrJB3LKrx4/Or1q2jndf5+msR3mEulAEbgYjpINgZp9eR9h+EhHpfgjeAAAAA=) 50%/cover" loading="lazy" decoding="async"></div><div class="cap"><h3>Дерев'яні вікна</h3><span>від 14&nbsp;000&nbsp;грн/м²</span></div><p>Клеєний дуб або сосна, фарбуємо в&nbsp;потрібний тон</p><button class="link" type="button" id="s-5">Додати до заявки</button></article></div></div></section>
+<section class="band quiz" id="pidbir"><div class="in"><div class="qh"><h2 data-t="quizTitle">Не&nbsp;знаєте, яке вікно обрати?</h2><p class="lead" data-t="quizLead">Дайте відповідь на&nbsp;чотири запитання. Підкажемо склопакет і&nbsp;порахуємо ціну.</p></div>
+<div class="qb" id="q" tabindex="-1"><div class="qp"><i id="q-bar" style="width: 20%;"></i></div><p class="qn"><button type="button" id="q-back" hidden="">Назад</button><span id="q-n" aria-live="polite">Запитання 1 з 4</span></p><h3 id="q-t">Куди потрібне вікно?</h3><div id="q-o" class="qf"><button type="button" data-a="0"><img src="foto/kvartyra.webp" alt="" width="1000" height="1667" srcset="foto/kvartyra-800.webp 800w, foto/kvartyra.webp 1000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 26vw, (max-width:760px) 44vw, 24vw" style="background:url(data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABQBQCdASoUACEAPu1qrFCppaQjqqgBMB2JYwDI1A8lxDQpHQM5c+ApUcrntRppWZDN5AAA/qI+IwNxGDzalWJNfE6vXvLpLzFI6Bw9FKSsk4bhuPZY3ksAtmAWmNB9F5x8PwZitXGjpxsiRzYZctBAlui1nkNLtIYrVg4cZIeAsph3jcDaPGy1a6oz+tgaqLfp988gAAA=) 50%/cover" loading="lazy" decoding="async"><span>Квартира</span></button><button type="button" data-a="1"><img src="foto/r1.webp" alt="" width="1600" height="1067" srcset="foto/r1-800.webp 800w, foto/r1.webp 1600w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 26vw, (max-width:760px) 44vw, 24vw" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBWAAfMAMo01cQlAAP5mMzW/tmdZZbLtv7IwISuxSdPPg638aOfKl005jHB/rozB/tdaFC/GeoG0CivUKMe3lOwO/vHU/qVVpoqX5O3Dcpa65QDRFcAA) 50%/cover" loading="lazy" decoding="async"><span>Будинок</span></button><button type="button" data-a="2"><img src="foto/panoramni.webp" alt="" width="1000" height="1667" srcset="foto/panoramni-800.webp 800w, foto/panoramni.webp 1000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 26vw, (max-width:760px) 44vw, 24vw" style="background:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABQBgCdASoUACEAPu1srVEppaQipWzJMB2JZQDGvaxClsRUpnar4CLIwHKE5uTULwqDPfZeiBX1NHjlAAD7kZpwAhuIvJ+QhAryeD1d0EW8/bgTjVnfWRGkWfV5yMQ9gJFKoxfIppN9fWJ/01FlKBHw+sLXigCu8lb2XMs1ouiMtzNe1eIT/xe6d8z0DwpZWR8IsIRyH0oSrnNU8QPyxsrpmwcjS1ReMMGkhoe+K1oRKy4to8hQ63LnY9EdJbuuTqUD7IfoZA6eXMT47TO3nCGEAAA=) 50%/cover" loading="lazy" decoding="async"><span>Балкон або лоджія</span></button><button type="button" data-a="3"><img src="foto/r4.webp" alt="" width="1500" height="1125" srcset="foto/r4-800.webp 800w, foto/r4.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 26vw, (max-width:760px) 44vw, 24vw" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQCdAB6Py6LvYIQHunVEAP1Q+aXX6BpGI+gJbnqoLnPYYTzOnLi/2VeJ0YoxVA1h8X1W6Osnj4RWirGcVfLSLFFrrgBol+x6F0jpEn4Xb8ktUoHXK50JQDXFaClOv5DAAA==) 50%/cover" loading="lazy" decoding="async"><span>Дача</span></button></div></div></div></section>
+<section class="band pack" id="sklopakety"><div class="in"><div class="pv"><div class="g3" id="g3" aria-hidden="true"><div><i class="" style="--z: 83.2px; --w: 20.8px;"><b></b></i><i class="" style="--z: 10.4px; --w: 20.8px;"><b></b></i><i class="e" style="--z: -62.400000000000006px; --w: 20.8px;"><b></b></i></div></div><p id="g-cap">Скло 4 мм, камера 10 мм, скло 4 мм, камера 10 мм, скло 4 мм&nbsp;з енергоощадним шаром. Разом 32 мм.</p>
+<div class="snd"><button class="btn w" type="button" id="snd" aria-pressed="false">Увімкнути звук вулиці</button><canvas id="snd-v" width="640" height="96" aria-hidden="true"></canvas><p id="snd-t" aria-live="polite">Спочатку почуєте вулицю з відчиненим вікном, потім вікно зачиниться.</p></div></div>
+<div><h2 data-t="packTitle">Почуйте різницю між склопакетами</h2><p class="lead" data-t="packLead">Оберіть склопакет і&nbsp;ввімкніть звук вулиці.</p><div class="pk" id="pk" role="radiogroup" aria-label="Склопакет"><label class="pc"><input type="radio" name="pk" id="pk-0" value="0"><span class="h"><b class="d">Базовий</b><span>3&nbsp;100&nbsp;грн/м²</span></span><span class="f">Дача, холодний балкон</span><span class="m"><span>Тепло</span><i style="--v:34%"></i><span>0,32</span></span><span class="m"><span>Тиша</span><i style="--v:45%"></i><span>−29 дБ</span></span></label><label class="pc"><input type="radio" name="pk" id="pk-1" value="1" checked=""><span class="h"><b class="d">Стандарт</b><span>3&nbsp;800&nbsp;грн/м²</span></span><span class="f">Квартира на&nbsp;тихій вулиці</span><span class="m"><span>Тепло</span><i style="--v:65%"></i><span>0,60</span></span><span class="m"><span>Тиша</span><i style="--v:55%"></i><span>−31 дБ</span></span></label><label class="pc"><input type="radio" name="pk" id="pk-2" value="2"><span class="h"><b class="d">Теплий</b><span>4&nbsp;700&nbsp;грн/м²</span></span><span class="f">Будинок, північна сторона</span><span class="m"><span>Тепло</span><i style="--v:100%"></i><span>0,93</span></span><span class="m"><span>Тиша</span><i style="--v:55%"></i><span>−31 дБ</span></span></label><label class="pc"><input type="radio" name="pk" id="pk-3" value="3"><span class="h"><b class="d">Тихий</b><span>5&nbsp;600&nbsp;грн/м²</span></span><span class="f">Вікна на&nbsp;дорогу або колію</span><span class="m"><span>Тепло</span><i style="--v:72%"></i><span>0,67</span></span><span class="m"><span>Тиша</span><i style="--v:100%"></i><span>−40 дБ</span></span></label></div><p class="pnote" data-t="packNote">Числа для типових склопакетів, звук змодельовано. Тепло в&nbsp;м²·К/Вт: що&nbsp;більше число, то&nbsp;тепліше. Точні дані вашого вікна назвемо на&nbsp;замірі.</p></div></div></section>
+<section class="band calc" id="rozrakhunok"><div class="in"><div class="wv"><svg class="win" id="win" viewBox="0 0 640 560" role="img" aria-label="Вікно з вибраними розмірами"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"></stop><stop offset=".32" stop-color="#fff" stop-opacity=".04"></stop><stop offset=".33" stop-color="#fff" stop-opacity=".16"></stop><stop offset=".48" stop-color="#fff" stop-opacity="0"></stop></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17211d" flood-opacity=".22"></feDropShadow></filter><pattern id="nt" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 0v4" stroke="#17211d" stroke-opacity=".3" stroke-width=".7"></path></pattern><clipPath id="cg"><rect x="106.5" y="92.9" width="201.4" height="322.3"></rect><rect x="332.0" y="92.9" width="201.4" height="322.3"></rect></clipPath></defs><rect x="77.6" y="63.9" width="484.9" height="380.2" fill="#fbfcfa"></rect><g filter="url(#sh)"><rect x="84.6" y="70.9" width="470.9" height="366.2" fill="#3a4045"></rect></g><image href="foto/krayevyd.webp" x="84.6" y="70.9" width="470.9" height="366.2" preserveAspectRatio="xMidYMid slice" clip-path="url(#cg)"></image><rect x="95.5" y="81.8" width="223.5" height="344.4" fill="none" stroke="#2a2e32" stroke-width="1.6"></rect><rect x="97.5" y="83.8" width="219.5" height="340.4" fill="none" stroke="#656a6e" stroke-width="1" opacity=".7"></rect><rect x="106.5" y="92.9" width="201.4" height="322.3" fill="url(#gl)" stroke="#2a2e32" stroke-width="2.4"></rect><rect x="321.0" y="81.8" width="223.5" height="344.4" fill="none" stroke="#2a2e32" stroke-width="1.6"></rect><rect x="323.0" y="83.8" width="219.5" height="340.4" fill="none" stroke="#656a6e" stroke-width="1" opacity=".7"></rect><rect x="332.0" y="92.9" width="201.4" height="322.3" fill="url(#gl)" stroke="#2a2e32" stroke-width="2.4"></rect><g fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".75" stroke-dasharray="9 7"><path d="M533.5 92.9L332.0 254.0L533.5 415.1"></path><path d="M332.0 415.1L432.7 92.9L533.5 415.1"></path></g><rect x="322.8" y="248.0" width="6.4" height="34.0" rx="3.2" fill="#939699"></rect><rect x="94.5" y="80.8" width="225.5" height="346.4" fill="transparent" data-s="0" style="cursor:pointer"></rect><rect x="320.0" y="80.8" width="225.5" height="346.4" fill="transparent" data-s="1" style="cursor:pointer"></rect><text x="320" y="477.1" text-anchor="middle">180 см</text><text x="60.6" y="254.0" text-anchor="middle" transform="rotate(-90 60.6 254.0)">140 см</text></svg><button class="btn o" type="button" id="c-open">Відчинити</button></div>
+<div><h2 data-t="calcTitle">Порахуйте своє вікно</h2><p class="lead" data-t="calcLead">Сума орієнтовна. Точну назвемо на&nbsp;замірі й&nbsp;запишемо в&nbsp;договір.</p>
+<div class="ctl"><div class="pair"><div><div class="row"><label for="c-w">Ширина</label><b id="c-w-o">180&nbsp;см</b></div><input type="range" id="c-w" step="5" min="60" max="300" style="--p: 50%;"></div>
+<div><div class="row"><label for="c-h">Висота</label><b id="c-h-o">140&nbsp;см</b></div><input type="range" id="c-h" step="5" min="60" max="240" style="--p: 44.44444444444444%;"></div></div>
+<fieldset><legend>Скільки стулок</legend><div class="chips" id="c-n"><label><input type="radio" name="cn" id="cn-1" value="1">Одна</label><label><input type="radio" name="cn" id="cn-2" value="2" checked="">Дві</label><label><input type="radio" name="cn" id="cn-3" value="3">Три</label></div></fieldset>
+<fieldset><legend>Як відчиняються стулки</legend><div class="chips" id="c-op"><label class="os"><span>Ліва</span><select id="co-0"><option value="0" selected="">Глуха</option><option value="1">Поворотна</option><option value="2">Поворотно-відкидна</option></select></label><label class="os"><span>Права</span><select id="co-1"><option value="0">Глуха</option><option value="1">Поворотна</option><option value="2" selected="">Поворотно-відкидна</option></select></label></div></fieldset>
+<fieldset><legend>Склопакет</legend><div class="chips" id="c-p"><label><input type="radio" name="cp" id="cp-0" value="0">Базовий</label><label><input type="radio" name="cp" id="cp-1" value="1" checked="">Стандарт</label><label><input type="radio" name="cp" id="cp-2" value="2">Теплий</label><label><input type="radio" name="cp" id="cp-3" value="3">Тихий</label></div></fieldset>
+<fieldset><legend>Колір рами</legend><div class="chips" id="c-c"><label><input type="radio" name="cc" id="cc-0" value="0"><i style="background:#f3f3f0"></i>Білий</label><label><input type="radio" name="cc" id="cc-1" value="1" checked=""><i style="background:#3a4045"></i>Антрацит</label><label><input type="radio" name="cc" id="cc-2" value="2"><i style="background:#a4652f"></i>Золотий дуб</label><label><input type="radio" name="cc" id="cc-3" value="3"><i style="background:#5a3726"></i>Горіх</label></div></fieldset>
+<fieldset><legend>Додати</legend><div class="chips" id="c-x"><label><input type="checkbox" id="cx-0">Підвіконня і відлив</label><label><input type="checkbox" id="cx-1">Укоси</label><label><input type="checkbox" id="cx-2">Москітна сітка</label></div></fieldset>
+<div class="res"><p class="tl" id="c-tl" hidden="">Разом за 1&nbsp;вікно</p><div class="tot d" id="c-total" aria-live="polite">≈&nbsp;15&nbsp;500&nbsp;грн</div><p class="parts" id="c-parts">або 5 платежів по&nbsp;≈ 3&nbsp;100&nbsp;грн</p><ul id="c-rows"><li><span>Вікно 180&nbsp;×&nbsp;140&nbsp;см, антрацит, склопакет «Стандарт»</span><span>13&nbsp;970&nbsp;грн</span></li><li><span>Монтаж</span><span>1&nbsp;500&nbsp;грн</span></li></ul><ul class="saved" id="c-saved" hidden=""></ul><div class="rb"><button class="btn" type="button" id="c-go">Записатися з цим розрахунком</button><button class="btn o" type="button" id="c-add">Додати ще вікно</button></div></div></div></div></div></section>
+<section class="band" id="roboty"><div class="in wh"><div><h2 data-t="worksTitle">Наші роботи</h2><p data-demo="">У&nbsp;зразку стоять фото з&nbsp;Unsplash, розміри й&nbsp;ціни умовні. На&nbsp;вашому сайті тут будуть ваші об'єкти.</p></div><div class="nv"><button class="ic" type="button" id="prev" aria-label="Попередні роботи"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4l-6 6 6 6"></path></svg></button><button class="ic" type="button" id="next" aria-label="Наступні роботи"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.5 4l6 6-6 6"></path></svg></button></div></div><div class="works" id="works"><figure><button type="button" data-w="0" aria-label="Відкрити фото: Кухня-їдальня в будинку"><img src="foto/r1.webp" alt="Кухня-їдальня в будинку. Шість вікон у два ряди, антрацит" width="1600" height="1067" srcset="foto/r1-800.webp 800w, foto/r1.webp 1600w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 57vw" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JQBWAAfMAMo01cQlAAP5mMzW/tmdZZbLtv7IwISuxSdPPg638aOfKl005jHB/rozB/tdaFC/GeoG0CivUKMe3lOwO/vHU/qVVpoqX5O3Dcpa65QDRFcAA) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Кухня-їдальня в&nbsp;будинку</b><span>Шість вікон у&nbsp;два ряди, антрацит</span><span class="fx">13&nbsp;м², ≈&nbsp;77&nbsp;500&nbsp;грн</span><button class="link" type="button" data-like="0">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="1" aria-label="Відкрити фото: Зала"><img src="foto/r2.webp" alt="Зала. Вікно на всю стіну з розкладкою" width="1100" height="1375" srcset="foto/r2-800.webp 800w, foto/r2.webp 1100w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 57vw" style="background:url(data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAAAQBQCdASoUABkAPu1qrlCppaQiqAqpMB2JZwDE2BF+R0Pho5DcNNK4gQ795Dv+JW4AAP6VdQ7eomKJ1bn74u9RDP8p9+21+qNJvPXjY+rI8c05BhORn8fRcQGBLYQfIfZNd12w3TF5Dxf+D1L1pvBLNBkYunl9hhmKjd4gHmWgAA==) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Зала</b><span>Вікно на&nbsp;всю стіну з&nbsp;розкладкою</span><span class="fx">5,8&nbsp;м², ≈&nbsp;33&nbsp;000&nbsp;грн</span><button class="link" type="button" data-like="1">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="2" aria-label="Відкрити фото: Вхід у будинок"><img src="foto/r3.webp" alt="Вхід у будинок. Двостулкові двері зі скляними вставками" width="1500" height="1125" srcset="foto/r3-800.webp 800w, foto/r3.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 57vw" style="background:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBACdASoUAA8APu1iqU2ppaQiMAgBMB2JZgC7FQAAZOC6z4yt4JpIETzFoAD9/Pc+NnoDDr0eD07XeoPuujMsz6V5ORVj8Vy8LPPDwX2WvpYQSY2MJH8uIkZKK+B6fD7mOfzRwrh4S5fXiuduxm/Sr9CMOMacOThT77v0KvPeemKOAAA=) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Вхід у&nbsp;будинок</b><span>Двостулкові двері зі&nbsp;скляними вставками</span><span class="fx">4,2&nbsp;м², ≈&nbsp;41&nbsp;000&nbsp;грн</span><button class="link" type="button" data-like="2">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="3" aria-label="Відкрити фото: Старий будинок"><img src="foto/r4.webp" alt="Старий будинок. Три стулки з розкладкою під оригінал" width="1500" height="1125" srcset="foto/r4-800.webp 800w, foto/r4.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 57vw" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQCdAB6Py6LvYIQHunVEAP1Q+aXX6BpGI+gJbnqoLnPYYTzOnLi/2VeJ0YoxVA1h8X1W6Osnj4RWirGcVfLSLFFrrgBol+x6F0jpEn4Xb8ktUoHXK50JQDXFaClOv5DAAA==) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Старий будинок</b><span>Три стулки з&nbsp;розкладкою під оригінал</span><span class="fx">3,6&nbsp;м², ≈&nbsp;21&nbsp;300&nbsp;грн</span><button class="link" type="button" data-like="3">Хочу так само</button></figcaption></figure></div></section>
+<section class="band how"><div class="in"><img id="how-img" alt="Майстер розмічає розмір рулеткою" loading="lazy" src="foto/zamir.webp" width="1200" height="1500" srcset="foto/zamir-800.webp 800w, foto/zamir.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 55vw, (max-width:1000px) 92vw, 40vw" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoUABkAPu1oqU+ppiOiKA1RMB2JQBYj0AAlvEVwr7RCH013AAD+7P0iTaykdMqbnfUaWX6f7q4XP8ClXZyPjMsVCDEJUd2S7UPbD2DmkfXXewiMC9LJFMholnE1vPevB72x4FCaFaKFyViAW4pxHCAAAAA=) 50%/cover" decoding="async"><div><h2 data-t="stepsTitle">Від дзвінка до&nbsp;нових вікон</h2><ol id="steps"><li><h3>Дзвінок</h3><p>Передзвонюємо за&nbsp;15 хвилин, питаємо, що&nbsp;міняємо, і&nbsp;домовляємося про час заміру.</p></li><li><h3>Замір</h3><p>Приїжджаємо зі&nbsp;зразками профілю і&nbsp;рахуємо точну ціну на&nbsp;місці.</p></li><li><h3>Договір</h3><p>Ціна в&nbsp;договорі не&nbsp;змінюється. Виготовляємо за&nbsp;7–14 днів.</p></li><li><h3>Монтаж</h3><p>За&nbsp;один день знімаємо старі рами, ставимо нові й&nbsp;вивозимо сміття.</p></li></ol></div></div></section>
+<section class="band" id="reviews" hidden=""><div class="in"><h2 data-t="reviewsTitle">Відгуки</h2><div class="rev" id="rev"></div></div></section>
+<section class="band" id="pytannia"><div class="in faqs"><h2 data-t="faqTitle">Про що&nbsp;питають до&nbsp;заміру</h2><div class="faq" id="faq"><details name="faq"><summary><h3>Чи&nbsp;можна ставити вікна взимку?</h3><i aria-hidden="true"></i></summary><p>Так. Використовуємо зимову піну, а&nbsp;кімната стоїть відкритою 30–60 хвилин на&nbsp;одне вікно.</p></details><details name="faq"><summary><h3>Який склопакет обрати?</h3><i aria-hidden="true"></i></summary><p>Для квартири зазвичай вистачає двокамерного з&nbsp;енергоощадним склом. Якщо вікно виходить на&nbsp;шумну вулицю, порадимо шумозахисний.</p></details><details name="faq"><summary><h3>Чому вікна пітніють?</h3><i aria-hidden="true"></i></summary><p>Найчастіше бракує провітрювання або підвіконня перекриває тепло від батареї. На&nbsp;замірі перевіримо обидві причини.</p></details><details name="faq"><summary><h3>Ви&nbsp;робите укоси й&nbsp;підвіконня?</h3><i aria-hidden="true"></i></summary><p>Так. На&nbsp;замірі порахуємо їх&nbsp;окремим рядком, щоб ви&nbsp;бачили ціну кожної роботи.</p></details><details name="faq"><summary><h3>Коли платити?</h3><i aria-hidden="true"></i></summary><p>Аванс після договору, решта після того, як&nbsp;ви прийняли роботу.</p></details></div></div></section>
+<section class="ask" id="zaiavka"><img id="ask-img" alt="" loading="lazy" src="foto/forma.webp" width="1300" height="1625" srcset="foto/forma-800.webp 800w, foto/forma.webp 1300w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 60vw, (max-width:1000px) 100vw, 48vw" style="background:url(data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACQBQCdASoUABkAPu1grFAppSQisBgIATAdiUATpmM1/8A3AtdygqTrnxSiPZbESWRsNZdCxAD+jOmw0tRg1wlTnRvlUUaONCmuDb5l97q0RN0Gf0rTsoqZm/7q6g89TcTqQJI4O57O9FQLY/rZv5gnPP2cUbrAUsDgi/i5BqyjBaafSwatLadGwHhda+L1cLsYgPK/viTgxMQkvMGdXoPTOxhH3uWF0cRexzDmXIVb5EPdGM6cMmCgAAA=) 50%/cover" decoding="async"><div><h2 data-t="formTitle">Запишіться на&nbsp;безкоштовний замір</h2><p class="lead" data-t="formLead">Залиште номер, передзвонимо протягом 15 хвилин у&nbsp;робочий час.</p><p class="or"><span>Або подзвоніть: <a data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a></span> <span data-t="hours">пн–сб 9:00–19:00</span></p>
+<form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати розрахунок"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Що&nbsp;потрібно</span><select id="f-service" name="service"><option>Ще не знаю, порадьте</option><option>Розсувні двері</option><option>Вхідні двері</option><option>Міжкімнатні двері</option><option>Панорамні вікна</option><option>Вікно у квартиру</option><option>Дерев'яні вікна</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset><legend>Коли зручно говорити</legend><div class="chips" id="times"><label><input type="radio" name="time" id="time-0" value="Зранку" checked="">Зранку</label><label><input type="radio" name="time" id="time-1" value="Вдень">Вдень</label><label><input type="radio" name="time" id="time-2" value="Ввечері">Ввечері</label></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Записатися на&nbsp;замір</button>
+<small>Номер потрібен лише для того, щоб передзвонити щодо цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Передзвонимо протягом 15 хвилин у&nbsp;робочий час і&nbsp;домовимося про замір.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></section>
+</main>
+<footer class="foot"><div class="in"><a class="logo" href="#top" data-t="name">Тепла рама</a><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">пн–сб 9:00–19:00</span><span data-t="address">Львів і&nbsp;область</span><span id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни, терміни й&nbsp;оплата частинами умовні, фото з&nbsp;Unsplash.</p></div></footer>
+<dialog id="box" aria-label="Перегляд фото"><img id="box-img" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><div class="dbar"><p id="box-cap"></p>
+<button class="ic" type="button" id="box-prev" aria-label="Попереднє фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4l-6 6 6 6"></path></svg></button>
+<button class="ic" type="button" id="box-next" aria-label="Наступне фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.5 4l6 6-6 6"></path></svg></button>
+<button class="ic" type="button" id="box-x" aria-label="Закрити"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div></dialog>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" class="h3">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон, вибрану послугу, розрахунок, спосіб зв'язку і&nbsp;зручний час для дзвінка.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;домовитися про замір. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="bar" id="bar"><a class="btn call" data-tel="Подзвонити" href="tel:+380670000000">Подзвонити</a><p class="cost"><small>Орієнтовно</small><b id="bar-sum">≈&nbsp;15&nbsp;500&nbsp;грн</b></p><a class="btn" id="bar-go" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0$/,'').replace('.',',');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const small=()=>innerWidth<=1000;
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+/* фото: розміри й менша копія для телефону беруться зі списку FOTO, якщо фото в ньому є */
+/* на чіткому екрані телефона вистачає меншої копії фото, найбільша там лише сповільнює сторінку */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.6)}vw, ${m}`);
+/* розмите мініфото, яке видно, поки вантажиться справжнє */
+const blur=src=>`url(data:image/webp;base64,${FOTO[src][3]})`;
+const size=(src,sizes)=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace(/(\.\w+)$/,'-'+f[2]+'$1')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:${blur(src)} 50%/cover"`:''};
+const pic=(src,alt,sizes)=>`<img src="${esc(src)}" alt="${esc(alt)}"${size(src,sizes)} loading="lazy" decoding="async">`;
+const fill=(e,src,sizes)=>{const t=document.createElement('div');t.innerHTML=pic(src,e.alt,sizes);for(const a of t.firstChild.attributes)if(e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)};
+/* опис для Google і для посилань у месенджерах */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;
+  meta('name','description',G.description);meta('name','theme-color',C.colors.bar);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+const text=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+$('note').textContent=C.demo?nb(C.demoNote):'';$('note').hidden=!C.demo;
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;e.textContent=nb(C.demoWorks)});
+/* роботи і перегляд фото */
+const W=C.works;
+put($('works'),W.map((w,i)=>`<figure><button type="button" data-w="${i}" aria-label="${esc('Відкрити фото: '+w.name)}">${pic(w.photo,w.name+'. '+w.text,WORKS_SIZES(i))}</button><figcaption><b>${esc(nb(w.name))}</b><span>${esc(nb(w.text))}</span>${w.price?`<span class="fx">${esc(nb([w.size,'≈\u00a0'+w.price].filter(Boolean).join(', ')))}</span>`:''}<button class="link" type="button" data-like="${i}">Хочу так само</button></figcaption></figure>`).join(''));
+const box=$('box');let at=0;
+const show=i=>{at=(i+W.length)%W.length;$('box-img').src=W[at].photo;$('box-img').alt=W[at].name;$('box-cap').textContent=nb(W[at].name+'. '+W[at].text)};
+$('works').addEventListener('click',e=>{const k=e.target.closest('[data-like]');if(k){const w=W[+k.dataset.like];toForm((C.services[w.type]||C.services.find(s=>s.calc)||C.services[0]).name,nb(`Хочу як на фото: ${w.name}${w.size?', '+w.size:''}${w.price?', ≈\u00a0'+w.price:''}`));return}
+  const b=e.target.closest('[data-w]');if(b){show(+b.dataset.w);box.showModal()}});
+$('box-prev').onclick=()=>show(at-1);$('box-next').onclick=()=>show(at+1);$('box-x').onclick=()=>box.close();
+box.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+let x0=null;box.addEventListener('pointerdown',e=>{x0=e.target.id==='box-img'?e.clientX:null});
+box.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>40)show(at+(d<0?1:-1))});
+box.addEventListener('close',()=>all('[data-w]')[at]?.focus({preventScroll:true}));
+/* відгуки, етапи, питання */
+if(C.reviews.length)$('rev').innerHTML=C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join('');else $('reviews').hidden=true;
+put($('steps'),C.steps.map(([a,b])=>`<li><h3>${esc(a)}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),C.faq.map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let calcText='';
+put($('f-service'),['Ще не знаю, порадьте',...C.services.map(s=>s.name)].map(n=>`<option>${esc(n)}</option>`).join(''));
+put($('times'),C.formTimes.map((t,i)=>`<label><input type="radio" name="time" id="time-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+put($('via'),C.formVia.map((t,i)=>`<label><input type="radio" name="via" id="via-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+const setSum=t=>{calcText=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,text)=>{$('f-service').value=service;setSum(text);if(small())$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:calcText,site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=name?`${name}, дякуємо!`:'Дякуємо!';
+  $('done-demo').textContent=C.endpoint?'':'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+/* як використовуємо дані */
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();if(location.hash==='#pryv')pv.showModal();
+/* нижня панель на телефоні: ховається, коли на екрані вже є та сама кнопка, а в калькуляторі показує суму */
+{const bar=$('bar'),go=$('bar-go'),seen=new Set(),zone=$('rozrakhunok');let sum=false;
+const watch=(f,o)=>new IntersectionObserver(es=>es.forEach(f),o);
+const io=watch(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);bar.classList.toggle('on',!seen.size)});
+[document.querySelector('.hero .btn'),$('c-go'),$('form').parentElement].forEach(e=>io.observe(e));
+watch(e=>{sum=e.isIntersecting;bar.classList.toggle('sum',sum);go.textContent=sum?'Записатися':nb(C.cta)},{rootMargin:'-45% 0px -45%'}).observe(zone);
+watch(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);bar.classList.toggle('on',!seen.size)},{rootMargin:'-40% 0px -40%'}).observe($('pidbir'));
+go.addEventListener('click',e=>{if(sum){e.preventDefault();$('c-go').click()}})}
+/* кілька кімнат або вікон в одному розрахунку */
+const pl=(n,f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const Cart=(one,add)=>{const saved=[];let now={label:'',total:0};
+  const sum=()=>saved.reduce((t,x)=>t+x.total,now.total);
+  /* однакові збережені йдуть одним рядком */
+  const rows=()=>[...saved.reduce((m,x)=>{const o=m.get(x.label);o?(o.n++,o.total+=x.total):m.set(x.label,{...x,n:1});return m},new Map).values()].map(x=>({...x,text:x.label+(x.n>1?`, ${x.n}\u00a0шт.`:'')}));
+  const draw=()=>{const n=saved.length+1,t=sum(),k=C.calc.parts;
+    $('c-total').textContent=$('bar-sum').textContent='≈\u00a0'+uah(t);
+    $('c-tl').hidden=n<2;$('c-tl').textContent=`Разом за ${n}\u00a0${pl(n,one)}`;
+    $('c-parts').hidden=!k;$('c-parts').textContent=k?nb(`або ${k} платежів по ≈ ${uah(Math.ceil(t/k/10)*10)}`):'';
+    $('c-saved').hidden=n<2;$('c-saved').innerHTML=n<2?'':[...rows(),{...now,n:1,now:1}].map((x,i)=>`<li><span>${i+1}. ${esc(x.short+(x.n>1?`, ${x.n}\u00a0шт.`:''))}</span><span>${uah(x.total)}</span>${!x.now?`<button type="button" data-del="${esc(x.label)}" aria-label="Прибрати: ${esc(x.label)}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"/></svg></button>`:'<em>зараз</em>'}</li>`).join('');
+    $('c-add').hidden=n>7};
+  $('c-add').textContent=add;$('c-add').onclick=()=>{saved.push(now);draw()};
+  $('c-saved').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){saved.splice(saved.findIndex(x=>x.label===b.dataset.del),1);draw()}});
+  return{set(label,total,short=label){now={label,total,short};draw()},same(n){saved.length=0;for(let i=1;i<n;i++)saved.push(now);draw()},text(){const l=[...rows().map(x=>x.text),now.label].join('; ');return nb(`${l}. ${saved.length?'Разом орієнтовно':'Орієнтовно'} ${uah(sum())}`)}}};
+/* підбір за кілька запитань: result() для кожного сайту своя */
+const Quiz=result=>{const K=C.quiz,keys=Object.keys(K).filter(k=>K[k].q),ans={},o=$('q-o'),t=$('q-t');let n=0;
+  const draw=focus=>{const last=n===keys.length,k=keys[n];
+    $('q-bar').style.width=(last?100:(n+1)/(keys.length+1)*100)+'%';$('q-back').hidden=!n;
+    text($('q-n'),last?'Готово':`Запитання ${n+1} з ${keys.length}`);
+    if(last){const r=result(ans,i=>K[keys[i]].a[ans[keys[i]]]);
+      text(t,'Вам підійде: '+r.name);o.className='qr';
+      o.innerHTML=`${pic(r.photo,r.name,'(max-width:760px) 90vw, 44vw')}<div><p>${esc(nb(r.text))}</p><p class="d">≈\u00a0${uah(r.total)}</p><p class="qs">${esc(nb(r.basis))}</p><div class="rb"><button class="btn" type="button" id="q-go">Записатися з цим підбором</button><button class="btn o" type="button" id="q-calc">Змінити в калькуляторі</button></div><button class="link" type="button" id="q-re">Пройти ще раз</button></div>`;
+      $('q-go').onclick=()=>toForm(r.service,nb(r.sum));$('q-calc').onclick=()=>{r.apply();$('rozrakhunok').scrollIntoView()};$('q-re').onclick=()=>{n=0;for(const x in ans)delete ans[x];draw(true)};
+    }else{const a=K[k].a,ph=a.some(x=>x[2]);text(t,K[k].q);if(o.className!==(ph?'qf':'qt'))o.className=ph?'qf':'qt';
+      put(o,a.map((x,i)=>`<button type="button" data-a="${i}"${ans[k]===i?' class="is"':''}>${x[2]?pic(x[2],'','(max-width:760px) 44vw, 24vw'):''}<span>${esc(nb(x[0]))}</span></button>`).join(''))}
+    if(focus){const b=$('q').getBoundingClientRect().top;if(b<60||b>innerHeight*.45)$('q').scrollIntoView({block:'start'});$('q').focus({preventScroll:true})}};
+  o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;all('[data-a]',o).forEach(x=>x.classList.toggle('is',x===b));ans[keys[n]]=+b.dataset.a;setTimeout(()=>{n++;draw(true)},still?0:220)});
+  $('q-back').onclick=()=>{n--;draw(true)};draw()};
+/* повзунки на телефоні: тягнути можна з будь-якого місця смуги, вертикальне гортання сторінки не чіпаємо */
+all('input[type=range]').forEach(r=>{let p=null;const T=30;
+  const set=x=>{const b=r.getBoundingClientRect(),k=Math.min(1,Math.max(0,(x-b.left-T/2)/(b.width-T))),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null});   // людина гортала сторінку, а не рухала повзунок
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';$('f-name').focus()};
+
+/* решту фото завантажуємо наперед, щойно відкрився перший екран, а не тоді, коли до них догортали */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]');
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* перший екран: день і вечір */
+const wide=(s,q)=>{const f=FOTO[s];return f?.[2]?`${s.replace(/(\.\w+)$/,'-'+f[2]+'$1')} ${f[2]}w, ${s} ${f[0]}w`:s};
+const setImg=(i,d,m)=>{const s=$(i+'-s'),e=$(i),a=(o,k,v)=>o.getAttribute(k)!==v&&o.setAttribute(k,v);a(s,'srcset',wide(m));a(s,'sizes','(min-resolution:2.5dppx) 68vw, 100vw');a(e,'srcset',wide(d));a(e,'sizes','100vw');a(e,'src',d);if(FOTO[d]&&FOTO[m])a(e,'style',`--b:${blur(d)};--bt:${blur(m)}`)};
+for(const k of['day','eve'])setImg('h-'+k,C.hero[k],C.hero[k+'Phone']);
+fill($('how-img'),C.stepsPhoto,'(max-width:1000px) 92vw, 40vw');fill($('ask-img'),C.formPhoto,'(max-width:1000px) 100vw, 48vw');
+const root=document.documentElement;let touched=false;
+const time=e=>{root.classList.toggle('eve',e);$(e?'tod-eve':'tod-day').checked=true};
+all('[name=tod]').forEach(r=>r.addEventListener('change',()=>{touched=true;time($('tod-eve').checked)}));
+new IntersectionObserver(([e])=>root.classList.toggle('top',e.isIntersecting),{rootMargin:'-80px 0px 0px'}).observe($('hero'));
+if(!still)$('h-eve').decode().then(()=>setTimeout(()=>{if(!touched&&scrollY<200)time(true)},2200)).catch(()=>{});
+/* послуги */
+const S=C.services;
+put($('mos'),S.map((s,i)=>`<article class="${s.wide?'wide':''}"><div class="ph">${pic(s.photo,s.name,s.wide?'(max-width:1000px) 92vw, 46vw':'(max-width:1000px) 46vw, 23vw')}</div><div class="cap"><h3>${esc(nb(s.name))}</h3><span>${esc(nb(s.price))}</span></div><p>${esc(nb(s.text))}</p><button class="link" type="button" id="s-${i}">${s.calc?'Порахувати':'Додати до заявки'}</button></article>`).join(''));
+$('mos').addEventListener('click',e=>{const b=e.target.closest('.link');if(!b)return;const s=S[+b.id.slice(2)];if(s.calc)$('rozrakhunok').scrollIntoView();else toForm(s.name,'')});
+/* роботи: стрічка */
+const rail=$('works'),go=d=>rail.scrollBy({left:d*Math.min(rail.clientWidth*.7,760),behavior:still?'auto':'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+/* розрахунок */
+const K=C.calc,cw=$('c-w'),ch=$('c-h');
+[[cw,K.width],[ch,K.height]].forEach(([e,[a,b,v]])=>{e.min=a;e.max=b;e.value=v});
+put($('c-n'),[1,2,3].map(n=>`<label><input type="radio" name="cn" id="cn-${n}" value="${n}"${n===2?' checked':''}>${['Одна','Дві','Три'][n-1]}</label>`).join(''));
+put($('c-p'),C.packs.map((p,i)=>`<label><input type="radio" name="cp" id="cp-${i}" value="${i}"${i===K.pack?' checked':''}>${esc(p.name)}</label>`).join(''));
+put($('c-c'),K.colors.map((c,i)=>`<label><input type="radio" name="cc" id="cc-${i}" value="${i}"${i===1?' checked':''}><i style="background:${c[1]}"></i>${esc(c[0])}</label>`).join(''));
+put($('c-x'),K.extras.map((x,i)=>`<label><input type="checkbox" id="cx-${i}">${esc(x[0])}</label>`).join(''));
+const tone=(h,t)=>'#'+[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16);return Math.round(t<0?v*(1+t):v+(255-v)*t).toString(16).padStart(2,'0')}).join('');
+/* стулки: 0 глуха, 1 поворотна, 2 поворотно-відкидна; tilt і turn — наскільки зараз відчинені */
+const OPS={1:[2],2:[0,2],3:[2,0,2]};let ops=[...OPS[2]],tilt=0,turn=0,mode=0,raf=0;
+const hinge=(i,n)=>n===1?-1:i===n-1?1:-1;   // -1 завіси ліворуч, 1 праворуч
+function draw(w,h,n,c,sill,net){
+  const k=1.72+(Math.min(540/w,430/h)-1.72)*.7,W=w*k,H=h*k,x=(640-W)/2,y=(500-H)/2+4,f=Math.max(8,3.8*k),r=v=>v.toFixed(1);
+  const box=(x,y,w,h,e)=>`<rect x="${r(x)}" y="${r(y)}" width="${r(w)}" height="${r(h)}" ${e}/>`;
+  const hi=tone(c,.22),lo=tone(c,-.28);
+  let o=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".32" stop-color="#fff" stop-opacity=".04"/><stop offset=".33" stop-color="#fff" stop-opacity=".16"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#17211d" flood-opacity=".22"/></filter><pattern id="nt" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h4M0 0v4" stroke="#17211d" stroke-opacity=".3" stroke-width=".7"/></pattern><clipPath id="cg">`;
+  const sw=(W-2*f)/n,g=Math.max(9,4.6*k),gs=[...Array(n)].map((_,i)=>[x+f+i*sw+g,y+f+g,sw-2*g,H-2*f-2*g]);
+  o+=gs.map(a=>box(...a,'')).join('')+'</clipPath></defs>';
+  o+=box(x-7,y-7,W+14,H+14,'fill="#fbfcfa"')+`<g filter="url(#sh)">${box(x,y,W,H,`fill="${c}"`)}</g>`;
+  o+=`<image href="${esc(K.view)}" x="${r(x)}" y="${r(y)}" width="${r(W)}" height="${r(H)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cg)"/>`;
+  o+=gs.map(([a,b,p,q],i)=>box(a-g+1,b-g+1,p+2*g-2,q+2*g-2,`fill="none" stroke="${lo}" stroke-width="1.6"`)+box(a-g+3,b-g+3,p+2*g-6,q+2*g-6,`fill="none" stroke="${hi}" stroke-width="1" opacity=".7"`)+box(a,b,p,q,`fill="url(#gl)" stroke="${lo}" stroke-width="2.4"`)+(net&&i===n-1?box(a,b,p,q,'fill="url(#nt)"'):'')).join('');
+  const knob=tone(c,c==='#f3f3f0'?-.22:.45),D=1500;
+  gs.forEach(([a,b,p,q],i)=>{const k=ops[i],s=hinge(i,n);if(!k)return;
+    const hx=s<0?a+p+g/2:a-g/2,ti=k===2?tilt:0,tu=turn;
+    if(!ti&&!tu){const e=s<0?a:a+p,z=s<0?a+p:a;
+      o+=`<g fill="none" stroke="#fff" stroke-width="2" stroke-opacity=".75" stroke-dasharray="9 7"><path d="M${r(e)} ${r(b)}L${r(z)} ${r(b+q/2)}L${r(e)} ${r(b+q)}"/>${k===2?`<path d="M${r(a)} ${r(b+q)}L${r(a+p/2)} ${r(b)}L${r(a+p)} ${r(b+q)}"/>`:''}</g>`+box(hx-3.2,y+H*.5-6,6.4,34,`rx="3.2" fill="${knob}"`);return}
+    /* відчинена стулка: перспектива навколо завіс */
+    const X=a-g,Y=b-g,A=p+2*g,B=q+2*g,th=tu*.62,ph=ti*.2;
+    const P=(u,v)=>{let px,py,pz;if(tu){const d=s<0?u*A:(1-u)*A;px=s<0?X+d*Math.cos(th):X+A-d*Math.cos(th);py=Y+v*B;pz=d*Math.sin(th)}else{const t=(1-v)*B;px=X+u*A;py=Y+B-t*Math.cos(ph);pz=t*Math.sin(ph)}const m=D/(D-pz*1.6);return r(320+(px-320)*m)+' '+r(250+(py-250)*m)};
+    const e=g/A,f2=g/B,ring=(l,t)=>`M${P(l,t)}L${P(1-l,t)}L${P(1-l,1-t)}L${P(l,1-t)}Z`,kx=s<0?1-e/2:e/2;
+    o+=`<clipPath id="op${i}">${box(X,Y,A,B,'')}</clipPath><image href="${esc(K.view)}" x="${r(x)}" y="${r(y)}" width="${r(W)}" height="${r(H)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#op${i})"/>${box(X,Y,A,B,`fill="none" stroke="${tone(c,-.45)}" stroke-width="5"`)}`
+      +`<path d="${ring(e,f2)}" fill="#dfeee9" fill-opacity=".3"/><path d="${ring(e,f2)}" fill="url(#gl)"/><path d="${ring(0,0)}${ring(e,f2)}" fill="${c}" fill-rule="evenodd" stroke="${lo}" stroke-width="1.6" stroke-linejoin="round"/><path d="${ring(e,f2)}" fill="none" stroke="${lo}" stroke-width="2.4"/><path d="M${P(kx,.5)}L${P(kx,tu||ti?.44:.56)}" stroke="${knob}" stroke-width="7" stroke-linecap="round"/>`});
+  o+=gs.map(([a,b,p,q],i)=>box(a-g,b-g,p+2*g,q+2*g,`fill="transparent" data-s="${i}" style="cursor:pointer"`)).join('');
+  if(sill)o+=box(x-22,y+H+7,W+44,11,'fill="#fff"')+box(x-22,y+H+18,W+44,3,'fill="#c4cbc4"');
+  const ty=y+H+(sill?50:40);
+  o+=`<text x="320" y="${r(ty)}" text-anchor="middle">${w} см</text><text x="${r(x-24)}" y="${r(y+H/2)}" text-anchor="middle" transform="rotate(-90 ${r(x-24)} ${r(y+H/2)})">${h} см</text>`;
+  $('win').innerHTML=o;
+}
+const sash=()=>+document.querySelector('[name=cn]:checked').value;
+const names=n=>n===1?['Стулка']:n===2?['Ліва','Права']:['Ліва','Середня','Права'];
+const opsUi=()=>{const n=sash();$('c-op').innerHTML=names(n).map((t,i)=>`<label class="os"><span>${t}</span><select id="co-${i}">${K.opens.map((o,j)=>`<option value="${j}"${ops[i]===j?' selected':''}>${esc(o[0])}</option>`).join('')}</select></label>`).join('')};
+const cost=(w,h,n,op,c,p,x)=>{const m=w*h/1e4,base=Math.max(K.least,(m*p.m2+(n-1)*K.part+op.slice(0,n).reduce((t,o)=>t+K.opens[o][1],0))*(1+c[2]));
+  const rows=[[`Вікно ${w} × ${h} см, ${c[0].toLowerCase()}, склопакет «${p.name}»`,base],['Монтаж',K.mount]];
+  K.extras.forEach(([t,v,u],i)=>{if(x[i])rows.push([t,v*({'ширина':w/100,'периметр':(w+2*h)/100,'штука':1}[u])])});
+  rows.forEach(r=>r[1]=Math.round(r[1]/10)*10);
+  return{rows,total:Math.round(rows.reduce((t,r)=>t+r[1],0)/100)*100}};
+const cart=Cart(['вікно','вікна','вікон'],'Додати ще вікно');
+let args=[];
+function calc(){
+  const w=+cw.value,h=+ch.value,n=sash(),c=K.colors[+document.querySelector('[name=cc]:checked').value],pi=+document.querySelector('[name=cp]:checked').value,p=C.packs[pi],x=K.extras.map((_,i)=>$('cx-'+i).checked);
+  if($('c-op').children.length!==n){ops=[...OPS[n]];tilt=turn=mode=0;opsUi()}
+  cw.style.setProperty('--p',(w-K.width[0])/(K.width[1]-K.width[0])*100+'%');ch.style.setProperty('--p',(h-K.height[0])/(K.height[1]-K.height[0])*100+'%');
+  $('c-w-o').textContent=w+'\u00a0см';$('c-h-o').textContent=h+'\u00a0см';
+  const q=cost(w,h,n,ops,c,p,x);
+  $('c-rows').innerHTML=q.rows.map(([a,v])=>`<li><span>${esc(nb(a))}</span><span>${uah(v)}</span></li>`).join('');
+  cart.set(nb(`Вікно ${w} × ${h} см, стулок: ${n} (${ops.slice(0,n).map(o=>K.opens[o][0].toLowerCase()).join(', ')}), ${c[0].toLowerCase()}, склопакет «${p.name}»${K.extras.filter((_,i)=>x[i]).map(e=>', '+e[0].toLowerCase()).join('')}`),q.total,nb(`${w} × ${h} см, ${c[0].toLowerCase()}, «${p.name}»`));
+  args=[w,h,n,c[1],x[0],x[2]];draw(...args);openUi();pack(pi);
+}
+/* відчинити вікно на малюнку */
+const openUi=()=>{const l=ops.slice(0,sash());$('c-open').hidden=!l.some(Boolean);$('c-open').textContent=mode===0?'Відчинити':mode===1&&l.some(o=>o===1||o===2)?'Відчинити навстіж':'Зачинити'};
+const swing=m=>{mode=m;openUi();cancelAnimationFrame(raf);const a=[tilt,turn],b=[m===1?1:0,m===2?1:0];if(still){[tilt,turn]=b;draw(...args);return}let t0;
+  const run=t=>{t0??=t;const k=Math.min(1,(t-t0)/520),e=1-(1-k)**3;
+    if(a[0]&&b[1]){const j=e*2;tilt=Math.max(0,1-j);turn=Math.max(0,j-1)}else{tilt=a[0]+(b[0]-a[0])*e;turn=a[1]+(b[1]-a[1])*e}
+    if(tilt<.002)tilt=0;if(turn<.002)turn=0;draw(...args);if(k<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)};
+$('c-open').onclick=()=>{const l=ops.slice(0,sash());swing(mode===0?(l.includes(2)?1:2):mode===1?2:0)};
+$('win').addEventListener('click',e=>{const i=e.target.dataset?.s;if(i===undefined)return;ops[+i]=(ops[+i]+1)%3;opsUi();tilt=turn=0;mode=0;calc()});
+$('c-op').addEventListener('change',e=>{ops[+e.target.id.slice(3)]=+e.target.value;tilt=turn=0;mode=0});
+/* склопакети: скло шарами і звук вулиці */
+const DB=C.packs,maxH=Math.max(...DB.map(p=>p.heat)),maxN=Math.max(...DB.map(p=>p.noise));
+put($('pk'),DB.map((p,i)=>`<label class="pc"><input type="radio" name="pk" id="pk-${i}" value="${i}"${i===K.pack?' checked':''}><span class="h"><b class="d">${esc(p.name)}</b><span>${uah(p.m2)}/м²</span></span><span class="f">${esc(nb(p.for))}</span><span class="m"><span>Тепло</span><i style="--v:${Math.round(p.heat/maxH*100)}%"></i><span>${num(p.heat,2)}</span></span><span class="m"><span>Тиша</span><i style="--v:${Math.round((p.noise-20)/(maxN-20)*100)}%"></i><span>−${p.noise} дБ</span></span></label>`).join(''));
+put($('g3'),'<div>'+'<i><b></b></i>'.repeat(3)+'</div>');
+let packNow=-1;
+function pack(i){
+  if(i===packNow)return;packNow=i;const p=DB[i];$('pk-'+i).checked=true;$('cp-'+i).checked=true;
+  const mm=p.layers.reduce((t,l)=>t+l[1],0),k=5.2;let z=mm/2,j=0;const el=$('g3').firstChild.children;
+  for(const e of el)e.className='no';
+  p.layers.forEach(([t,v,f])=>{if(t==='g'){const e=el[p.layers.length===3&&j===1?2:j];j++;e.className=f||'';e.style.setProperty('--z',z*k+'px');e.style.setProperty('--w',v*k+'px')}z-=v});
+  $('g-cap').textContent=nb(p.layers.map(([t,v,f])=>t==='g'?(f==='t'?'триплекс 3+3 мм':`скло ${v} мм${f==='e'?' з енергоощадним шаром':''}`):`камера ${v} мм${f?' з аргоном':''}`).join(', ').replace(/^./,x=>x.toUpperCase())+`. Разом ${mm} мм.`);
+  street.set();
+}
+const street=(()=>{let ctx,out,low,an,on=false,open=false,timer=0,raf=0;const cv=$('snd-v'),g=cv.getContext('2d'),btn=$('snd');
+  const say=()=>{btn.textContent=on?'Вимкнути звук':'Увімкнути звук вулиці';btn.setAttribute('aria-pressed',on);
+    $('snd-t').textContent=!on?'Спочатку почуєте вулицю з відчиненим вікном, потім вікно зачиниться.':open?'Вікно відчинене. Якщо тихо, додайте гучності.':`Вікно зачинене, склопакет «${DB[packNow].name}»: тихіше на ${DB[packNow].noise} дБ`};
+  const bars=()=>{const n=48,w=cv.width/n,d=on?new Uint8Array(an.frequencyBinCount):0;if(on)an.getByteFrequencyData(d);g.clearRect(0,0,cv.width,cv.height);g.fillStyle='#fff';
+    for(let i=0;i<n;i++){const v=on?Math.max(.03,(d[2+Math.floor(i*i*.045+i*.6)]/255)**1.5):.03,h=v*cv.height;g.globalAlpha=on?.9:.4;g.fillRect(i*w+w*.2,(cv.height-h)/2,w*.6,h)}
+    if(on)raf=requestAnimationFrame(bars)};
+  const make=()=>{if(navigator.audioSession)navigator.audioSession.type='playback';ctx=new(window.AudioContext||window.webkitAudioContext)();const R=ctx.sampleRate,L=R*8,b=ctx.createBuffer(1,L,R),x=b.getChannelData(0);let br=0,p=0;
+    const car=(t,c,w,a)=>a*Math.exp(-((((t-c+12)%8-4)/w)**2));   // машини проїжджають повз
+    for(let i=0;i<L;i++){const t=i/R,w=Math.random()*2-1;br=(br+.02*w)/1.02;p=.86*p+.14*w;const c=car(t,1.4,.7,1)+car(t,4.1,.9,.8)+car(t,6.4,.55,1.1);x[i]=br*1.5*(.55+c*.6)+p*(.10+c*.34)+Math.sin(6.283*(52+6*Math.sin(t*.78))*t)*.05*c}
+    const F=R*.4;for(let i=0;i<F;i++){const k=i/F;x[i]=x[i]*k+x[L-F+i]*(1-k)}
+    const s=ctx.createBufferSource();s.buffer=b;s.loop=true;s.loopEnd=8-.4;low=ctx.createBiquadFilter();low.type='lowpass';out=ctx.createGain();out.gain.value=0;an=ctx.createAnalyser();an.fftSize=2048;an.smoothingTimeConstant=.75;s.connect(low).connect(out).connect(an).connect(ctx.destination);s.start()};
+  const level=()=>{if(!ctx)return;const n=DB[packNow].noise,t=ctx.currentTime,v=!on?0:open?.8:.8*10**(-(n-20)*.95/20-.35);out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(v,t,.16);low.frequency.setTargetAtTime(open?9000:Math.max(260,2600-n*52),t,.16)};
+  const shut=()=>{clearTimeout(timer);timer=setTimeout(()=>{open=false;level();say()},2600)};
+  const stop=()=>{if(!on)return;on=false;open=false;clearTimeout(timer);level();cancelAnimationFrame(raf);bars();say();setTimeout(()=>on||ctx.suspend(),700)};
+  btn.onclick=()=>{if(on){stop();return}if(!ctx)make();ctx.resume();on=true;open=true;level();say();shut();bars()};
+  addEventListener('visibilitychange',()=>document.hidden&&stop());
+  new IntersectionObserver(([e])=>e.isIntersecting||stop()).observe($('sklopakety'));
+  return{set(){level();say();if(!on)bars()}}})();
+$('pk').addEventListener('change',e=>{$('cp-'+e.target.value).checked=true;calc()});
+$('rozrakhunok').addEventListener('input',calc);$('rozrakhunok').addEventListener('change',calc);
+$('c-go').onclick=()=>toForm(main(),cart.text());
+const main=()=>(S.find(s=>s.calc)||S[0]).name;
+opsUi();calc();
+/* підбір */
+Quiz((ans,at)=>{const warm=ans.what<2;let i=at(1)[1];const small=warm&&i===0;if(small)i=1;const p=DB[i],n=at(2)[1],W=130,H=140,q=cost(W,H,2,OPS[2],K.colors[0],p,[]),
+  why=small?`Для житлової кімнати базового склопакета замало, тому найдешевший варіант, який варто брати, це «${p.name}».`:[`Простий склопакет для місць, де взимку не топлять.`,`Дві камери й одне енергоощадне скло. Вистачає для квартири на звичайній вулиці.`,`Два енергоощадні скла й аргон у камерах. Тримає тепло найкраще з усіх.`,`Триплекс і скло різної товщини гасять шум машин і потягів.`][i]||p.for;
+  return{name:`склопакет «${p.name}»`,service:main(),photo:C.quiz.what.a[ans.what][2],text:why,total:q.total*n,basis:`Ціна за ${n===1?'одне':n} ${pl(n,['вікно','вікна','вікон'])} 130 × 140 см з монтажем. Точну назвемо на замірі.`,
+    sum:`Підбір. ${at(0)[1]}: склопакет «${p.name}», вікон: ${n}. Монтаж: ${at(3)[0].toLowerCase()}. Орієнтовно ${uah(q.total*n)}`,
+    apply(){cw.value=W;ch.value=H;$('cn-2').checked=true;$('cp-'+i).checked=true;$('cc-0').checked=true;ops=[...OPS[2]];tilt=turn=mode=0;opsUi();calc();cart.same(n)}}});
+}
+</script>
+
+
+
+</body></html>

@@ -27,3 +27,12 @@ npm run build    # готовий сайт у dist/
 - `public/images/work-mall-1.jpg`, `work-mall-2.jpg` і `public/images/logos/*`: фото та логотипи клієнтів зі старого сайту 333lv.com.ua.
 
 ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): hero `CVcIMnH_7so`, прибирання `Iu6parQAO-U`, хімчистка `5TXz228u4eo`; решту можна знайти за назвою файлу пошуком на Unsplash.
+
+## Шаблони сайтів
+
+Готові сторінки лежать у `public/` і відкриваються за окремими адресами:
+
+- `public/steli/`: натяжні стелі, https://mrfrocor.github.io/Test-base/steli/
+- `public/vikna/`: вікна і двері, https://mrfrocor.github.io/Test-base/vikna/
+
+Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk" style="--ink: #211e1b; --dark: #1d1a18; --soft: #efece8; --light: #ffd9a0; --bar: #ffffff;"><head>
+<html lang="uk" style="--ink: #211e1b; --dark: #1d1a18; --soft: #efece8; --light: #ffd9a0; --call: #ffd9a0; --oncall: #211e1b; --bar: #ffffff;"><head>
 <meta charset="utf-8">
 <title>Натяжні стелі у Львові, ціна з монтажем | Рівна стеля</title>
 <meta name="robots" content="noindex">
@@ -18,10 +18,10 @@ const CONFIG = {
   hours: "щодня 9:00–20:00",
   address: "Львів і область",
   links: { Instagram: "", Telegram: "", Viber: "" },   // порожні посилання не показуються
-  colors: { ink: "#211e1b", dark: "#1d1a18", soft: "#efece8", light: "#ffd9a0", bar: "#ffffff" },
+  colors: { ink: "#211e1b", dark: "#1d1a18", soft: "#efece8", light: "#ffd9a0", call: "#ffd9a0", oncall: "#211e1b", bar: "#ffffff" },
   endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
   demo: true,                           // false, коли сайт уже для справжнього клієнта
-  demoNote: "Зразок сайту. Назва, телефон, ціни, терміни й оплата частинами умовні, фото з Unsplash. На фото «до» бетон домальовано.",
+  demoNote: "Зразок сайту. Назва, телефон, ціни, терміни й оплата частинами умовні, фото з Unsplash. На першому екрані й на фото «до» бетон домальовано.",
   demoWorks: "У зразку стоять фото з Unsplash, площа й ціни умовні. На вашому сайті тут будуть ваші об'єкти.",
 
   // те, що бачать Google і месенджери. Впишіть url (адресу сайту), коли він матиме домен
@@ -34,6 +34,13 @@ const CONFIG = {
 
   // перший екран: одна кімната без світла і зі світлом, для комп'ютера і для телефону
   hero: { off: "foto/hero-vechir.webp", on: "foto/hero-svitlo.webp", offPhone: "foto/hero-vechir-tel.webp", onPhone: "foto/hero-svitlo-tel.webp" },
+  // вступ на першому екрані: бетон, полотно натягується, вмикається світло. Прив'язаний до цих фото кімнати:
+  // поставили свої фото, напишіть build: null
+  build: {
+    hours: [9, 17], steps: ["Бетонна плита", "Натягуємо полотно", "Вмикаємо світло", "Стеля готова"], again: "Показати монтаж",
+    wide:  { photo: "foto/plyta.webp", size: [2200, 1375], h: 422, pos: [.5, .2], vp: [1135, 758], far: [200, 1613, 417], edge: [[0,-4],[2204,-4],[1613,418],[613,418],[578,396],[509,384],[480,394],[407,384],[380,393],[249,381],[0,275]] },
+    phone: { photo: "foto/plyta-tel.webp", size: [1200, 1500], h: 572, pos: [.42, 0], vp: [596, 751], far: [322, 831, 568], edge: [[0,-4],[1204,-4],[1204,276],[831,568],[322,568],[0,352]] }
+  },
   title: "Натяжні стелі у Львові з монтажем за один день",
   lead: "Приїдемо, заміряємо і назвемо точну ціну до початку робіт. Меблі виносити не треба.",
   cta: "Записатися на замір",
@@ -116,7 +123,7 @@ const CONFIG = {
   formDone: "Передзвонимо протягом 15 хвилин у робочий час і домовимося про замір."
 };
 /* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
-const PREVIEW=false,FOTO={"foto/do.webp":[1600,1000,800,"UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAAwAPu1iqk4ppaQiMAgBMB2JZQCuHBuX7xbkTQAUAAD8hXnnReV4u2aNv3r2c9Sxc2r9JsGJWWwEIgvM9G7Mec4JhiArh61AAA=="],"foto/dvorivneva.webp":[1600,1200,800,"UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCsAB6JdlFJ+q+LkXq/BgD+r5bywJVFUvVidhaMvahJq7uXZVabgXZWlmQQfFynY9weqeTkR6XaQioW2tAuRtodrKJAAAA="],"foto/forma.webp":[2000,1250,800,"UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAAwAPu1iqU2ppaQiMAgBMB2JQBadBDwAyN3mh2y3LpZ7AAD+8qB3kivPopGxVHhD2unaEHXRBy0noS3nqY5qFKqaUUf38T/v6+psdc9PDPoKPTPVIjvjFBAAAA=="],"foto/hero-svitlo-tel.webp":[1200,1500,900,"UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoUABkAPu1irVAppSQisBgIATAdiWcAqPQQyxATR9aKTqNL0T66WFOeqbWhgAAA/cxfkjz4qB/puKvSw3LFe93mbAinbb+/OjLhGpEjV1lgJ/lU+nE17gX35r5F//6WLngt2a4/YozTDb65UtKn4vOCpcyQ3x4f5XaOdQ73ml6U4hFfLelAfIdRlZ8t2ZAnwgNAAA=="],"foto/hero-svitlo.webp":[2200,1375,1440,"UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQCdMoADTNI2KDvTQRG0hQAAyjRjrPa5++0nFt50wa21t4vM2+HKvDDuSUIws92Dp2SN9dJo5tYbsqZ9W8UE6Nmmeh4S6+Ns74rvQAAAAA=="],"foto/hero-vechir-tel.webp":[1200,1500,900,"UklGRnIAAABXRUJQVlA4IGYAAACQBACdASoUABkAPu1oqk8ppiOiMBgIATAdiWljPgAduJrSvAkM/TjxRCiJQAAA/uw/3hq3RBz9M16es195mx7rSBxQaHcd317NvczhjoG4zUKnyKvL64im52cRjt76tms8c2owAAA="],"foto/hero-vechir.webp":[2200,1375,1440,"UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZwDImCC+fCx5NToEAAAA/tjw5PYTtl5g3ZrsD2ZW/9ae0nGC9TZ7l0Ac+zqkxrfdwAAA"],"foto/linii.webp":[1600,1200,800,"UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwCw7CHVd+JDx7S6QAD3dR1OACaSnbTrUfAhFKuN9pgp91jY3HLuSmV7/HIvs0A9TkTWWu6lV7JBdGrXtfZfMTf38+am3MOMhmAA"],"foto/matova.webp":[1600,1200,800,"UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDA3B5XC85zHjQ54bMgAP7XK6q3Kd+8z9aCmVi7AYmDNbVy9z8MUL8Tlx07dPJlIYLIkMlxNHkY1iTVx+L0QTgH4HgUXEJWgAAA"],"foto/perimetr.webp":[1600,1200,800,"UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDE2A796RGbUGKAAP7hmT6lRH2ZhmPJyDKPSUpxbERVrIMfFv9bQ+8ppNI8UAz27q8U+4H7drYMnQD9VeMgAAA="],"foto/r1.webp":[1600,1000,800,"UklGRmoAAABXRUJQVlA4IF4AAABQAwCdASoUAAwAPu1kqU2ppaOiMAgBMB2JQBOgBZuRGCRSUAD+5qqx7J1p9qo91uQLnRGaDI8Gac24V7dNvs3LFF1qC5GbOsoMOv4LIQuT7ctExLQUnczyn1Uu9cAA"],"foto/r2.webp":[1000,1333,800,"UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoUABsAPu1kqU2ppaOiMAgBMB2JQBOgBDFPgRKlHCu04wuwLL+gzm86kSSAAP5Rx6ZmYaroDrdhy+uHR5HR4Ahiocfg2Mb/TWbts99eDyLM3+jQPZVOeCEsc8DBmh5vYFqkkE8fneXP+XIiS8K9ysDqgsk0DOk6w2/dbWeP81KOD48dH99FnhGY3vsAa4vpViHUsvcOrOoceE9bWAA="],"foto/r3.webp":[1400,1050,800,"UklGRl4AAABXRUJQVlA4IFIAAAAwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwAASJpQaqrEAP6TSQTmF2rXxVVLXQMLWWlVFXtt42fjOlMJ1uxX3JZzWoA9hyFMcBl9kiDJ8AAA"],"foto/r4.webp":[1500,1125,800,"UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdMoACqCByHyPZ1FWoAADN7GFLZiioeM5sdhEhRTrn6J8PJWNMD4RYxsfTwjA+AdOiR62cP6hu6JifsP1Egu8G4l1QrHs8zmf+UgEAYGzbFGm4X45h3N/wgyyT2e1h2gIfq5+SiMtxf6BRWjFvcRZ0AAAA"],"foto/r5.webp":[1600,1200,800,"UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdGuAAKp3A+Jd2Q7AA/gMe8Qnfgxjq7c+NFjtR5EmMToDSmddWmKgCp0zfi/8jmU+ZVyCkwO0gk3ht9zEzUTkqr9IqAAneqR15AAA="],"foto/tinovyi.webp":[1600,1200,800,"UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA8APu1iqk2ppaQiMAgBMB2JZwCuHBZ5G7z0dRk8b5+EAP5ZXQBL8lXtRbOn5V+mQWvxVxQdjM85hSrXVBoekAjlcjfwe41Z7YIWGgzWvBwA7p3s/BlMAAA="],"foto/trek.webp":[1600,1200,800,"UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwBTAAdGPW68YbStoLIAAP47gm4HZju5tOJnSj337owrdqqtxOKNvrze3G9eiYw1ZyfulBKesxp0S+DQbl3znds/Yw8A3iqA+tc2nEp1EHv4zOsbH/Pj6xwqgr+dd/gAAA=="],"foto/zamir.webp":[1100,1375,800,"UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoUABkAPu1sq1EppaOiqAqpMB2JYwC3uBIq/pdppE/RebF/49jot0GqUfhZ3gAA/gXJEeFaomXvX2C9K+ZaYKKjVoGQ16DCaA4JcREKLLUlXLp2iOjgk8LOAk8c1p5qKZYG7k3VYhHP77E32gTBaf7JNlHS7ZHZ9AcDw1K66BMC3wzrO3HgO/glsymMtFOzmwe3yvYPbObjnLHt5JmCW+ayfsNLdBtfRAA="]},WORKS_SIZES=i=>i%5?'(max-width:760px) 82vw, 32vw':'(max-width:760px) 82vw, 64vw';
+const PREVIEW=false,FOTO={"foto/do.webp":[1600,1000,800,"UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAAwAPu1iqk4ppaQiMAgBMB2JZQCuHBuX7xbkTQAUAAD8hXnnReV4u2aNv3r2c9Sxc2r9JsGJWWwEIgvM9G7Mec4JhiArh61AAA=="],"foto/dvorivneva.webp":[1600,1200,800,"UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCsAB6JdlFJ+q+LkXq/BgD+r5bywJVFUvVidhaMvahJq7uXZVabgXZWlmQQfFynY9weqeTkR6XaQioW2tAuRtodrKJAAAA="],"foto/forma.webp":[2000,1250,800,"UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAAwAPu1iqU2ppaQiMAgBMB2JQBadBDwAyN3mh2y3LpZ7AAD+8qB3kivPopGxVHhD2unaEHXRBy0noS3nqY5qFKqaUUf38T/v6+psdc9PDPoKPTPVIjvjFBAAAA=="],"foto/hero-svitlo-tel.webp":[1200,1500,900,"UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoUABkAPu1irVAppSQisBgIATAdiWcAqPQQyxATR9aKTqNL0T66WFOeqbWhgAAA/cxfkjz4qB/puKvSw3LFe93mbAinbb+/OjLhGpEjV1lgJ/lU+nE17gX35r5F//6WLngt2a4/YozTDb65UtKn4vOCpcyQ3x4f5XaOdQ73ml6U4hFfLelAfIdRlZ8t2ZAnwgNAAA=="],"foto/hero-svitlo.webp":[2200,1375,1440,"UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQCdMoADTNI2KDvTQRG0hQAAyjRjrPa5++0nFt50wa21t4vM2+HKvDDuSUIws92Dp2SN9dJo5tYbsqZ9W8UE6Nmmeh4S6+Ns74rvQAAAAA=="],"foto/hero-vechir-tel.webp":[1200,1500,900,"UklGRnIAAABXRUJQVlA4IGYAAACQBACdASoUABkAPu1oqk8ppiOiMBgIATAdiWljPgAduJrSvAkM/TjxRCiJQAAA/uw/3hq3RBz9M16es195mx7rSBxQaHcd317NvczhjoG4zUKnyKvL64im52cRjt76tms8c2owAAA="],"foto/hero-vechir.webp":[2200,1375,1440,"UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZwDImCC+fCx5NToEAAAA/tjw5PYTtl5g3ZrsD2ZW/9ae0nGC9TZ7l0Ac+zqkxrfdwAAA"],"foto/linii.webp":[1600,1200,800,"UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwCw7CHVd+JDx7S6QAD3dR1OACaSnbTrUfAhFKuN9pgp91jY3HLuSmV7/HIvs0A9TkTWWu6lV7JBdGrXtfZfMTf38+am3MOMhmAA"],"foto/matova.webp":[1600,1200,800,"UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDA3B5XC85zHjQ54bMgAP7XK6q3Kd+8z9aCmVi7AYmDNbVy9z8MUL8Tlx07dPJlIYLIkMlxNHkY1iTVx+L0QTgH4HgUXEJWgAAA"],"foto/perimetr.webp":[1600,1200,800,"UklGRmYAAABXRUJQVlA4IFoAAACQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZQDE2A796RGbUGKAAP7hmT6lRH2ZhmPJyDKPSUpxbERVrIMfFv9bQ+8ppNI8UAz27q8U+4H7drYMnQD9VeMgAAA="],"foto/plyta-tel.webp":[1000,477,0,"UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoUAAoAPu1kqk4ppaQiMAgBMB2JaQAAYcJAY91/hbLgAAD9Qd6lGX2mnermdCO4RuU5N8yIVO2rQ8BYaefnLixmRolxCAAA"],"foto/plyta.webp":[1700,326,0,"UklGRkwAAABXRUJQVlA4IEAAAABwAwCdASoUAAQAPu1iqk2ppaQiMAgBMB2JaQAAQneWuPUuEIAA/qnlJwrQWQkFKIOf0nC/iXP92643GpiuoAAA"],"foto/r1.webp":[1600,1000,800,"UklGRmoAAABXRUJQVlA4IF4AAABQAwCdASoUAAwAPu1kqU2ppaOiMAgBMB2JQBOgBZuRGCRSUAD+5qqx7J1p9qo91uQLnRGaDI8Gac24V7dNvs3LFF1qC5GbOsoMOv4LIQuT7ctExLQUnczyn1Uu9cAA"],"foto/r2.webp":[1000,1333,800,"UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoUABsAPu1kqU2ppaOiMAgBMB2JQBOgBDFPgRKlHCu04wuwLL+gzm86kSSAAP5Rx6ZmYaroDrdhy+uHR5HR4Ahiocfg2Mb/TWbts99eDyLM3+jQPZVOeCEsc8DBmh5vYFqkkE8fneXP+XIiS8K9ysDqgsk0DOk6w2/dbWeP81KOD48dH99FnhGY3vsAa4vpViHUsvcOrOoceE9bWAA="],"foto/r3.webp":[1400,1050,800,"UklGRl4AAABXRUJQVlA4IFIAAAAwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwAASJpQaqrEAP6TSQTmF2rXxVVLXQMLWWlVFXtt42fjOlMJ1uxX3JZzWoA9hyFMcBl9kiDJ8AAA"],"foto/r4.webp":[1500,1125,800,"UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdMoACqCByHyPZ1FWoAADN7GFLZiioeM5sdhEhRTrn6J8PJWNMD4RYxsfTwjA+AdOiR62cP6hu6JifsP1Egu8G4l1QrHs8zmf+UgEAYGzbFGm4X45h3N/wgyyT2e1h2gIfq5+SiMtxf6BRWjFvcRZ0AAAA"],"foto/r5.webp":[1600,1200,800,"UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdGuAAKp3A+Jd2Q7AA/gMe8Qnfgxjq7c+NFjtR5EmMToDSmddWmKgCp0zfi/8jmU+ZVyCkwO0gk3ht9zEzUTkqr9IqAAneqR15AAA="],"foto/tinovyi.webp":[1600,1200,800,"UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA8APu1iqk2ppaQiMAgBMB2JZwCuHBZ5G7z0dRk8b5+EAP5ZXQBL8lXtRbOn5V+mQWvxVxQdjM85hSrXVBoekAjlcjfwe41Z7YIWGgzWvBwA7p3s/BlMAAA="],"foto/trek.webp":[1600,1200,800,"UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwBTAAdGPW68YbStoLIAAP47gm4HZju5tOJnSj337owrdqqtxOKNvrze3G9eiYw1ZyfulBKesxp0S+DQbl3znds/Yw8A3iqA+tc2nEp1EHv4zOsbH/Pj6xwqgr+dd/gAAA=="],"foto/zamir.webp":[1100,1375,800,"UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoUABkAPu1sq1EppaOiqAqpMB2JYwC3uBIq/pdppE/RebF/49jot0GqUfhZ3gAA/gXJEeFaomXvX2C9K+ZaYKKjVoGQ16DCaA4JcREKLLUlXLp2iOjgk8LOAk8c1p5qKZYG7k3VYhHP77E32gTBaf7JNlHS7ZHZ9AcDw1K66BMC3wzrO3HgO/glsymMtFOzmwe3yvYPbObjnLHt5JmCW+ayfsNLdBtfRAA="]},WORKS_SIZES=i=>i%5?'(max-width:760px) 82vw, 32vw':'(max-width:760px) 82vw, 64vw';
 {const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('dusk')}
 </script>
 <style>
@@ -217,7 +224,7 @@ form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}
 .dbar p{margin-right:auto;line-height:1.35}
 .ic{flex:none;width:48px;height:48px;border:1px solid currentColor;border-radius:4px;background:none;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 @media(hover:hover){.dbar .ic:hover{background:#fff;color:#141210}}
-.bar{display:none}.cost{display:none}
+.bar,.fab{display:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:1180px){nav{display:none}}
 @media(max-width:1000px){.quiz .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
@@ -228,11 +235,15 @@ header .in{height:60px;gap:16px}header .btn{display:none}.logo{font-size:21px}
 .two{grid-template-columns:minmax(0,1fr);gap:18px}.btn{width:100%}form{gap:18px}
 #times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chips label{justify-content:center;padding:6px 10px;min-height:50px;line-height:1.2;text-align:center}
 .faq summary{padding:20px 0}.faq details p{padding-right:20px;font-size:17px}
-.bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:auto 1fr;gap:10px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--page)}
+.bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));background:var(--page)}
 .js .bar{transform:translateY(105%);visibility:hidden;transition:transform .3s,visibility .3s}.js .bar.on{transform:none;visibility:visible}
-.bar .btn{min-height:54px;padding:0 14px;font-size:16px;white-space:nowrap}.bar .call{background:var(--soft);color:var(--ink)}
-.bar.sum .call{display:none}.bar.sum .cost{display:grid;align-content:center;padding-right:8px;white-space:nowrap;line-height:1.15}
-.cost small{color:var(--mute);font-size:13px}.cost b{font:600 23px/1.1 "Fixel Display","Fixel zapas D",sans-serif;letter-spacing:-.02em}
+.bar .btn{width:auto;min-height:54px;padding:0 14px;font-size:16px;white-space:nowrap}.bar .call{width:54px;padding:0;background:var(--soft);color:var(--ink)}
+.cost{display:grid;align-content:center;white-space:nowrap;line-height:1.15}.cost small{color:var(--mute);font-size:13px}.cost b{font:600 23px/1.1 "Fixel Display","Fixel zapas D",sans-serif;letter-spacing:-.02em}
+.fab{position:fixed;z-index:29;right:20px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f;touch-action:manipulation}.fab a:active{opacity:.85}
+.fab .fc{background:#fff;color:var(--ink)}.fab .ft{background:var(--call);color:var(--oncall)}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px var(--call);opacity:0;animation:ring 2.2s 6s 4}
 .band{padding-block:64px}
 .quiz .in{grid-template-columns:minmax(0,1fr);gap:24px}.qh .lead{margin-top:14px}.qb{margin-inline:-8px;padding:18px 16px 20px;scroll-margin-top:72px}.qf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.qf img{aspect-ratio:4/3}.qt{grid-template-columns:minmax(0,1fr);gap:8px}.qt button{min-height:54px}
 .qr{grid-template-columns:minmax(0,1fr);gap:18px}.qr img{aspect-ratio:16/10}.rb .btn{width:100%}#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.chips#via label{padding-inline:6px}h2{font-size:clamp(30px,8.6vw,38px)}
@@ -240,9 +251,19 @@ footer.foot{padding:44px 0 28px}footer.foot .in{display:grid;justify-items:start
 html:has(dialog[open]){overflow:hidden}
 }
 @media(max-height:500px) and (min-width:761px){html{scroll-padding-top:55px}header .in{height:56px}header .btn{min-height:44px}}
-@media(max-width:350px){.bar{padding-inline:14px;gap:8px}.bar .btn{padding:0 9px;font-size:15px}.cost b{font-size:21px}.row{gap:10px}form select{padding:0 36px 0 14px;font-size:17px;background-position:right 13px center}}
-@media(max-width:760px) and (max-height:430px){header{position:static}html{scroll-padding-top:0}.bar{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}.bar .btn{min-height:46px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:380px){.cost b{font-size:21px}}
+@media(max-width:350px){.bar{padding-inline:14px;gap:7px}.bar .btn{padding:0 12px;font-size:15px}.bar .call{width:48px}.cost b{font-size:19px}.fab{gap:8px;right:16px}.fab a{width:52px;height:52px}.row{gap:10px}form select{padding:0 36px 0 14px;font-size:17px;background-position:right 13px center}}
+@media(max-width:760px) and (max-height:430px){header{position:static}html{scroll-padding-top:0}.bar{padding-block:6px calc(6px + env(safe-area-inset-bottom,0px))}.bar .btn{min-height:46px}.fab{bottom:calc(8px + env(safe-area-inset-bottom,0px))}.fab a{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+/* рух */
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+@keyframes lamp{0%{filter:brightness(.2) saturate(.6)}14%{filter:brightness(.72) saturate(.8)}24%{filter:brightness(.34) saturate(.7)}100%{filter:brightness(1) saturate(1)}}
+.faq [open]>p{animation:up .4s}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.lamp img,img.rv.lamp{filter:brightness(.2) saturate(.6)}.rv.lamp.go img,img.rv.lamp.go{filter:none;animation:lamp 1.4s var(--d) backwards}
 :root{color-scheme:light;--page:#fff;--mute:#69625b;--line:#d9d3cc;--field:#b9b1a8;--btn:var(--ink);--onbtn:#fff;--btnh:#3d3732}
 /* перший екран */
 .hero{position:relative;color:#fff;background:var(--dark);height:calc(100vh - 76px);height:calc(100svh - 76px);min-height:600px;max-height:1000px;overflow:hidden;display:flex;align-items:flex-end}
@@ -252,6 +273,11 @@ html:has(dialog[open]){overflow:hidden}
 .hero::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(#14110e00,#14110e7a 42%,#14110ed9);pointer-events:none}
 .hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:28px 64px;align-items:end;padding-bottom:30px}
 .dusk .hero .on{opacity:.04}
+.hero picture:first-of-type{filter:brightness(var(--day,1))}.dusk .hero picture:first-of-type{filter:brightness(1.7)}
+#slab{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;pointer-events:none}#slab.on{opacity:1}
+.step{position:absolute;z-index:2;top:26px;left:max(40px,calc((100% - 1400px)/2));display:flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;border-radius:4px;background:#14110ed1;color:#fff;font-weight:600;font-size:17px;line-height:1.2;white-space:nowrap}
+.step b{font:600 22px/1 "Fixel Display","Fixel zapas D",sans-serif;color:var(--light);min-width:2.9em}
+.again{border:0;cursor:pointer;animation:up .4s}
 .hero h1{max-width:12.6em;font-size:clamp(39px,4.65vw,80px)}
 .act{display:grid;gap:20px;justify-items:start;padding-bottom:8px}
 .act .go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
@@ -279,7 +305,7 @@ html:has(dialog[open]){overflow:hidden}
 .t .p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
 .t.is .p{grid-template-rows:1fr}
 .t .p>div{overflow:hidden;visibility:hidden;transition:visibility .4s}.t.is .p>div{visibility:visible}
-.t .p img{display:none}
+.t .p img{display:none}.live .stage img.is,.live .t.is .p img{animation:lamp 1.3s backwards}
 .t .p p{color:var(--mute);max-width:44ch;font-size:18px}
 .link{display:inline-block;text-align:left;margin:14px 0 26px;padding:9px 0;border:0;background:none;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;cursor:pointer}
 @media(hover:hover){.link:hover{text-decoration-thickness:2px}}
@@ -311,6 +337,7 @@ html:has(dialog[open]){overflow:hidden}
 .stp{flex:none;display:flex;align-items:center;gap:6px}.stp b{min-width:2.2em;text-align:center}
 .stp .ic{border-color:var(--field)}@media(hover:hover){.stp .ic:hover{background:#fff;color:var(--ink)}}
 .plan{width:100%;height:auto;aspect-ratio:640/450;overflow:visible}
+.plan.go .gl{stroke-dasharray:1 1;animation:draw 1.5s cubic-bezier(.4,0,.2,1) backwards}.plan.go circle{animation:glow .7s .8s backwards}@keyframes draw{from{stroke-dashoffset:1}}@keyframes glow{from{opacity:0}}
 .plan text{font:500 19px "Fixel Text",sans-serif;fill:#b3aaa0}
 .res{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
 .res .tot{font-size:clamp(46px,5.6vw,88px);line-height:1;letter-spacing:-.035em}
@@ -364,7 +391,7 @@ html:has(dialog[open]){overflow:hidden}
 .hero .in{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:10px}
 .hero h1{font-size:clamp(30px,8.6vw,42px)}
 .act{gap:18px;padding:0}.act .go{width:100%}.act .go span{display:none}
-.dim{grid-template-columns:1fr auto;gap:0 12px;font-size:15px}.dim input{grid-column:1/-1;grid-row:2;height:44px}
+.dim{grid-template-columns:1fr auto;gap:0 12px;font-size:15px;padding-right:142px}.step{top:16px;left:20px;font-size:16px;padding:0 14px;min-height:46px}.step b{font-size:20px}.dim input{grid-column:1/-1;grid-row:2;height:44px}
 .types h2{margin-bottom:26px}
 .ba{padding-top:8px}.cmp{width:calc(100% + 40px);margin-inline:-20px;aspect-ratio:4/5;max-height:none}.cmp img{object-position:34% 0}
 .t h3 button{position:relative;padding:18px 44px 18px 0;flex-direction:column;gap:5px}.t h3 .d{font-size:25px}
@@ -384,6 +411,8 @@ html:has(dialog[open]){overflow:hidden}
 
 @media(max-width:760px) and (max-height:430px){.hero{height:auto;min-height:0;padding-top:72px}.hero .in{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px 24px}.hero h1{font-size:28px}.act{gap:12px}.act .lead{font-size:15px}.hero::after{inset:0;background:linear-gradient(#14110e80,#14110eb3 50%,#14110ed9)}}
 @media(max-width:760px) and (max-height:700px) and (min-height:431px){.hero::after{inset:0;background:linear-gradient(#14110e00,#14110e9c 36%,#14110ed9)}}
+
+@media(max-width:350px){.dim{padding-right:122px;font-size:13px}}
 /* шрифт Fixel, MacPaw, вільна ліцензія OFL */
 @font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-latin-500.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
 @font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-cyrillic-500.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
@@ -408,9 +437,11 @@ html:has(dialog[open]){overflow:hidden}
 <nav aria-label="Розділи"><a href="#steli">Стелі й ціни</a><a href="#pidbir">Підбір</a><a href="#rozrakhunok">Калькулятор</a><a href="#roboty">Роботи</a><a href="#pytannia">Питання</a></nav>
 <a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a></div></header>
 <main id="top">
-<section class="hero" id="hero">
+<section class="hero" id="hero" style="--on: 1;">
 <picture><source media="(max-width:760px)" id="h-off-s" srcset="foto/hero-vechir-tel-900.webp 900w, foto/hero-vechir-tel.webp 1200w" sizes="(min-resolution:2.5dppx) 68vw, 100vw"><img id="h-off" alt="" width="2200" height="1375" fetchpriority="high" srcset="foto/hero-vechir-1440.webp 1440w, foto/hero-vechir.webp 2200w" sizes="100vw" src="foto/hero-vechir.webp" style="--b:url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JZwDImCC+fCx5NToEAAAA/tjw5PYTtl5g3ZrsD2ZW/9ae0nGC9TZ7l0Ac+zqkxrfdwAAA);--bt:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQBACdASoUABkAPu1oqk8ppiOiMBgIATAdiWljPgAduJrSvAkM/TjxRCiJQAAA/uw/3hq3RBz9M16es195mx7rSBxQaHcd317NvczhjoG4zUKnyKvL64im52cRjt76tms8c2owAAA=)"></picture>
 <picture class="on"><source media="(max-width:760px)" id="h-on-s" srcset="foto/hero-svitlo-tel-900.webp 900w, foto/hero-svitlo-tel.webp 1200w" sizes="(min-resolution:2.5dppx) 68vw, 100vw"><img id="h-on" alt="Вітальня з натяжною стелею і прихованою підсвіткою" width="2200" height="1375" srcset="foto/hero-svitlo-1440.webp 1440w, foto/hero-svitlo.webp 2200w" sizes="100vw" src="foto/hero-svitlo.webp" style="--b:url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwBACdASoUAAwAPu1iqU2ppaOiMAgBMB2JZQCdMoADTNI2KDvTQRG0hQAAyjRjrPa5++0nFt50wa21t4vM2+HKvDDuSUIws92Dp2SN9dJo5tYbsqZ9W8UE6Nmmeh4S6+Ns74rvQAAAAA==);--bt:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoUABkAPu1irVAppSQisBgIATAdiWcAqPQQyxATR9aKTqNL0T66WFOeqbWhgAAA/cxfkjz4qB/puKvSw3LFe93mbAinbb+/OjLhGpEjV1lgJ/lU+nE17gX35r5F//6WLngt2a4/YozTDb65UtKn4vOCpcyQ3x4f5XaOdQ73ml6U4hFfLelAfIdRlZ8t2ZAnwgNAAA==)"></picture>
+<canvas id="slab" aria-hidden="true"></canvas>
+<p class="step" id="step" aria-hidden="true" hidden=""><b></b><span></span></p><button class="step again" type="button" id="replay" hidden=""><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 10a6.5 6.5 0 1 1-2-4.7L17 7.5M17 3v4.500h-4.500"></path></svg><span>Показати монтаж</span></button>
 <div class="in"><h1 data-t="title">Натяжні стелі у&nbsp;Львові з&nbsp;монтажем за&nbsp;один день</h1>
 <div class="act"><p class="lead" data-t="lead">Приїдемо, заміряємо і&nbsp;назвемо точну ціну до&nbsp;початку робіт. Меблі виносити не&nbsp;треба.</p><div class="go"><a class="btn w" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a><span data-t="ctaNote">Замір безкоштовний</span></div></div>
 <div class="dim"><label for="dim" data-t="dimmer">Світло на&nbsp;стелі</label><input type="range" id="dim" min="0" max="100" value="100"><output id="dim-o" for="dim">100%</output></div></div>
@@ -424,8 +455,8 @@ html:has(dialog[open]){overflow:hidden}
 <div class="ctl"><fieldset><legend>Стеля</legend><div class="chips" id="c-type"><label><input type="radio" name="ctype" id="c-0" value="0" checked="">Світлові лінії</label><label><input type="radio" name="ctype" id="c-1" value="1">Підсвітка по&nbsp;периметру</label><label><input type="radio" name="ctype" id="c-2" value="2">Тіньовий профіль</label><label><input type="radio" name="ctype" id="c-3" value="3">Матова</label><label><input type="radio" name="ctype" id="c-4" value="4">Дворівнева</label><label><input type="radio" name="ctype" id="c-5" value="5">Трекове світло</label></div></fieldset>
 <div><div class="row"><label for="c-area">Площа кімнати</label><b id="c-area-o">20&nbsp;м²</b></div><input type="range" id="c-area" min="5" max="80" style="--p: 20%;"></div>
 <div class="row"><span class="l">Вбудовані світильники</span><div class="stp"><button class="ic" type="button" id="c-less" aria-label="Менше світильників"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M2 8h12"></path></svg></button><b id="c-lamps" aria-live="polite">6</b><button class="ic" type="button" id="c-more" aria-label="Більше світильників"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2"><path d="M2 8h12M8 2v12"></path></svg></button></div></div></div></div>
-<div><svg class="plan" id="plan" viewBox="0 0 640 450" role="img" aria-label="План кімнати зі стелею"><rect x="140.6" y="51.7" width="390.7" height="300.6" fill="#2b2723"></rect><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="28.6" stroke-opacity="0.05" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="16.900000000000002" stroke-opacity="0.1" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="9.1" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#fff8ec" stroke-width="3.3800000000000003" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="28.6" stroke-opacity="0.05" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="16.900000000000002" stroke-opacity="0.1" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="9.1" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#fff8ec" stroke-width="3.3800000000000003" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="205.8" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="205.8" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="205.8" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="336.0" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="336.0" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="336.0" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="466.2" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="466.2" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="466.2" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="205.8" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="205.8" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="205.8" cy="313.2" r="4.2" fill="#fff8ec"></circle><circle cx="336.0" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="336.0" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="336.0" cy="313.2" r="4.2" fill="#fff8ec"></circle><circle cx="466.2" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="466.2" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="466.2" cy="313.2" r="4.2" fill="#fff8ec"></circle><rect x="140.6" y="51.7" width="390.7" height="300.6" fill="none" stroke="#f6f2ed" stroke-width="5"></rect><path d="M531.4 138.9v126.2" stroke="#1d1a18" stroke-width="5"></path><path d="M528.9 138.9v126.2m5 0v-126.2" stroke="#f6f2ed" stroke-width="1.5"></path><path d="M158.6 352.3h52.0" stroke="#1d1a18" stroke-width="7"></path><path d="M158.6 352.3v52.0a52.0 52.0 0 0 0 52.0 -52.0" fill="none" stroke="#b3aaa0" stroke-width="1.5"></path><text x="336.0" y="386.3" text-anchor="middle">5,1 м</text><text x="124.6" y="208.0" text-anchor="end">3,9 м</text></svg>
-<div class="res"><p class="tl" id="c-tl" hidden="">Разом за 1&nbsp;кімнату</p><div class="tot d" id="c-total" aria-live="polite">≈&nbsp;23&nbsp;000&nbsp;грн</div><p class="parts" id="c-parts">або 5 платежів по&nbsp;≈ 4&nbsp;600&nbsp;грн</p><ul id="c-rows"><li><span>Полотно, 20&nbsp;м²&nbsp;×&nbsp;450&nbsp;грн</span><span>9&nbsp;000&nbsp;грн</span></li><li><span>Світлові лінії, 8,5&nbsp;м&nbsp;×&nbsp;1&nbsp;400&nbsp;грн</span><span>11&nbsp;900&nbsp;грн</span></li><li><span>Світильники, 6 шт.&nbsp;×&nbsp;350&nbsp;грн</span><span>2&nbsp;100&nbsp;грн</span></li></ul><ul class="saved" id="c-saved" hidden=""></ul><div class="rb"><button class="btn w" type="button" id="c-go">Записатися з цим розрахунком</button><button class="btn o" type="button" id="c-add">Додати ще кімнату</button></div></div></div></div></section>
+<div><svg class="plan" id="plan" viewBox="0 0 640 450" role="img" aria-label="План кімнати зі стелею"><rect x="140.6" y="51.7" width="390.7" height="300.6" fill="#2b2723"></rect><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="28.6" stroke-opacity="0.05" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="16.900000000000002" stroke-opacity="0.1" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#ffd9a0" stroke-width="9.1" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 141.9h320.4" fill="none" stroke="#fff8ec" stroke-width="3.3800000000000003" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="28.6" stroke-opacity="0.05" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="16.900000000000002" stroke-opacity="0.1" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#ffd9a0" stroke-width="9.1" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><path d="M175.8 262.1h320.4" fill="none" stroke="#fff8ec" stroke-width="3.3800000000000003" stroke-opacity="1" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"></path><circle cx="205.8" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="205.8" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="205.8" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="336.0" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="336.0" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="336.0" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="466.2" cy="90.8" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="466.2" cy="90.8" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="466.2" cy="90.8" r="4.2" fill="#fff8ec"></circle><circle cx="205.8" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="205.8" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="205.8" cy="313.2" r="4.2" fill="#fff8ec"></circle><circle cx="336.0" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="336.0" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="336.0" cy="313.2" r="4.2" fill="#fff8ec"></circle><circle cx="466.2" cy="313.2" r="15" fill="#ffd9a0" opacity=".12"></circle><circle cx="466.2" cy="313.2" r="9" fill="#ffd9a0" opacity=".25"></circle><circle cx="466.2" cy="313.2" r="4.2" fill="#fff8ec"></circle><rect x="140.6" y="51.7" width="390.7" height="300.6" fill="none" stroke="#f6f2ed" stroke-width="5"></rect><path d="M531.4 138.9v126.2" stroke="#1d1a18" stroke-width="5"></path><path d="M528.9 138.9v126.2m5 0v-126.2" stroke="#f6f2ed" stroke-width="1.5"></path><path d="M158.6 352.3h52.0" stroke="#1d1a18" stroke-width="7"></path><path d="M158.6 352.3v52.0a52.0 52.0 0 0 0 52.0 -52.0" fill="none" stroke="#b3aaa0" stroke-width="1.5"></path><text x="336.0" y="386.3" text-anchor="middle">5,1 м</text><text x="124.6" y="208.0" text-anchor="end">3,9 м</text></svg>
+<div class="res"><p class="tl" id="c-tl" hidden="">Разом за 1&nbsp;кімнату</p><div class="tot d" id="c-total">≈&nbsp;23&nbsp;000&nbsp;грн</div><span class="sr" id="c-live" aria-live="polite"></span><p class="parts" id="c-parts">або 5 платежів по&nbsp;≈ 4&nbsp;600&nbsp;грн</p><ul id="c-rows"><li><span>Полотно, 20&nbsp;м²&nbsp;×&nbsp;450&nbsp;грн</span><span>9&nbsp;000&nbsp;грн</span></li><li><span>Світлові лінії, 8,5&nbsp;м&nbsp;×&nbsp;1&nbsp;400&nbsp;грн</span><span>11&nbsp;900&nbsp;грн</span></li><li><span>Світильники, 6 шт.&nbsp;×&nbsp;350&nbsp;грн</span><span>2&nbsp;100&nbsp;грн</span></li></ul><ul class="saved" id="c-saved" hidden=""></ul><div class="rb"><button class="btn w" type="button" id="c-go">Записатися з цим розрахунком</button><button class="btn o" type="button" id="c-add">Додати ще кімнату</button></div></div></div></div></section>
 <section class="band" id="roboty"><div class="in"><div class="wh"><h2 data-t="worksTitle">Наші роботи</h2><p data-demo="">У&nbsp;зразку стоять фото з&nbsp;Unsplash, площа й&nbsp;ціни умовні. На&nbsp;вашому сайті тут будуть ваші об'єкти.</p></div><div class="works" id="works"><figure><button type="button" data-w="0" aria-label="Відкрити фото: Вітальня в старому будинку"><img src="foto/r5.webp" alt="Вітальня в старому будинку. Матова зі збереженим карнизом" width="1600" height="1200" srcset="foto/r5-800.webp 800w, foto/r5.webp 1600w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 64vw" style="background:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdGuAAKp3A+Jd2Q7AA/gMe8Qnfgxjq7c+NFjtR5EmMToDSmddWmKgCp0zfi/8jmU+ZVyCkwO0gk3ht9zEzUTkqr9IqAAneqR15AAA=) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Вітальня в&nbsp;старому будинку</b><span>Матова зі&nbsp;збереженим карнизом</span><span class="fx">22&nbsp;м², ≈&nbsp;9&nbsp;900&nbsp;грн</span><button class="link" type="button" data-like="0">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="1" aria-label="Відкрити фото: Кухня"><img src="foto/r2.webp" alt="Кухня. Біла матова, 6 світильників" width="1000" height="1333" srcset="foto/r2-800.webp 800w, foto/r2.webp 1000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 32vw" style="background:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAQBQCdASoUABsAPu1kqU2ppaOiMAgBMB2JQBOgBDFPgRKlHCu04wuwLL+gzm86kSSAAP5Rx6ZmYaroDrdhy+uHR5HR4Ahiocfg2Mb/TWbts99eDyLM3+jQPZVOeCEsc8DBmh5vYFqkkE8fneXP+XIiS8K9ysDqgsk0DOk6w2/dbWeP81KOD48dH99FnhGY3vsAa4vpViHUsvcOrOoceE9bWAA=) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Кухня</b><span>Біла матова, 6 світильників</span><span class="fx">14&nbsp;м², ≈&nbsp;8&nbsp;400&nbsp;грн</span><button class="link" type="button" data-like="1">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="2" aria-label="Відкрити фото: Кухня-їдальня"><img src="foto/r3.webp" alt="Кухня-їдальня. Матова, 8 світильників над робочою зоною" width="1400" height="1050" srcset="foto/r3-800.webp 800w, foto/r3.webp 1400w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 32vw" style="background:url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JZwAASJpQaqrEAP6TSQTmF2rXxVVLXQMLWWlVFXtt42fjOlMJ1uxX3JZzWoA9hyFMcBl9kiDJ8AAA) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Кухня-їдальня</b><span>Матова, 8 світильників над робочою зоною</span><span class="fx">18&nbsp;м², ≈&nbsp;10&nbsp;900&nbsp;грн</span><button class="link" type="button" data-like="2">Хочу так само</button></figcaption></figure><figure><button type="button" data-w="3" aria-label="Відкрити фото: Вітальня"><img src="foto/r4.webp" alt="Вітальня. Дворівнева з прихованою підсвіткою" width="1500" height="1125" srcset="foto/r4-800.webp 800w, foto/r4.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 49vw, (max-width:760px) 82vw, 32vw" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdMoACqCByHyPZ1FWoAADN7GFLZiioeM5sdhEhRTrn6J8PJWNMD4RYxsfTwjA+AdOiR62cP6hu6JifsP1Egu8G4l1QrHs8zmf+UgEAYGzbFGm4X45h3N/wgyyT2e1h2gIfq5+SiMtxf6BRWjFvcRZ0AAAA) 50%/cover" loading="lazy" decoding="async"></button><figcaption><b>Вітальня</b><span>Дворівнева з&nbsp;прихованою підсвіткою</span><span class="fx">28&nbsp;м², ≈&nbsp;32&nbsp;200&nbsp;грн</span><button class="link" type="button" data-like="3">Хочу так само</button></figcaption></figure></div></div></section>
 <section class="band how"><div class="in"><img id="how-img" alt="Майстер звіряє план кімнати" loading="lazy" src="foto/zamir.webp" width="1100" height="1375" srcset="foto/zamir-800.webp 800w, foto/zamir.webp 1100w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 55vw, (max-width:1000px) 92vw, 40vw" style="background:url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoUABkAPu1sq1EppaOiqAqpMB2JYwC3uBIq/pdppE/RebF/49jot0GqUfhZ3gAA/gXJEeFaomXvX2C9K+ZaYKKjVoGQ16DCaA4JcREKLLUlXLp2iOjgk8LOAk8c1p5qKZYG7k3VYhHP77E32gTBaf7JNlHS7ZHZ9AcDw1K66BMC3wzrO3HgO/glsymMtFOzmwe3yvYPbObjnLHt5JmCW+ayfsNLdBtfRAA=) 50%/cover" decoding="async"><div><h2 data-t="stepsTitle">Від дзвінка до&nbsp;готової стелі</h2><ol id="steps"><li><h3>Дзвінок</h3><p>Передзвонюємо за&nbsp;15 хвилин, питаємо розміри і&nbsp;домовляємося про час заміру.</p></li><li><h3>Замір</h3><p>Приїжджаємо зі&nbsp;зразками, міряємо лазером і&nbsp;рахуємо ціну на&nbsp;місці.</p></li><li><h3>Договір</h3><p>Ціна в&nbsp;договорі не&nbsp;змінюється. Полотно виготовляємо за&nbsp;2–4 дні.</p></li><li><h3>Монтаж</h3><p>За&nbsp;один день натягуємо стелю, вішаємо світильники і&nbsp;прибираємо за&nbsp;собою.</p></li></ol></div></div></section>
 <section class="band" id="reviews" hidden=""><div class="in"><h2 data-t="reviewsTitle">Відгуки</h2><div class="rev" id="rev"></div></div></section>
@@ -445,13 +476,14 @@ html:has(dialog[open]){overflow:hidden}
 </form>
 <div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Передзвонимо протягом 15 хвилин у&nbsp;робочий час і&nbsp;домовимося про замір.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
 </main>
-<footer class="foot"><div class="in"><a class="logo" href="#top" data-t="name">Рівна стеля</a><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">щодня 9:00–20:00</span><span data-t="address">Львів і&nbsp;область</span><span id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни, терміни й&nbsp;оплата частинами умовні, фото з&nbsp;Unsplash. На&nbsp;фото «до» бетон домальовано.</p></div></footer>
+<footer class="foot"><div class="in"><a class="logo" href="#top" data-t="name">Рівна стеля</a><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">щодня 9:00–20:00</span><span data-t="address">Львів і&nbsp;область</span><span id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни, терміни й&nbsp;оплата частинами умовні, фото з&nbsp;Unsplash. На&nbsp;першому екрані й&nbsp;на фото «до» бетон домальовано.</p></div></footer>
 <dialog id="box" aria-label="Перегляд фото"><img id="box-img" alt="" draggable="false" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><div class="dbar"><p id="box-cap"></p>
 <button class="ic" type="button" id="box-prev" aria-label="Попереднє фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.5 4l-6 6 6 6"></path></svg></button>
 <button class="ic" type="button" id="box-next" aria-label="Наступне фото"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.5 4l6 6-6 6"></path></svg></button>
 <button class="ic" type="button" id="box-x" aria-label="Закрити"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div></dialog>
 <dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" class="h3">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон, вибрану послугу, розрахунок, спосіб зв'язку і&nbsp;зручний час для дзвінка.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;домовитися про замір. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
-<div class="bar" id="bar"><a class="btn call" data-tel="Подзвонити" href="tel:+380670000000">Подзвонити</a><p class="cost"><small>Орієнтовно</small><b id="bar-sum">≈&nbsp;23&nbsp;000&nbsp;грн</b></p><a class="btn" id="bar-go" href="#zaiavka" data-t="cta">Записатися на&nbsp;замір</a></div>
+<div class="bar" id="bar"><p class="cost"><small>Орієнтовно</small><b id="bar-sum">≈&nbsp;23&nbsp;000&nbsp;грн</b></p><a class="btn" id="bar-go" href="#zaiavka">Записатися</a><a class="btn call" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.5C3.6 13.300 10.700 20.400 19.500 21a1.400 1.400 0 0 0 1.500-1.400v-3.200a1.400 1.400 0 0 0-1.100-1.400l-3.200-.7a1.400 1.400 0 0 0-1.300.4l-1.300 1.400a13 13 0 0 1-5.200-5.200l1.400-1.300a1.400 1.400 0 0 0 .4-1.300L9 4.100A1.400 1.400 0 0 0 7.600 3z"></path></svg></a></div>
+<div class="fab" id="fab"><a class="fc" href="#rozrakhunok" aria-label="Калькулятор ціни"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="17" height="21" rx="2.5"></rect><path d="M8.5 7h9v3.5h-9zM9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01"></path></svg></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.5C3.6 13.300 10.700 20.400 19.500 21a1.400 1.400 0 0 0 1.500-1.400v-3.200a1.400 1.400 0 0 0-1.100-1.400l-3.200-.7a1.400 1.400 0 0 0-1.300.4l-1.300 1.400a13 13 0 0 1-5.200-5.200l1.400-1.300a1.400 1.400 0 0 0 .4-1.300L9 4.100A1.400 1.400 0 0 0 7.600 3z"></path></svg></a></div>
 <script>
 {
 const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -493,6 +525,7 @@ if(!PREVIEW){
 const text=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
 const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});
 all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
 put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
 $('note').textContent=C.demo?nb(C.demoNote):'';$('note').hidden=!C.demo;
@@ -544,22 +577,24 @@ $('form').addEventListener('submit',async e=>{
 /* як використовуємо дані */
 put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
 const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();if(location.hash==='#pryv')pv.showModal();
-/* нижня панель на телефоні: ховається, коли на екрані вже є та сама кнопка, а в калькуляторі показує суму */
-{const bar=$('bar'),go=$('bar-go'),seen=new Set(),zone=$('rozrakhunok');let sum=false;
-const watch=(f,o)=>new IntersectionObserver(es=>es.forEach(f),o);
-const io=watch(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);bar.classList.toggle('on',!seen.size)});
-[document.querySelector('.hero .btn'),$('c-go'),$('form').parentElement].forEach(e=>io.observe(e));
-watch(e=>{sum=e.isIntersecting;bar.classList.toggle('sum',sum);go.textContent=sum?'Записатися':nb(C.cta)},{rootMargin:'-45% 0px -45%'}).observe(zone);
-watch(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);bar.classList.toggle('on',!seen.size)},{rootMargin:'-40% 0px -40%'}).observe($('pidbir'));
-go.addEventListener('click',e=>{if(sum){e.preventDefault();$('c-go').click()}})}
+/* телефон: справа внизу дзвінок і калькулятор. У самому калькуляторі замість них смуга з сумою, біля форми вони ховаються */
+{const bar=$('bar'),fab=$('fab'),go=$('c-go'),form=$('form').parentElement,seen=new Set();let sum=false;
+const upd=()=>{bar.classList.toggle('on',sum&&!seen.size);fab.classList.toggle('off',sum||seen.has(form))};
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));upd()});io.observe(go);io.observe(form);
+new IntersectionObserver(es=>{sum=es.at(-1).isIntersecting;upd()},{rootMargin:'-45% 0px -45%'}).observe($('rozrakhunok'));
+$('bar-go').addEventListener('click',e=>{e.preventDefault();go.click()})}
 /* кілька кімнат або вікон в одному розрахунку */
 const pl=(n,f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
 const Cart=(one,add)=>{const saved=[];let now={label:'',total:0};
   const sum=()=>saved.reduce((t,x)=>t+x.total,now.total);
   /* однакові збережені йдуть одним рядком */
   const rows=()=>[...saved.reduce((m,x)=>{const o=m.get(x.label);o?(o.n++,o.total+=x.total):m.set(x.label,{...x,n:1});return m},new Map).values()].map(x=>({...x,text:x.label+(x.n>1?`, ${x.n}\u00a0шт.`:'')}));
+  /* сума дораховується на очах, а для програм читання з екрана звучить один раз */
+  let shown=0,raf=0,live=0;const paint=v=>{$('c-total').textContent=$('bar-sum').textContent='≈\u00a0'+uah(v)};
+  const roll=t=>{cancelAnimationFrame(raf);clearTimeout(live);live=setTimeout(()=>text($('c-live'),'Орієнтовно '+uah(t)),700);if(still||!shown||document.hidden){shown=t;paint(t);return}
+    const a=shown;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);shown=p<1?a+(t-a)*(1-(1-p)**3):t;paint(p<1?Math.round(shown/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)};
   const draw=()=>{const n=saved.length+1,t=sum(),k=C.calc.parts;
-    $('c-total').textContent=$('bar-sum').textContent='≈\u00a0'+uah(t);
+    roll(t);
     $('c-tl').hidden=n<2;$('c-tl').textContent=`Разом за ${n}\u00a0${pl(n,one)}`;
     $('c-parts').hidden=!k;$('c-parts').textContent=k?nb(`або ${k} платежів по ≈ ${uah(Math.ceil(t/k/10)*10)}`):'';
     $('c-saved').hidden=n<2;$('c-saved').innerHTML=n<2?'':[...rows(),{...now,n:1,now:1}].map((x,i)=>`<li><span>${i+1}. ${esc(x.short+(x.n>1?`, ${x.n}\u00a0шт.`:''))}</span><span>${uah(x.total)}</span>${!x.now?`<button type="button" data-del="${esc(x.label)}" aria-label="Прибрати: ${esc(x.label)}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"/></svg></button>`:'<em>зараз</em>'}</li>`).join('');
@@ -578,6 +613,7 @@ const Quiz=result=>{const K=C.quiz,keys=Object.keys(K).filter(k=>K[k].q),ans={},
       $('q-go').onclick=()=>toForm(r.service,nb(r.sum));$('q-calc').onclick=()=>{r.apply();$('rozrakhunok').scrollIntoView()};$('q-re').onclick=()=>{n=0;for(const x in ans)delete ans[x];draw(true)};
     }else{const a=K[k].a,ph=a.some(x=>x[2]);text(t,K[k].q);if(o.className!==(ph?'qf':'qt'))o.className=ph?'qf':'qt';
       put(o,a.map((x,i)=>`<button type="button" data-a="${i}"${ans[k]===i?' class="is"':''}>${x[2]?pic(x[2],'','(max-width:760px) 44vw, 24vw'):''}<span>${esc(nb(x[0]))}</span></button>`).join(''))}
+    if(focus&&!still)[t,...o.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateX(26px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*50,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
     if(focus){const b=$('q').getBoundingClientRect().top;if(b<60||b>innerHeight*.45)$('q').scrollIntoView({block:'start'});$('q').focus({preventScroll:true})}};
   o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;all('[data-a]',o).forEach(x=>x.classList.toggle('is',x===b));ans[keys[n]]=+b.dataset.a;setTimeout(()=>{n++;draw(true)},still?0:220)});
   $('q-back').onclick=()=>{n--;draw(true)};draw()};
@@ -595,21 +631,61 @@ $('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value=''
 addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]');
   const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
   next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  const io=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:v})=>{if(!v)return;io.unobserve(e);e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv)}),{rootMargin:'0px 0px -11%'});
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');io.observe(e)})};
 /* перший екран: світло на стелі */
 const wide=(s,q)=>{const f=FOTO[s];return f?.[2]?`${s.replace(/(\.\w+)$/,'-'+f[2]+'$1')} ${f[2]}w, ${s} ${f[0]}w`:s};
 const setImg=(i,d,m)=>{const s=$(i+'-s'),e=$(i),a=(o,k,v)=>o.getAttribute(k)!==v&&o.setAttribute(k,v);a(s,'srcset',wide(m));a(s,'sizes','(min-resolution:2.5dppx) 68vw, 100vw');a(e,'srcset',wide(d));a(e,'sizes','100vw');a(e,'src',d);if(FOTO[d]&&FOTO[m])a(e,'style',`--b:${blur(d)};--bt:${blur(m)}`)};
 for(const k of['off','on'])setImg('h-'+k,C.hero[k],C.hero[k+'Phone']);
 fill($('how-img'),C.stepsPhoto,'(max-width:1000px) 92vw, 40vw');fill($('ask-img'),C.formPhoto,'100vw');
-const dim=$('dim'),hero=$('hero');let touched=false;
+const dim=$('dim'),hero=$('hero');let film=0,shows=0;   // film: номер показу вступу, 0 означає, що світлом керує людина
 const light=v=>{hero.style.setProperty('--on',v/100);$('dim-o').textContent=Math.round(v)+'%';dim.value=v};
-const sync=()=>{touched=true;light(+dim.value)};dim.addEventListener('input',sync);dim.addEventListener('change',sync);
+const lim=v=>Math.min(1,Math.max(0,v)),ease=p=>p<.5?2*p*p:1-(2-2*p)**2/2;
+/* вступ: бетонна плита, полотно натягується від дальньої стіни, вмикається світло */
+const B=C.build,slab=$('slab'),step=$('step'),again=$('replay');
+const day=v=>hero.style.setProperty('--day',v);
+const over=()=>{slab.classList.remove('on');day(1);step.hidden=true;again.hidden=!B||still};
+const stop=()=>{if(film){film=0;over()}};
+const sync=()=>{stop();light(+dim.value)};dim.addEventListener('input',sync);dim.addEventListener('change',sync);
+function cloth(m,img,u){                       // u: 0 плита відкрита, 1 полотно на всій стелі
+  const g=slab.getContext('2d'),w=slab.clientWidth,h=slab.clientHeight,r=Math.min(devicePixelRatio,2),[iw,ih]=m.size,s=Math.max(w/iw,h/ih);
+  if(slab.width!==Math.round(w*r)||slab.height!==Math.round(h*r)){slab.width=Math.round(w*r);slab.height=Math.round(h*r)}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,slab.width,slab.height);if(u>=1)return;
+  g.setTransform(r*s,0,0,r*s,r*(w-iw*s)*m.pos[0],r*(h-ih*s)*m.pos[1]);
+  const [vx,vy]=m.vp,[xl,xr,yf]=m.far,K=(vy+60)/(vy-yf),k=1/(1-u*(1-1/K)),y=vy-(vy-yf)*k,a=vx+(xl-vx)*k,b=vx+(xr-vx)*k,sag=(b-a)*.05*(1-u*.75)*Math.min(1,u*5);
+  const edge=()=>{g.moveTo(a-900,y);g.lineTo(a,y);g.quadraticCurveTo((a+b)/2,y+2*sag,b,y);g.lineTo(b+900,y)};
+  const soft=(t,o,c,n=16)=>{g.strokeStyle=`rgba(${c},${o/n})`;for(let i=1;i<=n;i++){g.beginPath();edge();g.lineWidth=t*k*(i/n)**1.6;g.stroke()}};   // м'яка смуга вздовж краю полотна
+  g.save();g.beginPath();m.edge.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.clip();
+  if(u>0){soft(170,.42,'255,255,255');
+    for(let i=1;i<12;i++){const q=i/12,x=a+(b-a)*q,yy=y+4*sag*q*(1-q),n=(vx-x)*.34,z=(vy-yy)*.34,l=g.createLinearGradient(x,yy,x+n,yy+z),o=.17*(1-u*.8)*(i%2?1:.55);l.addColorStop(0,`rgba(255,255,255,${o})`);l.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=l;g.lineWidth=(i%3+1)*5*k;g.beginPath();g.moveTo(x,yy);g.lineTo(x+n,yy+z);g.stroke()}}
+  g.save();g.beginPath();g.moveTo(-9999,y);g.lineTo(a,y);g.quadraticCurveTo((a+b)/2,y+2*sag,b,y);g.lineTo(9999,y);g.lineTo(9999,-9999);g.lineTo(-9999,-9999);g.closePath();g.clip();
+  g.drawImage(img,0,0,iw,m.h);if(u>0)soft(140,.85,'0,0,0');g.restore();
+  if(u>0)soft(3.2,.92,'255,255,255',1);
+  g.restore();
+}
+const play=(m,img)=>{const id=film=++shows,T=[1100,2100,1900];let t0;
+  again.hidden=true;step.hidden=false;light(4);day(1.7);slab.classList.add('on');
+  const say=(h,i)=>{const n=Math.round(h*12)*5;text(step.firstChild,`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`);text(step.lastChild,B.steps[i])};
+  const run=t=>{if(film!==id)return;t0??=t;const e=t-t0,u=lim((e-T[0])/T[1]),l=lim((e-T[0]-T[1]-150)/T[2]),[h0,h1]=B.hours;
+    cloth(m,img,ease(u));if(l>0){light(4+96*ease(l));day(1+.7*(1-ease(l)))}
+    say(h0+(h1-h0)*(u*.72+l*.28),l>=1?3:l>0?2:u>0?1:0);
+    if(l<1)requestAnimationFrame(run);else setTimeout(()=>film===id&&stop(),2200)};
+  requestAnimationFrame(run)};
+const ready=()=>{const m=B[innerWidth<=760?'phone':'wide'],img=new Image;img.src=m.photo;return Promise.all([img.decode(),$('h-on').decode(),$('h-off').decode()]).then(()=>[m,img])};
+if(B)text(again.lastChild,B.again);
+again.onclick=()=>ready().then(x=>play(...x)).catch(()=>{});
 const dusk=document.documentElement.classList;
-if(dusk.contains('dusk')){light(4);dusk.remove('dusk')}
-if(!still)Promise.all([$('h-on').decode(),$('h-off').decode()]).then(()=>{
-  if(touched)return;if(scrollY>200){light(100);return}let t0;
-  const run=t=>{if(touched)return;t0??=t;const p=Math.min(1,Math.max(0,(t-t0-700)/2200));light(4+96*(p<.5?2*p*p:1-(2-2*p)**2/2));if(p<1)requestAnimationFrame(run)};
-  requestAnimationFrame(run);setTimeout(()=>touched||light(100),4000);
-}).catch(()=>touched||light(100));
+if(dusk.contains('dusk')){light(4);if(B)day(1.7);dusk.remove('dusk')}
+if(still)light(100);
+else if(!B)$('h-on').decode().catch(()=>{}).then(()=>light(100));
+else{const id=film=++shows,all=()=>{light(100);film=0;over()};setTimeout(()=>film===id&&all(),6000);   // фото не встигли завантажитися
+  ready().then(x=>{if(film!==id)return;if(scrollY>200)all();else play(...x)}).catch(()=>film===id&&all())}
 /* види стель */
 const S=C.services;
 put($('stage'),S.map(s=>pic(s.photo,'','(max-width:1000px) 92vw, 54vw')).join(''));
@@ -626,7 +702,7 @@ pick(0);
 /* розрахунок */
 const K=C.calc,area=$('c-area');let lamps=K.lamps;area.min=K.min;area.max=K.max;area.value=K.area;
 put($('c-type'),S.map((s,i)=>`<label><input type="radio" name="ctype" id="c-${i}" value="${i}"${i?'':' checked'}>${esc(nb(s.name))}</label>`).join(''));
-const G=(d,w=1)=>[[22,.05],[13,.1],[7,.22],[2.6,1]].map(([k,o])=>`<path d="${d}" fill="none" stroke="${o<1?C.colors.light:'#fff8ec'}" stroke-width="${k*w}" stroke-opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+const G=(d,w=1)=>[[22,.05],[13,.1],[7,.22],[2.6,1]].map(([k,o])=>`<path d="${d}" fill="none" stroke="${o<1?C.colors.light:'#fff8ec'}" stroke-width="${k*w}" stroke-opacity="${o}" stroke-linecap="round" stroke-linejoin="round" class="gl" pathLength="1"/>`).join('');
 function plan(a,b,n,kind){
   const k=.5+.5*Math.sqrt((a*b-K.min)/(K.max-K.min)),w=540*k,h=w*b/a,x=(640-w)/2+16,y=(404-h)/2,r=v=>v.toFixed(1);
   const rect=(q,e='')=>`<rect x="${r(x+q)}" y="${r(y+q)}" width="${r(w-2*q)}" height="${r(h-2*q)}" ${e}/>`,path=q=>`M${r(x+q)} ${r(y+q)}h${r(w-2*q)}v${r(h-2*q)}h${r(2*q-w)}z`;
@@ -660,8 +736,9 @@ function calc(){
   $('c-rows').innerHTML=c.rows.map(([n,v])=>`<li><span>${esc(nb(n))}</span><span>${uah(v)}</span></li>`).join('');
   cart.set(label(s,m,lamps),c.total);plan(c.a,c.b,lamps,s.plan);return s.name;
 }
-$('c-type').addEventListener('change',calc);area.addEventListener('input',calc);area.addEventListener('change',calc);
-$('c-less').onclick=()=>{lamps=Math.max(0,lamps-1);calc()};$('c-more').onclick=()=>{lamps=Math.min(30,lamps+1);calc()};
+$('c-type').addEventListener('change',()=>{$('plan').classList.toggle('go',!still);calc()});
+const calm=()=>{$('plan').classList.remove('go');calc()};area.addEventListener('input',calm);area.addEventListener('change',calm);
+$('c-less').onclick=()=>{lamps=Math.max(0,lamps-1);calm()};$('c-more').onclick=()=>{lamps=Math.min(30,lamps+1);calm()};
 $('c-go').onclick=()=>toForm(calc(),cart.text());
 calc();
 /* підбір */
@@ -674,6 +751,10 @@ if(C.ba?.before){const cmp=$('cmp'),ba=$('ba');fill($('ba-a'),C.ba.before,'(max-
   let used=still;const set=v=>cmp.style.setProperty('--x',v+'%');ba.addEventListener('input',()=>{used=true;set(ba.value)});set(ba.value);
   new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();let t0;const run=t=>{if(used)return;t0??=t;const p=Math.min(1,(t-t0)/1700);set(52-26*Math.sin(p*Math.PI));if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)},{threshold:.7}).observe(cmp)
 }else $('do-pislia').hidden=true;
+/* рух: заголовки збираються, фото стель вмикаються, як світло, план малюється */
+appear([['h2','words'],['.how li','rise'],['.t','rise'],['.faq details','rise'],['.wh p,.qh .lead,.calc .lead','rise'],['.qb,.card','rise'],['.works figure button:not(.link)','lamp',2],['#how-img,#ask-img,.stage','lamp']]);
+when($('plan'),()=>{$('plan').classList.add('go');calc()});
+if(!still)$('steli').classList.add('live');
 }
 </script>
 

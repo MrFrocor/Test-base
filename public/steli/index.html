@@ -375,7 +375,7 @@ html:has(dialog[open]){overflow:hidden}
 .wh{grid-template-columns:minmax(0,1fr);margin-bottom:28px}
 .works{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
 .works::-webkit-scrollbar{display:none}
-.works figure{flex:0 0 82vw;scroll-snap-align:start}.works figure:nth-child(n) button:not(.link){height:96vw;aspect-ratio:auto}
+.works figure{flex:none;scroll-snap-align:start}.works figure:nth-child(n) button:not(.link){height:min(66vw,360px);width:auto;aspect-ratio:auto}.works img{width:auto;max-width:none}.works figcaption{width:0;min-width:100%}
 .how li{grid-template-columns:minmax(0,1fr);padding:20px 0}.how li p{font-size:17px}.how ol{margin-top:30px}
 .res .tot{font-size:clamp(44px,13vw,60px)}.plan text{font-size:27px}.plan{width:calc(100% + 24px);margin-inline:-12px}.res{margin-top:24px}
 .ask .big{margin-top:26px}.card{margin-inline:-8px}

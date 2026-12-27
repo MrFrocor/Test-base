@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<title>Натяжні стелі зі світлом у Львові, планувальник і ціна | Тихе світло</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/unbounded.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="shryft/onest.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" type="image/webp" href="foto/nich-1100.webp" media="(max-width:760px)">
+<link rel="preload" as="image" type="image/webp" href="foto/nich.webp" media="(min-width:761px)">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Тихе світло",
+  phone: "067 000 00 00",
+  hours: "пн–сб 9:00–20:00",
+  address: "Львів і 50 км навколо",
+  links: { Instagram: "", Telegram: "", Viber: "" },
+  colors: { page: "#1a1411", ink: "#f4ebe2", mute: "#b9a99c", plane: "#241c18", line: "#43362e", field: "#7d6a5d", card: "#2b221d", btn: "#ffd8aa", onbtn: "#21170f", btnh: "#ffe7ca", bad: "#ff9d86" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,
+  demoNote: "Зразок сайту. Назва, телефон, ціни й терміни умовні, фото з Unsplash.",
+  demoWorks: "У зразку стоять фото з Unsplash. На вашому сайті тут будуть ваші стелі.",
+
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/steli-2/", type: "HomeAndConstructionBusiness",
+    title: "Натяжні стелі зі світлом у Львові, планувальник і ціна | Тихе світло",
+    description: "Натяжні стелі з точковим світлом, лініями й підсвіткою у Львові. Розставте світильники на плані своєї кімнати й одразу побачите ціну.",
+    business: { street: "", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "09:00", closes: "20:00" }
+  },
+
+  photos: { night: "foto/nich.webp", light: "foto/svitlo.webp" },
+  title: "Натяжні стелі",
+  titleMore: " зі світлом у Львові",
+  lead: "Ховаємо в стелю точки, лінії й підсвітку. Кімната змінюється одним дотиком.",
+  cta: "Викликати замірника",
+  scenes: [                             // назва, теплота світла в кельвінах, яскравість точок і контуру від 0 до 1
+    ["Вечеря", 2900, .62, 1], ["Кіно", 2700, 0, .8], ["Робота", 4600, 1, 1], ["Ранок", 5600, .9, .7]
+  ],
+
+  kindsTitle: "Чотири способи сховати світло",
+  kinds: [
+    { photo: "foto/v1.webp", name: "Точки", price: "380 грн за штуку", text: "Рівне світло без люстри. Кожен світильник тримається на власній опорі, полотно його не несе." },
+    { photo: "foto/v2.webp", name: "Лінії", price: "1 150 грн за метр", text: "Світлова смуга врівень із полотном. Її можна провести зі стіни на стелю або схрестити." },
+    { photo: "foto/v3.webp", name: "Контур", price: "690 грн за метр", text: "Стрічка захована по краю. Стеля ніби висить у повітрі, а світло не б'є в очі." },
+    { photo: "foto/v4.webp", name: "Трек", price: "1 400 грн за метр", text: "Лампи їздять по шині. Переставили диван, і світло поїхало за ним." }
+  ],
+
+  planTitle: "Розставте світло у своїй кімнаті",
+  planLead: "Торкніться плану, щоб поставити світильник. Торкніться ще раз, щоб прибрати.",
+  plan: {
+    a: [2, 8, 5], b: [2, 7, 4],         // сторони кімнати в метрах: найменше, найбільше, на початку
+    canvas: 420, spot: 380, line: 1150, contour: 690,      // полотно за м², світильник за штуку, лінія і контур за метр, усе з монтажем
+    lines: [["Без ліній", ""], ["Одна", "one"], ["Дві", "two"], ["Хрест", "cross"], ["Контур", "contour"]]
+  },
+  planNote: "Орієнтовно, з матеріалами й монтажем. Точну суму назвемо після заміру.",
+
+  dayTitle: "Зранку голий бетон, ввечері світло",
+  day: [
+    ["9:00", "Накриваємо меблі", "Великі речі відсуваємо на метр від стін. Виносити їх не треба."],
+    ["10:00", "Ставимо профіль і проводку", "Свердлимо з пилососом, тому пил не розлітається по квартирі."],
+    ["13:00", "Гріємо й натягуємо полотно", "У кімнаті буде до 60 градусів, рослини й акваріум на цей час виносимо."],
+    ["15:00", "Врізаємо світло", "Перевіряємо кожен світильник і всі сцени разом із вами."],
+    ["17:00", "Прибираємо", "Пакуємо сміття, миємо підлогу й віддаємо гарантію."]
+  ],
+
+  worksTitle: "Після заходу сонця",
+  works: [["foto/r1.webp", "Спальня з тихим світлом"], ["foto/r2.webp", "Кухня з хвилею"], ["foto/r3.webp", "Лінії по дузі"], ["foto/r4.webp", "Кухня з точками"], ["foto/r5.webp", "Овали в холі"]],
+
+  faqTitle: "Питають перед заміром",
+  faq: [
+    ["Скільки висоти забирає стеля?", "Звичайна забирає 3–4 см. Із вбудованими світильниками 5–7 см, залежно від їхньої глибини."],
+    ["Чи нагріється полотно від ламп?", "Ставимо світлодіодні лампи до 10 Вт і термокільце під кожну. Вони майже не гріються."],
+    ["Що, коли затоплять сусіди?", "Полотно втримає воду. Подзвоніть, ми зіллємо її, висушимо стелю й натягнемо полотно назад."],
+    ["Чи можна додати світильник потім?", "Так, але треба зняти частину полотна й провести кабель. Дешевше закласти запас одразу."],
+    ["Коли платити?", "Половину після договору, решту після того, як ви перевірите світло."]
+  ],
+
+  privacy: [
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон, послугу, зручний час і ваш план світла.",
+    "Дані потрібні, щоб передзвонити й підготувати замір. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+
+  formTitle: "Приїдемо, заміряємо, покажемо світло наживо",
+  formLead: "Замірник привезе зразки полотна й увімкне лампи різної теплоти у вашій кімнаті. Замір безкоштовний.",
+  formPick: "Що потрібно",
+  formServices: ["Стеля зі світлом", "Стеля без світла", "Лише світлові лінії", "Ремонт стелі"],
+  formTimes: ["Зранку", "Вдень", "Ввечері"],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  formDone: "Передзвонимо протягом 15 хвилин у робочий час і домовимося про замір."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/nich.webp":[1872,1500,1100,"UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUABAAPu1iqU2tJaQiMAgBoB2JaQAAidpYC1QAAP7wAreygqz0erNCAAA="],"foto/svitlo.webp":[1872,1500,1100,"UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JYwCsABM8iBXLOPjFfwAA+8Lw3Hdzpw69GQVbhgJWDEoQVvrFtIyQo+QDdQKEGOrTiU55YRi7i3guYIVMUAdpaT92QtUwP4huHO/UV11JGeKQs7/5x3dmgoIRaFMi5doJHntvKP0q/1/7AAA="],"foto/kontur.webp":[480,385,0,"UklGRjIAAABXRUJQVlA4ICYAAACwAgCdASoUABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/vDfLgAAAA=="],"foto/spoty.webp":[480,385,0,"UklGRjIAAABXRUJQVlA4ICYAAACwAgCdASoUABAAPu1iqU2ppaOiMAgBMB2JaQAAeyAA/vDfLgAAAA=="],"foto/v1.webp":[1900,1267,900,"UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7B2tMKt6xZ+IAADhwbjuGzMHXWRLAK3tx4KTByIkRQNt3bBZQ+AuZ3GDX4UlxPqVrmtFfU+8dmHl85eUxtZFtx9+fXWzg2XgliUi0oY7eqahGRSYAAA="],"foto/v2.webp":[1300,1502,760,"UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoUABcAPu1kqU2ppaOiMAgBMB2JZwDOdae6Ycd+RegZuhvJO92EEzQG48tQAP5EIDPTN6wK9DfhgPsAF21oIDMD9JpxwqPK4I+MNhYpmXud+szlzKgImq51K3TGFgcHoY6yhxH0IynTS9fZBykUR8R8rKVYnkgXQK6kJYsPuVPm57BUyd7fgAAA"],"foto/v3.webp":[1900,1125,900,"UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JYwCsACHiA9b/MlXvnaPoAN90+HsbxWPYDo0ezwFS7l0QWAKOp9sGqJ8NCKWd39w286urPJ1ZDNrEv07mNeYMYW+zmMTmV6QwAAAA"],"foto/v4.webp":[1800,1296,900,"UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZwC/OCKJ4fe7fsjxS3GoAADNeBIPfv++29jIGcPS+sOn3acjqfRSLLHR4N78qcaGQbvISF28CTxe623khGoRdgjn4CvNgn/qgJRIioTc4OAgAAA="],"foto/r1.webp":[1700,1275,900,"UklGRooAAABXRUJQVlA4IH4AAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBUegworNYtvwDOawAD+wOyPRJ1T2nynDjjIxKp73xXH+syYn9etGy4Ut7+XyjzZTLVqZ5l9lwQsjAIdtqG2ssyctfX99t8o4BNAHU5LeMiQNC/MQkP+3bUbpeblX2Vdw+1gAAA="],"foto/r2.webp":[1400,1236,800,"UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoUABIAPu1mqk8ppaOiKA1RMB2JZQDDNBEaS/Nwtfs/6Z455sZZ4ADybvKf34AfYNABo94BzjtAv3u1m3QQWLS+81Qp8p2iSJ6MKvpLCfJX56ZZeSVFxugy+Px7OlSsLNXDSB3X89e+gznN5WDvwAAA"],"foto/r3.webp":[1300,1560,760,"UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoUABgAPu1qrFEppaQiqAqpMB2JaQAD5VkMZy+0ob1zOKBwMzS9wqx4VKJlxAAA/u6Dd3E1uw5PkqM50oVEUzLU9govibnH3SvQN2razB7dMK3T0+171swEc1aDhOKlj7ApDLM9dcV6ArHNE/uImeEnE2PJWk55FAh4sARoGrO0H/Xo/KzfC16r/1p49oL4UbEuSswAAAA="],"foto/r4.webp":[1400,1717,800,"UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABkAPu1qrFEppaQiqAqpMB2JYwDH5BIvuB99K9fqrq7v93LNUCFfisAAAP5kW+0asFwiknpsJbIX1day5RFYdF362i9WtF67k7m0V5pVfOazxPbiLVAbbT0EYfZBcv/4vtL5g7dTpRJXfiKL+Mo/lsuDeTziBLJrzToiISt6Qyf4WHt/Tq4lmRuZMxsp+WndPyvFNLPDVERRBvNTSxQiE5vuhEmJgPwAAA=="],"foto/r5.webp":[1200,1280,700,"UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoUABUAPu1srlCppiQiqAqpMB2JaQAALnWUKKFFcfZFwP7pDaY5XAvgAP71c3QbriR95uQAJfsluueSkBKY9FgeOE9DC8GmC4MnH93EPqxldIiu5nHMJqM0+9DvMO1OEU9N/TzwFmGl9e3LRx6V/RVm0ApI0mPXm3fs5f7tGZemsBl9eEApQ468AAA="]};
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('intro')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:var(--dw,600);margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,84px);line-height:1.02;letter-spacing:var(--ls,-.02em)}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:var(--ls,-.02em)}
+h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8vw,124px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border:0;border-radius:var(--r,4px);background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+.btn:active{opacity:.82}@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){.btn.o:hover{background:var(--ink);color:var(--page)}}
+.link{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--page)}
+header.top .in{display:flex;align-items:center;gap:34px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
+.logo{font-family:var(--disp);font-weight:var(--dw,600);font-size:24px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:28px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}header.top .btn{min-height:46px;padding:4px 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:var(--r,4px);background:var(--card,#fff);color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:var(--bad,#b3261e);outline-color:var(--bad,#b3261e)}.err{color:var(--bad,#b3261e);font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.chips button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 18px;border-radius:var(--rc,var(--r,4px));border:1px solid var(--field);background:none;cursor:pointer;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked),.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}form small button{padding:12px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:progress}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--plane);border-radius:var(--r,4px);font-size:16px;line-height:1.4}.sum button{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 26px 0;color:var(--mute);max-width:62ch;font-size:18px}.faq [open]>p{animation:up .4s}
+#pryv{border:0;border-radius:var(--r,4px);width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:var(--card,#fff);color:var(--ink)}#pryv::backdrop{background:#0c0c0cb3}#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+/* повзунок */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(currentColor,currentColor) 0/var(--v,50%) 100% no-repeat,var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-progress{height:3px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;border:0;background:var(--thumb,var(--ink));box-shadow:0 1px 6px #0004}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--thumb,var(--ink))}
+.rg{display:grid;gap:0}.rg>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rg b{font-family:var(--disp);font-weight:var(--dw,600);font-size:22px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{padding:56px 0 40px}.foot .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}.foot #note{flex-basis:100%;margin-top:18px;font-size:15px;opacity:.75;max-width:80ch}.foot .links{display:flex;gap:20px}
+.fab{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:760px){
+html{--hh:60px}.in{width:calc(100% - 40px)}.band{padding-block:62px}
+header.top .in{height:60px;gap:16px}header.top .btn{display:none}.logo{font-size:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}form .btn,.done .btn{width:100%}form{gap:18px}
+#times,#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#times label,#via label{padding:6px;min-height:50px;text-align:center}
+.faq summary{padding:18px 0}.faq details p{padding-right:20px;font-size:17px}h2{font-size:clamp(30px,8.6vw,40px)}
+.foot{padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px))}.foot .in{display:grid;justify-items:start;gap:4px}
+.fab{position:fixed;z-index:29;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:var(--rf,50%);box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f}.fab a:active{opacity:.85}
+.fab .fc{display:flex;align-items:center;gap:9px;width:auto;padding:0 20px 0 16px;border-radius:var(--rf,29px);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--fabc,#fff);color:var(--fabi,var(--ink))}.fab .ft{background:var(--call,var(--btn));color:var(--oncall,var(--onbtn))}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--call,var(--btn));opacity:0;animation:ring 2.2s 6s 4}
+.hero .go{display:none}
+html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.wipe{clip-path:inset(0 100% 0 0)}.rv.wipe.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+.rv.up2{clip-path:inset(100% 0 0)}.rv.up2.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+:root{--disp:"Unbounded","Unbounded z",system-ui,sans-serif;--text:"Onest","Onest z",system-ui,sans-serif;--dw:300;--ls:-.045em;--r:14px;--rc:30px;--lc:#ffd8aa;--fabc:var(--lc);--fabi:#21170f;--call:#f4ebe2;--oncall:#21170f;--thumb:var(--lc);color-scheme:dark}
+h1{font-size:min(12.1vw,182px);line-height:.92;letter-spacing:-.06em}h2{font-size:clamp(34px,4.2vw,68px);line-height:1.08}h3{font-weight:400;letter-spacing:-.03em}.logo{font-size:21px;font-weight:400;letter-spacing:-.04em}
+.btn{background:var(--lc);transition:background-color .6s}@media(hover:hover){.btn:hover{background:var(--btnh)}}.m{color:var(--mute);font-size:15px;line-height:1.5}
+header.top{position:absolute;inset:0 0 auto;background:linear-gradient(#1a1411cc,#1a141100)}header.top .btn{background:#f4ebe2}
+.hero{position:relative;min-height:min(100svh,980px);display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px}
+.stage{position:absolute;inset:0 0 110px;overflow:hidden;container-type:size}.stage::after{content:"";position:absolute;inset:45% 0 -1px;background:linear-gradient(#1a141100,#1a1411d9 62%,#1a1411 97%)}
+.scene{position:absolute;top:0;left:50%;width:max(100cqw,124.800cqh);aspect-ratio:1872/1500;transform:translateX(-50%)}.scene img,.lit,.lit i,#bulbs{position:absolute;inset:0;width:100%;height:100%;background-size:cover}
+.lit{isolation:isolate;opacity:0;transition:opacity .9s;-webkit-mask:url(foto/spoty.webp) 0 0/100% 100%;mask:url(foto/spoty.webp) 0 0/100% 100%}.lit.ko{-webkit-mask-image:url(foto/kontur.webp);mask-image:url(foto/kontur.webp)}.lit img{background:none!important}.lit i{background:var(--lc);mix-blend-mode:multiply;transition:background-color .6s}
+#bulbs i{position:absolute;width:9%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff,var(--lc) 18%,#ffffff00);mix-blend-mode:screen;opacity:var(--sp,0);transition:opacity .6s}
+.hero .in{position:relative;z-index:2}h1{color:var(--lc);transition:color .6s;white-space:nowrap;margin-left:-.05em}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:clamp(28px,4vw,64px);align-items:end;margin-top:26px}.ctl .lead{max-width:34ch;color:#d9cbbf}.pan{display:grid;gap:6px}.rg b{font-weight:400;font-size:18px;color:var(--lc)}
+.chips [aria-pressed=true],.chips label:has(:checked){background:var(--lc);border-color:var(--lc);color:#21170f}
+/* фото вмикаються, коли до них догортали */
+.lamp{overflow:hidden;border-radius:var(--r);position:relative}.lamp img{width:100%;height:100%;object-fit:cover}.js .lamp.off img{filter:brightness(.16) saturate(.5)}.lamp img{transition:filter .35s}.lamp.on img{animation:lamp 1.1s both}@keyframes lamp{0%{filter:brightness(.16) saturate(.5)}18%{filter:brightness(.8)}26%{filter:brightness(.3)}40%{filter:brightness(1.12)}100%{filter:none}}
+#kinds{margin-top:clamp(36px,5vw,72px);display:grid;gap:clamp(44px,6vw,96px)}#kinds article{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}#kinds article:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}#kinds article:nth-child(even) .lamp{order:2}#kinds .lamp{aspect-ratio:1.6}#kinds article:nth-child(even) .lamp{aspect-ratio:1.25}
+#kinds h3{font-size:clamp(34px,4.2vw,68px);font-weight:300;line-height:1;letter-spacing:-.05em}#kinds b{display:block;font-weight:600;color:var(--lc);margin:18px 0 10px;font-size:19px;transition:color .6s}#kinds p{color:var(--mute);max-width:36ch;font-size:18px}
+.plan{background:var(--plane)}.plan .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px clamp(36px,5vw,84px);align-items:start}.pl .lead{margin:16px 0 28px;color:var(--mute)}
+.pc{background:#0f0b09;border-radius:var(--r);height:clamp(320px,38vw,560px);display:grid;place-items:center;padding:22px}#room{touch-action:manipulation;cursor:crosshair;border-radius:3px}.lx{margin-top:16px;font-size:17px;min-height:3em}
+.ps{display:grid;gap:26px}.two2{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}.ps .chips button{min-width:46px}#sp-m,#sp-p{font-size:22px;padding:0}
+#bill{margin:0;border-top:1px solid var(--line)}#bill div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}#bill dt{color:var(--mute)}#bill dd{margin:0;white-space:nowrap}.tot b{font:300 clamp(38px,4vw,62px)/1 var(--disp);letter-spacing:-.05em;color:var(--lc);transition:color .6s}
+.dh{position:sticky;top:0}.day .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,6vw,110px);align-items:start}.dh{padding-top:20px}.clock{font:300 clamp(80px,13vw,220px)/1 var(--disp);letter-spacing:-.07em;color:var(--lc);margin-top:30px;font-variant-numeric:tabular-nums}
+#day{list-style:none;margin:0;padding:0}#day li{border-top:1px solid var(--line);padding:26px 0 54px;display:grid;grid-template-columns:92px 1fr;gap:0 18px;transition:opacity .5s}#day li:last-child{border-bottom:1px solid var(--line)}#day time{grid-row:span 2;color:var(--mute);font-size:18px}#day h3{font-size:clamp(21px,2vw,30px)}#day p{margin-top:10px;color:var(--mute);max-width:44ch;font-size:18px}.js #day li.dim{opacity:.32}
+.works h2{margin-bottom:clamp(30px,4vw,56px)}#works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 20px;align-items:start}#works figure{margin:0;grid-column:span 7}#works figure:nth-child(2){grid-column:span 5}#works figure:nth-child(n+3){grid-column:span 4}#works .lamp{aspect-ratio:1.35}#works figure:nth-child(2) .lamp{aspect-ratio:.960}#works figure:nth-child(n+3) .lamp{aspect-ratio:.800}#works figcaption{padding-top:12px}.works .m{margin-top:22px}
+.fq{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:32px 80px}.faq summary h3{font-size:clamp(18px,1.5vw,22px)}
+.zam{background:var(--lc);color:#21170f;transition:background-color .6s;--ink:#21170f;--page:#fff;--card:#fff;--mute:#5d4b3f;--field:#8a7564;--plane:#f6ece2;--line:#d9c8b8;--bad:#a3281a;color-scheme:light}.zam .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px clamp(36px,6vw,110px);align-items:start}.zam .lead{margin-top:22px;max-width:40ch}.fm{background:#fff;border-radius:22px;padding:clamp(22px,3vw,44px)}.zam .btn{background:#21170f;color:#fff}.zam .chips [aria-pressed=true],.zam .chips label:has(:checked){background:#21170f;border-color:#21170f;color:#fff}
+.foot .logo{font-size:30px}
+#pryv{--mute:#b9a99c}
+/* перший екран: у темній кімнаті по черзі вмикаються точки, потім контур */
+.intro.first .lit{transition:none}.intro.first .scene>img{animation:up0 .5s both}@keyframes up0{from{opacity:0}}
+.intro.first #bulbs i{animation:pop .5s calc(.45s + var(--i)*.14s) both}@keyframes pop{0%{opacity:0;scale:.3}45%{opacity:1;scale:1.5}100%{opacity:var(--sp);scale:1}}
+.intro.first .sp{animation:sp 1.35s .45s both}@keyframes sp{0%{opacity:0}12%,14%{opacity:.1}26%,28%{opacity:.2}40%,42%{opacity:.3}54%,56%{opacity:.4}70%,72%{opacity:.5}84%{opacity:.56}100%{opacity:var(--sp)}}
+.intro.first .ko{animation:ko 1s 1.7s both}@keyframes ko{0%{opacity:0}14%{opacity:.6}24%{opacity:.15}40%{opacity:.8}50%{opacity:.5}100%{opacity:var(--ko)}}
+.intro.first h1{animation:h1 1.9s .45s both}@keyframes h1{0%{color:#3a302a}60%{color:#8c7767}72%{color:#5b4d43}100%{color:var(--lc)}}
+.intro.first .ctl{animation:up .7s 1.9s both}
+@media(max-width:1000px){.ctl{grid-template-columns:1fr 1.3fr}.ctl .btn{display:none}}
+@media(max-width:760px){
+header.top{position:sticky;background:var(--page)}.hero .lead{display:none}.pan .chips button{padding-inline:14px}
+h1{font-size:16.6vw;white-space:normal;line-height:.98;width:min-content}
+.hero{min-height:0;padding:0 0 30px;display:block}.stage{position:relative;inset:auto;height:min(92vw,50svh)}.stage::after{inset:62% 0 -1px}.scene{transform:translateX(-50.5%)}.hero .in{margin-top:-17vw}
+.ctl{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-top:16px}.pan{order:-1}.pan .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}.pan .chips::-webkit-scrollbar{display:none}.pan .chips button{flex:none}
+#kinds{gap:52px}#kinds article,#kinds article:nth-child(even){grid-template-columns:minmax(0,1fr);gap:20px}#kinds article:nth-child(even) .lamp{order:0}#kinds .lamp,#kinds article:nth-child(even) .lamp{aspect-ratio:1.18;margin-inline:-20px;border-radius:0}#kinds h3{font-size:11vw}#kinds b{margin:12px 0 8px}
+.plan .in,.day .in,.fq,.zam .in{grid-template-columns:minmax(0,1fr)}.pc{margin-inline:-20px;border-radius:0;height:88vw;padding:18px}.two2{gap:0 20px}.ps .btn{width:100%}.lx{min-height:3em;margin-top:12px}
+.dh{position:static;padding:0}.clock{position:static;font-size:25vw;margin-top:16px}.day .in{gap:20px}#day li{grid-template-columns:64px 1fr;padding:20px 0 26px}#day time{font-size:17px}
+#works{gap:26px 12px}#works figure,#works figure:nth-child(2){grid-column:1/-1}#works figure:nth-child(n+3){grid-column:span 6}#works figure:nth-child(5){grid-column:1/-1}#works figure:nth-child(5) .lamp{aspect-ratio:1.2}#works .lamp,#works figure:nth-child(2) .lamp{aspect-ratio:1.15}#works figcaption{font-size:16px}
+.fm{margin-inline:-8px}.zam{padding-bottom:40px}.zam .in{gap:26px}
+}
+@font-face{font-family:"Unbounded";font-weight:300 500;font-style:normal;font-display:swap;src:url(shryft/unbounded.woff2) format("woff2")}
+@font-face{font-family:"Onest";font-weight:400 600;font-style:normal;font-display:swap;src:url(shryft/onest.woff2) format("woff2")}
+@font-face{font-family:"Unbounded z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:130.3%;ascent-override:76.4%;descent-override:18.8%;line-gap-override:0%}
+@font-face{font-family:"Onest z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:103.9%;ascent-override:93.4%;descent-override:29.4%;line-gap-override:0%}
+</style>
+<meta name="description" content="Натяжні стелі з точковим світлом, лініями й підсвіткою у Львові. Розставте світильники на плані своєї кімнати й одразу побачите ціну."><meta name="theme-color" content="#1a1411"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Тихе світло"><meta property="og:title" content="Натяжні стелі зі світлом у Львові, планувальник і ціна | Тихе світло"><meta property="og:description" content="Натяжні стелі з точковим світлом, лініями й підсвіткою у Львові. Розставте світильники на плані своєї кімнати й одразу побачите ціну."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Тихе світло","description":"Натяжні стелі з точковим світлом, лініями й підсвіткою у Львові. Розставте світильники на плані своєї кімнати й одразу побачите ціну.","telephone":"+380670000000","address":{"@type":"PostalAddress","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],"url":"https://mrfrocor.github.io/Test-base/steli-2/","image":"https://mrfrocor.github.io/Test-base/steli-2/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/steli-2/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/steli-2/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/steli-2/"></head>
+<body>
+<a class="skip" href="#plan">До розрахунку</a>
+<header class="top"><div class="in"><a class="logo" href="#top" data-t="name">Тихе світло</a>
+<nav aria-label="Розділи"><a href="#vydy">Види світла</a><a href="#plan">Планувальник</a><a href="#den">Монтаж</a><a href="#roboty">Роботи</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zamir" data-t="cta">Викликати замірника</a></div></header>
+<main id="top">
+<section class="hero" id="hero"><div class="stage"><div class="scene" id="scene" style="--sp: 0.62; --ko: 1;"><img data-p="night" data-s="(max-width:760px) 140vw, 100vw" alt="Вітальня з натяжною стелею, вбудованими світильниками й підсвіткою по контуру" fetchpriority="high" src="foto/nich.webp" width="1872" height="1500" srcset="foto/nich-1100.webp 1100w, foto/nich.webp 1872w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 87vw, (max-width:760px) 140vw, 100vw" style="background:url(data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAwCdASoUABAAPu1iqU2tJaQiMAgBoB2JaQAAidpYC1QAAP7wAreygqz0erNCAAA=) 50%/cover" decoding="async">
+<div class="lit sp" id="l-sp" style="opacity: 0.62;"><img data-p="light" data-s="(max-width:760px) 140vw, 100vw" alt="" loading="lazy" src="foto/svitlo.webp" width="1872" height="1500" srcset="foto/svitlo-1100.webp 1100w, foto/svitlo.webp 1872w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 87vw, (max-width:760px) 140vw, 100vw" style="background:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JYwCsABM8iBXLOPjFfwAA+8Lw3Hdzpw69GQVbhgJWDEoQVvrFtIyQo+QDdQKEGOrTiU55YRi7i3guYIVMUAdpaT92QtUwP4huHO/UV11JGeKQs7/5x3dmgoIRaFMi5doJHntvKP0q/1/7AAA=) 50%/cover" decoding="async"><i></i></div><div class="lit ko" id="l-ko" style="opacity: 1;"><img data-p="light" data-s="(max-width:760px) 140vw, 100vw" alt="" loading="lazy" src="foto/svitlo.webp" width="1872" height="1500" srcset="foto/svitlo-1100.webp 1100w, foto/svitlo.webp 1872w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 87vw, (max-width:760px) 140vw, 100vw" style="background:url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAADQAwCdASoUABAAPu1iqU2ppaOiMAgBMB2JYwCsABM8iBXLOPjFfwAA+8Lw3Hdzpw69GQVbhgJWDEoQVvrFtIyQo+QDdQKEGOrTiU55YRi7i3guYIVMUAdpaT92QtUwP4huHO/UV11JGeKQs7/5x3dmgoIRaFMi5doJHntvKP0q/1/7AAA=) 50%/cover" decoding="async"><i></i></div><div id="bulbs" aria-hidden="true"><i style="left:10.3%;top:2.6%;--i:3"></i><i style="left:49.6%;top:2.6%;--i:0"></i><i style="left:89.4%;top:2.4%;--i:4"></i><i style="left:20.1%;top:15%;--i:1"></i><i style="left:79.5%;top:14.9%;--i:5"></i><i style="left:25.9%;top:22.6%;--i:2"></i><i style="left:73.7%;top:22.5%;--i:6"></i></div></div></div>
+<div class="in"><h1><span data-t="title">Натяжні стелі</span><span class="sr" data-t="titleMore"> зі&nbsp;світлом у&nbsp;Львові</span></h1>
+<div class="ctl"><p class="lead" data-t="lead">Ховаємо в&nbsp;стелю точки, лінії й&nbsp;підсвітку. Кімната змінюється одним дотиком.</p><div class="pan"><div class="chips" id="sc" role="group" aria-label="Сцена світла"><button type="button" data-sc="0" aria-pressed="true">Вечеря</button><button type="button" data-sc="1" aria-pressed="false">Кіно</button><button type="button" data-sc="2" aria-pressed="false">Робота</button><button type="button" data-sc="3" aria-pressed="false">Ранок</button></div><label class="rg"><span>Теплота світла <b id="k-o">2&nbsp;900 К</b></span><input type="range" id="k" min="2700" max="6500" step="100" value="2900" style="--v: 5.263157894736842%;"></label></div><a class="btn go" href="#plan">Розставити світло</a></div></div></section>
+<section class="band kinds" id="vydy"><div class="in"><h2 data-t="kindsTitle">Чотири способи сховати світло</h2><div id="kinds"><article><div class="lamp"><img src="foto/v1.webp" alt="Точки" width="1900" height="1267" srcset="foto/v1-900.webp 900w, foto/v1.webp 1900w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 62vw" style="background:url(data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7B2tMKt6xZ+IAADhwbjuGzMHXWRLAK3tx4KTByIkRQNt3bBZQ+AuZ3GDX4UlxPqVrmtFfU+8dmHl85eUxtZFtx9+fXWzg2XgliUi0oY7eqahGRSYAAA=) 50%/cover" loading="lazy" decoding="async"></div><div><h3>Точки</h3><b>380&nbsp;грн за&nbsp;штуку</b><p>Рівне світло без люстри. Кожен світильник тримається на&nbsp;власній опорі, полотно його не&nbsp;несе.</p></div></article><article><div class="lamp"><img src="foto/v2.webp" alt="Лінії" width="1300" height="1502" srcset="foto/v2-760.webp 760w, foto/v2.webp 1300w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 62vw" style="background:url(data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoUABcAPu1kqU2ppaOiMAgBMB2JZwDOdae6Ycd+RegZuhvJO92EEzQG48tQAP5EIDPTN6wK9DfhgPsAF21oIDMD9JpxwqPK4I+MNhYpmXud+szlzKgImq51K3TGFgcHoY6yhxH0IynTS9fZBykUR8R8rKVYnkgXQK6kJYsPuVPm57BUyd7fgAAA) 50%/cover" loading="lazy" decoding="async"></div><div><h3>Лінії</h3><b>1&nbsp;150&nbsp;грн за&nbsp;метр</b><p>Світлова смуга врівень із&nbsp;полотном. Її&nbsp;можна провести зі&nbsp;стіни на&nbsp;стелю або схрестити.</p></div></article><article><div class="lamp"><img src="foto/v3.webp" alt="Контур" width="1900" height="1125" srcset="foto/v3-900.webp 900w, foto/v3.webp 1900w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 62vw" style="background:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADwAwCdASoUAAwAPu1iqU2ppaQiMAgBMB2JYwCsACHiA9b/MlXvnaPoAN90+HsbxWPYDo0ezwFS7l0QWAKOp9sGqJ8NCKWd39w286urPJ1ZDNrEv07mNeYMYW+zmMTmV6QwAAAA) 50%/cover" loading="lazy" decoding="async"></div><div><h3>Контур</h3><b>690&nbsp;грн за&nbsp;метр</b><p>Стрічка захована по&nbsp;краю. Стеля ніби висить у&nbsp;повітрі, а&nbsp;світло не&nbsp;б'є в&nbsp;очі.</p></div></article><article><div class="lamp"><img src="foto/v4.webp" alt="Трек" width="1800" height="1296" srcset="foto/v4-900.webp 900w, foto/v4.webp 1800w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 62vw" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoUAA4APu1iqU2ppaOiMAgBMB2JZwC/OCKJ4fe7fsjxS3GoAADNeBIPfv++29jIGcPS+sOn3acjqfRSLLHR4N78qcaGQbvISF28CTxe623khGoRdgjn4CvNgn/qgJRIioTc4OAgAAA=) 50%/cover" loading="lazy" decoding="async"></div><div><h3>Трек</h3><b>1&nbsp;400&nbsp;грн за&nbsp;метр</b><p>Лампи їздять по&nbsp;шині. Переставили диван, і&nbsp;світло поїхало за&nbsp;ним.</p></div></article></div></div></section>
+<section class="band plan" id="plan"><div class="in"><div class="pl"><h2 data-t="planTitle">Розставте світло у&nbsp;своїй кімнаті</h2><p class="lead" data-t="planLead">Торкніться плану, щоб поставити світильник. Торкніться ще&nbsp;раз, щоб прибрати.</p><div class="pc"><canvas id="room" role="img" aria-label="План кімнати зі світильниками"></canvas></div><p class="lx" id="lx" aria-live="polite">Світла вистачить для вітальні та&nbsp;спальні.</p></div>
+<div class="ps" data-nofab=""><div class="two2"><label class="rg"><span>Довжина <b id="a-o">5 м</b></span><input type="range" id="a" min="2" max="8" step="0.1" style="--v: 50%;"></label><label class="rg"><span>Ширина <b id="b-o">4 м</b></span><input type="range" id="b" min="2" max="7" step="0.1" style="--v: 40%;"></label></div>
+<fieldset><legend>Світильники</legend><div class="chips"><button type="button" id="sp-m" aria-label="Менше світильників">−</button><button type="button" id="sp-p" aria-label="Більше світильників">+</button><button type="button" id="sp-e">Розставити рівно</button></div></fieldset>
+<fieldset><legend>Світлові лінії</legend><div class="chips" id="ln"><button type="button" data-ln="" aria-pressed="true">Без ліній</button><button type="button" data-ln="one" aria-pressed="false">Одна</button><button type="button" data-ln="two" aria-pressed="false">Дві</button><button type="button" data-ln="cross" aria-pressed="false">Хрест</button><button type="button" data-ln="contour" aria-pressed="false">Контур</button></div></fieldset>
+<dl id="bill"><div><dt>Полотно 20&nbsp;м²</dt><dd>8&nbsp;400&nbsp;грн</dd></div><div><dt>8 світильників</dt><dd>3&nbsp;040&nbsp;грн</dd></div></dl><p class="tot"><b id="tot">≈ 11&nbsp;400&nbsp;грн</b></p><button class="btn" type="button" id="p-go">Записатися з цим планом</button><p class="m" data-t="planNote">Орієнтовно, з&nbsp;матеріалами й&nbsp;монтажем. Точну суму назвемо після заміру.</p></div></div></section>
+<section class="band day" id="den"><div class="in"><div class="dh"><h2 data-t="dayTitle">Зранку голий бетон, ввечері світло</h2><p class="clock" id="clock" aria-hidden="true">9:00</p></div><ol id="day"><li><time>9:00</time><h3>Накриваємо меблі</h3><p>Великі речі відсуваємо на&nbsp;метр від стін. Виносити їх&nbsp;не треба.</p></li><li><time>10:00</time><h3>Ставимо профіль і&nbsp;проводку</h3><p>Свердлимо з&nbsp;пилососом, тому пил не&nbsp;розлітається по&nbsp;квартирі.</p></li><li><time>13:00</time><h3>Гріємо й&nbsp;натягуємо полотно</h3><p>У&nbsp;кімнаті буде до&nbsp;60 градусів, рослини й&nbsp;акваріум на&nbsp;цей час виносимо.</p></li><li><time>15:00</time><h3>Врізаємо світло</h3><p>Перевіряємо кожен світильник і&nbsp;всі сцени разом із&nbsp;вами.</p></li><li><time>17:00</time><h3>Прибираємо</h3><p>Пакуємо сміття, миємо підлогу й&nbsp;віддаємо гарантію.</p></li></ol></div></section>
+<section class="works" id="roboty"><div class="in"><h2 data-t="worksTitle">Після заходу сонця</h2><div id="works"><figure><div class="lamp"><img src="foto/r1.webp" alt="Спальня з тихим світлом" width="1700" height="1275" srcset="foto/r1-900.webp 900w, foto/r1.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 56vw" style="background:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JQBUegworNYtvwDOawAD+wOyPRJ1T2nynDjjIxKp73xXH+syYn9etGy4Ut7+XyjzZTLVqZ5l9lwQsjAIdtqG2ssyctfX99t8o4BNAHU5LeMiQNC/MQkP+3bUbpeblX2Vdw+1gAAA=) 50%/cover" loading="lazy" decoding="async"></div><figcaption>Спальня з&nbsp;тихим світлом</figcaption></figure><figure><div class="lamp"><img src="foto/r2.webp" alt="Кухня з хвилею" width="1400" height="1236" srcset="foto/r2-800.webp 800w, foto/r2.webp 1400w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 56vw" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABwBACdASoUABIAPu1mqk8ppaOiKA1RMB2JZQDDNBEaS/Nwtfs/6Z455sZZ4ADybvKf34AfYNABo94BzjtAv3u1m3QQWLS+81Qp8p2iSJ6MKvpLCfJX56ZZeSVFxugy+Px7OlSsLNXDSB3X89e+gznN5WDvwAAA) 50%/cover" loading="lazy" decoding="async"></div><figcaption>Кухня з&nbsp;хвилею</figcaption></figure><figure><div class="lamp"><img src="foto/r3.webp" alt="Лінії по дузі" width="1300" height="1560" srcset="foto/r3-760.webp 760w, foto/r3.webp 1300w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 32vw" style="background:url(data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBQCdASoUABgAPu1qrFEppaQiqAqpMB2JaQAD5VkMZy+0ob1zOKBwMzS9wqx4VKJlxAAA/u6Dd3E1uw5PkqM50oVEUzLU9govibnH3SvQN2razB7dMK3T0+171swEc1aDhOKlj7ApDLM9dcV6ArHNE/uImeEnE2PJWk55FAh4sARoGrO0H/Xo/KzfC16r/1p49oL4UbEuSswAAAA=) 50%/cover" loading="lazy" decoding="async"></div><figcaption>Лінії по&nbsp;дузі</figcaption></figure><figure><div class="lamp"><img src="foto/r4.webp" alt="Кухня з точками" width="1400" height="1717" srcset="foto/r4-800.webp 800w, foto/r4.webp 1400w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 32vw" style="background:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAQBQCdASoUABkAPu1qrFEppaQiqAqpMB2JYwDH5BIvuB99K9fqrq7v93LNUCFfisAAAP5kW+0asFwiknpsJbIX1day5RFYdF362i9WtF67k7m0V5pVfOazxPbiLVAbbT0EYfZBcv/4vtL5g7dTpRJXfiKL+Mo/lsuDeTziBLJrzToiISt6Qyf4WHt/Tq4lmRuZMxsp+WndPyvFNLPDVERRBvNTSxQiE5vuhEmJgPwAAA==) 50%/cover" loading="lazy" decoding="async"></div><figcaption>Кухня з&nbsp;точками</figcaption></figure><figure><div class="lamp"><img src="foto/r5.webp" alt="Овали в холі" width="1200" height="1280" srcset="foto/r5-700.webp 700w, foto/r5.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 32vw" style="background:url(data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwBACdASoUABUAPu1srlCppiQiqAqpMB2JaQAALnWUKKFFcfZFwP7pDaY5XAvgAP71c3QbriR95uQAJfsluueSkBKY9FgeOE9DC8GmC4MnH93EPqxldIiu5nHMJqM0+9DvMO1OEU9N/TzwFmGl9e3LRx6V/RVm0ApI0mPXm3fs5f7tGZemsBl9eEApQ468AAA=) 50%/cover" loading="lazy" decoding="async"></div><figcaption>Овали в&nbsp;холі</figcaption></figure></div><p class="m" data-demo="">У&nbsp;зразку стоять фото з&nbsp;Unsplash. На&nbsp;вашому сайті тут будуть ваші стелі.</p></div></section>
+<section class="band" id="pytannia"><div class="in fq"><h2 data-t="faqTitle">Питають перед заміром</h2><div class="faq" id="faq"><details name="faq"><summary><h3>Скільки висоти забирає стеля?</h3><i aria-hidden="true"></i></summary><p>Звичайна забирає 3–4&nbsp;см. Із&nbsp;вбудованими світильниками 5–7&nbsp;см, залежно від їхньої глибини.</p></details><details name="faq"><summary><h3>Чи&nbsp;нагріється полотно від ламп?</h3><i aria-hidden="true"></i></summary><p>Ставимо світлодіодні лампи до&nbsp;10 Вт&nbsp;і термокільце під кожну. Вони майже не&nbsp;гріються.</p></details><details name="faq"><summary><h3>Що, коли затоплять сусіди?</h3><i aria-hidden="true"></i></summary><p>Полотно втримає воду. Подзвоніть, ми&nbsp;зіллємо її, висушимо стелю й&nbsp;натягнемо полотно назад.</p></details><details name="faq"><summary><h3>Чи&nbsp;можна додати світильник потім?</h3><i aria-hidden="true"></i></summary><p>Так, але треба зняти частину полотна й&nbsp;провести кабель. Дешевше закласти запас одразу.</p></details><details name="faq"><summary><h3>Коли платити?</h3><i aria-hidden="true"></i></summary><p>Половину після договору, решту після того, як&nbsp;ви перевірите світло.</p></details></div></div></section>
+<section class="band zam" id="zamir"><div class="in"><div><h2 data-t="formTitle">Приїдемо, заміряємо, покажемо світло наживо</h2><p class="lead" data-t="formLead">Замірник привезе зразки полотна й&nbsp;увімкне лампи різної теплоти у&nbsp;вашій кімнаті. Замір безкоштовний.</p></div><div class="fm" id="zaiavka"><form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати вибране"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Що&nbsp;потрібно</span><select id="f-service" name="service"><option>Стеля зі світлом</option><option>Стеля без світла</option><option>Лише світлові лінії</option><option>Ремонт стелі</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset id="f-when"><legend>Коли зручно говорити</legend><div class="chips" id="times"><label><input type="radio" name="time" id="time-0" value="Зранку" checked="">Зранку</label><label><input type="radio" name="time" id="time-1" value="Вдень">Вдень</label><label><input type="radio" name="time" id="time-2" value="Ввечері">Ввечері</label></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Викликати замірника</button>
+<small>Номер потрібен лише для цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Передзвонимо протягом 15 хвилин у&nbsp;робочий час і&nbsp;домовимося про замір.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
+</main>
+<footer class="foot"><div class="in"><span class="logo" data-t="name">Тихе світло</span><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">пн–сб 9:00–20:00</span><span data-t="address">Львів і&nbsp;50 км&nbsp;навколо</span><span class="links" id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни й&nbsp;терміни умовні, фото з&nbsp;Unsplash.</p></div></footer>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" style="font-size:26px">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон, послугу, зручний час і&nbsp;ваш план світла.</p><p>Дані потрібні, щоб передзвонити й&nbsp;підготувати замір. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="fab" id="fab"><a class="fc" href="#plan"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="17" height="21" rx="2.5"></rect><path d="M8.5 7h9v3.5h-9zM9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01"></path></svg><span>Порахувати</span></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.500C3.6 13.3 10.7 20.4 19.5 21a1.4 1.4 0 0 0 1.5-1.400v-3.200a1.4 1.4 0 0 0-1.1-1.400l-3.2-.7a1.4 1.4 0 0 0-1.3.4l-1.3 1.400a13 13 0 0 1-5.2-5.200l1.4-1.300a1.4 1.4 0 0 0 .4-1.300L9 4.100A1.4 1.4 0 0 0 7.6 3z"></path></svg></a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0+$/,'').replace('.',',');
+const pl=(n,...f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:760px)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease='cubic-bezier(.2,.7,.2,1)';
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{if(!e)return;const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+const text=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+/* фото: розміри, менша копія для телефону і розмите мініфото беруться зі списку FOTO */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.62)}vw, ${m}`);
+const attrs=(src,sizes='100vw')=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:url(data:image/webp;base64,${f[3]}) 50%/cover"`:''};
+const pic=(src,alt='',sizes,cls='')=>`<img src="${esc(src)}" alt="${esc(alt)}"${cls&&` class="${cls}"`}${attrs(src,sizes)} loading="lazy" decoding="async">`;
+/* <img data-p="назва фото з CONFIG.photos"> */
+all('img[data-p]').forEach(e=>{const src=C.photos[e.dataset.p],t=document.createElement('div');t.innerHTML=pic(src,e.alt,e.dataset.s);for(const a of t.firstChild.attributes)if(!(a.name==='loading'&&e.hasAttribute('fetchpriority'))&&e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)});
+/* опис для Google і месенджерів */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;meta('name','description',G.description);meta('name','theme-color',C.colors.page);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':G.type||'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+if($('note')){text($('note'),C.demo?nb(C.demoNote):'');$('note').hidden=!C.demo}
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;text(e,nb(C.demoWorks))});
+if($('rev')){if(C.reviews.length)put($('rev'),C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join(''));else $('reviews').hidden=true}
+put($('steps'),(C.steps||[]).map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),(C.faq||[]).map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let picked='';
+put($('f-service'),C.formServices.map(n=>`<option>${esc(n)}</option>`).join(''));
+const radios=(n,a)=>put($(n==='time'?'times':'via'),a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+radios('time',C.formTimes);radios('via',C.formVia);$('f-when').hidden=!C.formTimes.length;
+const setSum=t=>{picked=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,t)=>{const s=$('f-service');if(service&&[...s.options].some(o=>o.value===service))s.value=service;setSum(nb(t));if(phone.matches)$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:picked,site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=name?`${name}, дякуємо!`:'Дякуємо!';
+  $('done-demo').textContent=C.endpoint?'':'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';setSum('');$('f-name').focus()};
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();
+/* телефон: кнопки справа внизу ховаються біля форми і там, де вони вже не потрібні */
+{const fab=$('fab'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('off',seen.size>0)},{rootMargin:'-12% 0px -12%'});io.observe($('form').parentElement);all('[data-nofab]').forEach(e=>io.observe(e))}
+/* сума, що дораховується на очах */
+const Roll=(e,fmt)=>{let v=0,raf=0;return t=>{cancelAnimationFrame(raf);if(still||!v||document.hidden){v=t;e.textContent=fmt(t);return}const a=v;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);v=p<1?a+(t-a)*(1-(1-p)**3):t;e.textContent=fmt(p<1?Math.round(v/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}};
+/* повзунки: тягнути можна з будь-якого місця смуги, гортання сторінки не чіпаємо */
+const track=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');
+const range=r=>{let p=null;const T=30;track(r);r.addEventListener('input',()=>track(r));
+  const set=x=>{const b=r.getBoundingClientRect(),k=clamp((x-b.left-T/2)/(b.width-T),0,1),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null})};
+/* вибір одного з кількох: кнопки з data-<key> */
+const pick=(box,key,fn)=>box.addEventListener('click',e=>{const b=e.target.closest(`[data-${key}]`);if(!b||!box.contains(b))return;all(`[data-${key}]`,box).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key],b)});
+/* запис на день і час: Book({who:[...], hours:[9,19], step:60, closed:[0]}) */
+const DAYS=['нд','пн','вт','ср','чт','пт','сб'],MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const Book=(dBox,tBox,o,on)=>{const now=new Date(),days=[];for(let i=0;days.length<o.days;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(o.closed.includes(d.getDay()))continue;if(!i&&now.getHours()+2>=o.hours[1])continue;days.push(d)}
+  let di=0,time='';const slots=()=>{const a=[];for(let m=o.hours[0]*60;m<=o.hours[1]*60-o.step;m+=o.step){if(days[di].toDateString()===now.toDateString()&&m<(now.getHours()+1)*60)continue;a.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return a};
+  const out=()=>on(time?`${DAYS[days[di].getDay()]}, ${days[di].getDate()} ${MON[days[di].getMonth()]}, ${time}`:'');
+  const times=()=>{const s=slots();if(!s.includes(time))time='';tBox.innerHTML=s.map(t=>`<button type="button" data-time="${t}" aria-pressed="${t===time}">${t}</button>`).join('');out()};
+  dBox.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${!i}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3)}</span></button>`).join('');
+  pick(dBox,'day',i=>{di=+i;times()});pick(tBox,'time',t=>{time=t;out()});times();return{set(d,t){di=d;time=t;all('[data-day]',dBox).forEach((x,i)=>x.setAttribute('aria-pressed',i===d));times()}}};
+/* решту фото вантажимо наперед, щойно відкрився перший екран */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]').filter(i=>i.offsetParent);
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  const io=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:v})=>{if(!v)return;io.unobserve(e);e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv)}),{rootMargin:'0px 0px -9%'});
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');io.observe(e)})};
+/* поступ гортання через блок, 0..1 */
+const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
+  new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};
+/* світло на сайті: теплота в кельвінах перетворюється на колір, який бачить уся сторінка */
+const root=document.documentElement,STOP=[[2700,255,206,152],[3000,255,218,174],[4000,255,240,222],[5000,245,245,252],[6500,210,226,255]];
+const kelvin=k=>{let i=1;while(i<STOP.length-1&&STOP[i][0]<k)i++;const[a,b]=[STOP[i-1],STOP[i]],t=clamp((k-a[0])/(b[0]-a[0]),0,1);return[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*t))};
+let LC=[255,214,168],drawRoom=()=>{};
+const setK=k=>{LC=kelvin(k);root.style.setProperty('--lc',`rgb(${LC})`);text($('k-o'),`${uah(k).slice(0,-4)} К`);drawRoom()};
+const setL=(sp,ko)=>{const s=$('scene').style;s.setProperty('--sp',sp);s.setProperty('--ko',ko);$('l-sp').style.opacity=sp;$('l-ko').style.opacity=ko};
+put($('bulbs'),[[19.3,2.6],[50,2.6],[81,2.4],[27,15],[73.3,14.9],[31.5,22.6],[68.8,22.5]].map(([x,y],i)=>`<i style="left:${((x-11.3)/.78).toFixed(1)}%;top:${y}%;--i:${[3,0,4,1,5,2,6][i]}"></i>`).join(''));
+put($('sc'),C.scenes.map(([n],i)=>`<button type="button" data-sc="${i}" aria-pressed="${!i}">${esc(n)}</button>`).join(''));
+const scene=i=>{const[,k,s,o]=C.scenes[i];$('k').value=k;track($('k'));setK(k);setL(s,o)};
+if(root.classList.contains('intro')){root.classList.add('first');setTimeout(()=>root.classList.remove('first'),3400)}
+scene(0);range($('k'));const done=()=>root.classList.remove('first');pick($('sc'),'sc',i=>{done();scene(+i)});$('k').addEventListener('input',e=>{done();setK(+e.target.value)});
+/* види світла і роботи: фото вмикається, коли до нього догортали */
+put($('kinds'),C.kinds.map(k=>`<article><div class="lamp">${pic(k.photo,k.name,'(max-width:760px) 100vw, 62vw')}</div><div><h3>${esc(k.name)}</h3><b>${esc(nb(k.price))}</b><p>${esc(nb(k.text))}</p></div></article>`).join(''));
+put($('works'),C.works.map(([p,t],i)=>`<figure><div class="lamp">${pic(p,t,`(max-width:760px) 100vw, ${i<2?56:32}vw`)}</div><figcaption>${esc(nb(t))}</figcaption></figure>`).join(''));
+if(!still)all('.lamp').forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)return;e.classList.add('off');when(e,()=>{e.classList.remove('off');e.classList.add('on')},.5)});
+/* планувальник */
+const P=C.plan,cv=$('room'),cx=cv.getContext('2d');let spots=[],ln='',seen=false;
+const bill=Roll($('tot'),n=>'≈ '+uah(n));
+for(const k of ['a','b']){const e=$(k),[mn,mx,v]=P[k];e.min=mn;e.max=mx;e.step=.1;e.value=v;range(e)}
+put($('ln'),P.lines.map(([n,v],i)=>`<button type="button" data-ln="${v}" aria-pressed="${!i}">${esc(n)}</button>`).join(''));
+const A=()=>+$('a').value,B=()=>+$('b').value;
+const even=n=>{const a=A(),b=B();n??=clamp(Math.round(a*b/2.4),2,24);let best=[1,n,1e9];for(let r=1;r<=n;r++){const c=Math.ceil(n/r),e=Math.abs(Math.log((a/c)/(b/r)))+(c*r-n)*.35;if(e<best[2])best=[r,c,e]}const[r,c]=best;spots=[];for(let i=0;i<r;i++)for(let j=0;j<c;j++)if(spots.length<n)spots.push([(j+.5)/c,(i+.5)/r])};
+const segs=()=>{const a=A(),b=B(),m=.4;return ln==='one'?[[m,b/2,a-m,b/2]]:ln==='two'?[[m,b*.3,a-m,b*.3],[m,b*.7,a-m,b*.7]]:ln==='cross'?[[m,b/2,a-m,b/2],[a/2,m,a/2,b-m]]:ln==='contour'?[[0,0,a,0],[a,0,a,b],[a,b,0,b],[0,b,0,0]]:[]};
+drawRoom=()=>{if(!seen)return;const a=A(),b=B(),bx=cv.parentElement,W=bx.clientWidth-(phone.matches?36:44),H=bx.clientHeight-(phone.matches?36:44),s=Math.min(W/a,H/b),w=a*s,h=b*s,d=Math.min(devicePixelRatio,2);
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);cv.style.width=w+'px';cv.style.height=h+'px'}
+  cx.setTransform(d*s,0,0,d*s,0,0);cx.globalCompositeOperation='source-over';cx.fillStyle='#1c1612';cx.fillRect(0,0,a,b);
+  /* підлога і меблі */
+  cx.strokeStyle='#ffffff0d';cx.lineWidth=.015;for(let y=.22;y<b;y+=.22){cx.beginPath();cx.moveTo(0,y);cx.lineTo(a,y);cx.stroke()}
+  const box=(x,y,w,h,r,c)=>{cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()},k=Math.min(1,a/4.6,b/3.4),sw=2.4*k,sx=a/2-sw/2,sy=b-.95*k-.12;
+  box(a/2-1.5*k,b/2-.75*k,3*k,1.6*k,.04,'#3a2c25');box(sx,sy,sw,.95*k,.14*k,'#6b4636');box(sx+.12*k,sy+.05*k,sw-.24*k,.58*k,.1*k,'#7f5643');cx.fillStyle='#8f7f70';cx.beginPath();cx.arc(a/2,b/2,.42*k,0,7);cx.fill();box(a/2-.9*k,.06,1.8*k,.3*k,.03,'#4a382e');
+  /* світло множиться на підлогу */
+  const L=document.createElement('canvas'),q=3;L.width=Math.ceil(w/q);L.height=Math.ceil(h/q);const l=L.getContext('2d');l.setTransform(s/q,0,0,s/q,0,0);l.fillStyle='rgb(46,42,48)';l.fillRect(0,0,a,b);l.globalCompositeOperation='lighter';
+  const pool=(x,y,r,p)=>{const g=l.createRadialGradient(x,y,0,x,y,r),c=t=>`rgba(${LC},${t})`;g.addColorStop(0,c(p));g.addColorStop(.35,c(p*.62));g.addColorStop(.7,c(p*.18));g.addColorStop(1,c(0));l.fillStyle=g;l.fillRect(x-r,y-r,2*r,2*r)};
+  spots.forEach(([x,y])=>pool(x*a,y*b,1.45,.85));segs().forEach(([x,y,X,Y])=>{const n=Math.ceil(Math.hypot(X-x,Y-y)/.25);for(let i=0;i<=n;i++)pool(x+(X-x)*i/n,y+(Y-y)*i/n,1.1,ln==='contour'?.13:.2)});
+  cx.globalCompositeOperation='multiply';cx.drawImage(L,0,0,a,b);cx.globalCompositeOperation='lighter';cx.globalAlpha=.16;cx.drawImage(L,0,0,a,b);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+  cx.lineCap='round';cx.shadowColor=`rgb(${LC})`;segs().forEach(([x,y,X,Y])=>{cx.shadowBlur=18*d;cx.strokeStyle='#fff';cx.lineWidth=ln==='contour'?.05:.07;cx.beginPath();cx.moveTo(x,y);cx.lineTo(X,Y);cx.stroke()});
+  spots.forEach(([x,y])=>{cx.shadowBlur=14*d;cx.fillStyle='#fff';cx.beginPath();cx.arc(x*a,y*b,.075,0,7);cx.fill()});cx.shadowBlur=0};
+const count=()=>{const a=A(),b=B(),m2=a*b,m=segs().reduce((s,[x,y,X,Y])=>s+Math.hypot(X-x,Y-y),0),cont=ln==='contour',n=spots.length;text($('a-o'),num(a)+' м');text($('b-o'),num(b)+' м');
+  const rows=[[`Полотно ${num(m2)} м²`,m2*P.canvas]];if(n)rows.push([`${n} ${pl(n,'світильник','світильники','світильників')}`,n*P.spot]);if(m)rows.push([`${cont?'Контур':'Лінії'} ${num(m)} м`,m*(cont?P.contour:P.line)]);
+  put($('bill'),rows.map(([t,v])=>`<div><dt>${esc(nb(t))}</dt><dd>${uah(v/10|0?Math.round(v/10)*10:v)}</dd></div>`).join(''));bill(Math.round(rows.reduce((s,r)=>s+r[1],0)/100)*100);
+  const lux=(n*700+m*(cont?500:1300))*.55/m2;text($('lx'),nb(!n&&!m?'Поки що темно. Торкніться плану, щоб поставити перший світильник.':lux<90?'Приглушене світло. Добре для спальні й кіно, для читання додайте кілька світильників.':lux<190?'Світла вистачить для вітальні та спальні.':lux<340?'Світла вистачить для кухні, дитячої та роботи за столом.':'Дуже яскраво. Для житлової кімнати можна прибрати частину світильників.'));drawRoom()};
+even();for(const k of ['a','b'])$(k).addEventListener('input',count);pick($('ln'),'ln',v=>{ln=v;count()});
+$('sp-e').onclick=()=>{even();count()};$('sp-p').onclick=()=>{if(spots.length<40){even(spots.length+1);count()}};$('sp-m').onclick=()=>{if(spots.length){spots.length>1?even(spots.length-1):spots=[];count()}};
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,.02,.98),y=clamp((e.clientY-r.top)/r.height,.03,.97),i=spots.findIndex(([p,q])=>Math.hypot((p-x)*r.width,(q-y)*r.height)<20);i<0?spots.length<40&&spots.push([x,y]):spots.splice(i,1);count()});
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){seen=true;o.disconnect();drawRoom()}},{rootMargin:'600px'}).observe(cv);addEventListener('resize',drawRoom);count();
+$('p-go').onclick=()=>{const m=segs().reduce((s,[x,y,X,Y])=>s+Math.hypot(X-x,Y-y),0);toForm('Стеля зі світлом',`Стеля ${num(A())} × ${num(B())} м, ${spots.length} ${pl(spots.length,'світильник','світильники','світильників')}${m?`, ${ln==='contour'?'контур':'лінії'} ${num(m)} м`:''}, ${$('tot').textContent}`)};
+/* день монтажу: годинник іде разом із гортанням */
+put($('day'),C.day.map(([t,h,p])=>`<li><time>${t}</time><h3>${esc(nb(h))}</h3><p>${esc(nb(p))}</p></li>`).join(''));
+if(!still){const li=all('#day li'),min=C.day.map(d=>{const[h,m]=d[0].split(':');return h*60+ +m});let q=false,shown=min[0];const run=()=>{q=false;const y=innerHeight*.62,c=li.map(l=>{const b=l.getBoundingClientRect();return b.top+20});let v=min[0];li.forEach((l,i)=>{l.classList.toggle('dim',c[i]>y);if(i&&c[i]<=y)v=min[i];else if(i&&c[i-1]<=y)v=min[i-1]+(min[i]-min[i-1])*(y-c[i-1])/(c[i]-c[i-1])});v=Math.round(v/5)*5;if(v!==shown){shown=v;text($('clock'),(v/60|0)+':'+String(v%60).padStart(2,'0'))}};
+new IntersectionObserver(e=>{if(e.at(-1).isIntersecting){run();addEventListener('scroll',on,{passive:true})}else removeEventListener('scroll',on)}).observe($('den'));function on(){if(!q){q=true;requestAnimationFrame(run)}}}
+appear([['h2','words'],['#kinds h3','rise'],['.fm','rise']]);
+}
+</script>
+
+
+
+</body></html>

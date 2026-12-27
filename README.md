@@ -34,5 +34,12 @@ ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): he
 
 - `public/steli/`: натяжні стелі, https://mrfrocor.github.io/Test-base/steli/
 - `public/vikna/`: вікна і двері, https://mrfrocor.github.io/Test-base/vikna/
+- `public/steli-2/`: натяжні стелі, вечірній варіант, https://mrfrocor.github.io/Test-base/steli-2/
+- `public/steli-3/`: натяжні стелі, світлий варіант, https://mrfrocor.github.io/Test-base/steli-3/
+- `public/vikna-2/`: вікна і двері, запітніле скло, https://mrfrocor.github.io/Test-base/vikna-2/
+- `public/vikna-3/`: вікна і двері, конструктор, https://mrfrocor.github.io/Test-base/vikna-3/
+- `public/stoma/`: стоматологія, https://mrfrocor.github.io/Test-base/stoma/
+- `public/dakhy/`: дахи й фасади, https://mrfrocor.github.io/Test-base/dakhy/
+- `public/salon/`: салон краси, https://mrfrocor.github.io/Test-base/salon/
 
 Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

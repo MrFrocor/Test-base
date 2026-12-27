@@ -1,0 +1,19 @@
+/* Борд без інтернету. bord-start: екран входу з цього сайту. bord-app: сторінки борда, які телефон забрав із приватного сховища. */
+const V = 'bord-start-1', FILES = ['./', 'start.css', 'start.js', 'sync.js', 'manifest.webmanifest', 'ikonka-180.png', 'f/d-cyrillic-600.woff2', 'f/d-latin-600.woff2', 'f/t-cyrillic-400.woff2', 'f/t-latin-400.woff2', 'f/t-cyrillic-600.woff2', 'f/t-latin-600.woff2'];
+const HOME = new URL('./', self.location).href;
+self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('bord-start') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())));
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url), p = u.origin + u.pathname;
+  if (e.request.method !== 'GET' || !p.startsWith(HOME)) return;
+  if (p.startsWith(HOME + 'app/')) {
+    const f = p === HOME + 'app/' ? p + 'ios.html' : p;
+    return e.respondWith(caches.open('bord-app').then(c => c.match(f)).then(r => r || (e.request.mode === 'navigate' ? Response.redirect(HOME, 302) : new Response('', {status: 404}))));
+  }
+  e.respondWith(caches.open(V).then(async c => {
+    const old = await c.match(p);
+    const fresh = fetch(e.request).then(r => { if (r.ok && r.type === 'basic') c.put(p, r.clone()); return r; });
+    if (old) { e.waitUntil(fresh.catch(() => {})); return old; }
+    return fresh;
+  }));
+});

@@ -11,15 +11,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Борд">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffe600">
-<link rel="apple-touch-icon" href="ikonka-180.png">
-<link rel="icon" href="ikonka-180.png">
+<meta name="theme-color" content="#c6dcc4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#b3cbb1" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="ikonka-180.png?v=2">
+<link rel="icon" href="ikonka-180.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="start.css">
 </head>
 <body>
 <main class="key">
-  <div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Встав ключ, щоб відкрити борд</h1></div>
+  <div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#17211a"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#17211a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Встав ключ, щоб відкрити борд</h1></div>
   <div class="body"><form id="f">
     <div id="key-field"><label for="k">Ключ із GitHub</label><div class="row"><input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"><button type="button" id="paste" class="second">Вставити</button></div></div>
     <p id="bad" role="alert" hidden></p>
@@ -30,7 +31,7 @@
       <li class="icon"><b>Хочеш іконку на екрані?</b>У Safari натисни «Поділитися» <svg class="share" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.500M8.500 6.500 12 3l3.500 3.500M7.500 10H5.500v10.500h13V10h-2"/></svg>, далі «На початковий екран» і «Додати». Відкрий «Борд» з екрана і встав той самий ключ ще раз: iPhone зберігає дані іконки окремо від Safari.</li>
     </ol></div>
 </main>
-<main class="safari"><div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#151514"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#151514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Відкрий це посилання в Safari</h1><p>У цьому вікні борд не працює.</p></div></main>
+<main class="safari"><div class="top"><svg viewBox="20 22 68 64" aria-hidden="true"><g fill="#17211a"><rect x="31" y="33" width="16" height="42" rx="3"/><rect x="50" y="33" width="27" height="19" rx="3"/></g><path d="M53 66l7 7 15-15" fill="none" stroke="#17211a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Відкрий це посилання в Safari</h1><p>У цьому вікні борд не працює.</p></div></main>
 <script src="sync.js"></script>
 <script src="start.js"></script>
 </body>

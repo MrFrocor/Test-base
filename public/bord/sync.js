@@ -54,7 +54,7 @@ window.Sync = (() => {
   async function pages(key, force) {
     const m = docs['meta/ios']?.b;
     if (!m) throw new Fail('У сховищі ще немає сторінок для iPhone. Напиши про це Claude.');
-    if (!force && String(m.ver) === get('ver')) return;
+    if (!force && String(m.ver) === get('ver')) return false;
     const all = await Promise.all(m.files.map(async f => {
       const r = await call(key, 'GET', '/contents/web/' + f, null, true);
       if (!r.ok) throw bad(r.status);
@@ -62,7 +62,7 @@ window.Sync = (() => {
     }));
     const c = await caches.open('bord-app');
     for (const [f, r] of all) await c.put(HOME + 'app/' + f, r);
-    set('ver', m.ver);
+    set('ver', m.ver); return true;
   }
   async function link(key) {
     const r = await call(key, 'GET', '').catch(() => { throw new Fail("Немає зв'язку з GitHub. Перевір інтернет."); });
@@ -79,11 +79,14 @@ window.Sync = (() => {
     if (busy) { again = true; return busy; }
     return busy = (async () => {
       const key = get('key');
-      try { await exchange(key); await pages(key); set('synced', Date.now()); set('error', null); return true; }
+      try { await exchange(key); const fresh = await pages(key); set('synced', Date.now()); set('error', null); if (fresh && inApp) renew(); return true; }
       catch (e) { if (!(e instanceof Fail)) console.error(e); set('error', e instanceof Fail ? e.message : 'Щось пішло не так. Спробую ще раз пізніше.'); return false; }
       finally { busy = null; window.bordChanged?.(); if (again) { again = false; setTimeout(run, 500); } }
     })();
   }
+
+  /* Нові сторінки показуємо одразу, якщо людина нічого не пише */
+  const renew = () => { if (!document.querySelector('dialog[open]') && ![...document.querySelectorAll('[data-keep]')].some(e => e.value)) location.reload(); };
 
   if (inApp) {
     let push;
@@ -93,7 +96,7 @@ window.Sync = (() => {
       state: () => JSON.stringify({linked: linked(), synced: +get('synced') || 0, error: get('error') || '', dirty: !!get('dirty'), alarm: 0, web: +get('ver') || 0, notes: navigator.standalone !== false}),
       link: k => link(k).then(() => { window.bordLinked(''); run(); }, e => window.bordLinked(e.message)),
       unlink() { ['key', 'synced', 'error'].forEach(k => set(k, null)); },
-      refresh: run, ready: () => set('tries', null), askNotes() {},
+      refresh: run, copyKey() { this.copy(get('key')); }, ready: () => set('tries', null), askNotes() {},
       copy: t => navigator.clipboard?.writeText(t).catch(() => {}),
       share(t) { const d = /^https:\/\/\S+$/.test(t) ? {url: t} : {text: t}; navigator.share ? navigator.share(d).catch(() => {}) : this.copy(t); }
     };

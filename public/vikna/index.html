@@ -447,6 +447,8 @@ header{background:var(--wall)}header .in{width:min(92.5%,100% - 2*env(safe-area-
 .fab .ft{box-shadow:0 0 0 2px #fff,0 4px 18px #0000004d}
 .rv.open{clip-path:inset(0 94% 0 0)}.rv.open.go{clip-path:inset(0);transition:clip-path 1.3s cubic-bezier(.65,0,.2,1)}
 .rv.spin>div{transform:rotateX(-4deg) rotateY(52deg) scale(.8);opacity:0}.rv.spin.go>div{transform:rotateX(-9deg) rotateY(-47deg);opacity:1;transition:transform 1.9s cubic-bezier(.2,.7,.2,1),opacity .5s}
+/* телефон: вікно вище, щоб кнопки справа внизу не закривали раму; пояснення стоїть під фото */
+@media(max-width:560px){.hero{display:flex;flex-direction:column}.hero .in,.hero .act{display:contents}.hero h1{margin:22px 20px 0}.hero .act .go{width:auto;margin:16px 20px 0}.hero .act .go .btn{width:100%}.house{order:2}.hero .act .lead{order:3;margin:0;padding:20px 150px 30px 20px}}
 /* шрифт Fixel, MacPaw, вільна ліцензія OFL */
 @font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-latin-500.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
 @font-face{font-family:"Fixel Display";font-weight:500;font-display:swap;src:url(shryft/d-cyrillic-500.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}

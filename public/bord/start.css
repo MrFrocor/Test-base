@@ -5,14 +5,14 @@
 @font-face{font-family:"Fixel Text";font-weight:600;font-display:swap;src:url(f/t-latin-600.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2026,U+2212}
 @font-face{font-family:"Fixel Text";font-weight:600;font-display:swap;src:url(f/t-cyrillic-600.woff2) format("woff2");unicode-range:U+400-4FF,U+2116}
 /* Fixel: MacPaw, SIL Open Font License */
-:root{color-scheme:light dark;--bg:#fff;--ink:#151514;--soft:#5b5a54;--plane:#ebeae4;--card:#fff;--line:#cfcec6;--late:#b32d06;--sign:#c6dcc4}
-@media(prefers-color-scheme:dark){:root{--bg:#1a1a19;--ink:#f2f1ec;--soft:#b5b3aa;--plane:#272725;--card:#353532;--line:#4a4a46;--late:#ff9d7c;--sign:#b3cbb1}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#151514;--soft:#5b5a54;--plane:#ebeae4;--card:#fff;--line:#cfcec6;--late:#b32d06}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1a19;--ink:#f2f1ec;--soft:#b5b3aa;--plane:#272725;--card:#353532;--line:#4a4a46;--late:#ff9d7c}}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Fixel Text",system-ui,Arial,sans-serif}
 main{display:none}
 body[data-view=key] .key,body[data-view=safari] .safari{display:block}
-.top{padding:max(28px,env(safe-area-inset-top)) max(20px,calc((100vw - 640px)/2)) 24px;background:var(--sign);color:#17211a}
-.top{display:flex;align-items:center;gap:10px;padding-block:max(18px,env(safe-area-inset-top)) 18px}.top svg{flex:none;width:60px;height:60px;margin-left:-9px}
+.top{padding:max(28px,env(safe-area-inset-top)) max(20px,calc((100vw - 640px)/2)) 24px;background:var(--plane)}
+.top{display:flex;align-items:center;gap:14px;padding-block:max(18px,env(safe-area-inset-top)) 18px}.logo{flex:none;width:56px;height:56px;border-radius:13px;background:linear-gradient(#37aee2,#1e96d4);fill:#fff}
 h1{margin:0;font:600 28px/1.1 "Fixel Display",system-ui,Arial,sans-serif;letter-spacing:-.01em;text-wrap:balance}.top p{margin:8px 0 0}
 .body{padding:20px max(20px,calc((100vw - 640px)/2)) calc(28px + env(safe-area-inset-bottom))}
 ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}li{padding:16px;border-radius:12px;background:var(--plane)}li b{display:block;font-size:18px}

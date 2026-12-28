@@ -1,5 +1,5 @@
 /* Борд без інтернету. bord-start: екран входу з цього сайту. bord-app: сторінки борда, які телефон забрав із приватного сховища. */
-const V = 'bord-start-3', FILES = ['./', 'start.css', 'start.js', 'sync.js', 'manifest.webmanifest', 'ikonka-180.png', 'f/d-cyrillic-600.woff2', 'f/d-latin-600.woff2', 'f/t-cyrillic-400.woff2', 'f/t-latin-400.woff2', 'f/t-cyrillic-600.woff2', 'f/t-latin-600.woff2'];
+const V = 'bord-start-4', FILES = ['./', 'start.css', 'start.js', 'sync.js', 'manifest.webmanifest', 'ikonka-180.png', 'f/d-cyrillic-600.woff2', 'f/d-latin-600.woff2', 'f/t-cyrillic-400.woff2', 'f/t-latin-400.woff2', 'f/t-cyrillic-600.woff2', 'f/t-latin-600.woff2'];
 const HOME = new URL('./', self.location).href;
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {

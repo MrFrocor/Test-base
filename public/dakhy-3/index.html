@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<title>Утеплення фасаду у Львові, розрахунок і ціна за м² | Тепла стіна</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/rflex.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/teplo-tel-800.webp" media="(max-width:760px)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/teplo-1100.webp" media="(min-width:761px)" imagesrcset="foto/teplo-1100.webp 1100w, foto/teplo.webp 1700w" imagesizes="76vw">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Тепла стіна",
+  phone: "067 000 00 00",
+  hours: "пн–сб 8:00–19:00",
+  address: "Львів і Львівська область",
+  links: { Instagram: "", Telegram: "", Viber: "" },   // порожні посилання не показуються
+  colors: { page: "#faf9fd", ink: "#1a1038", mute: "#5a5273", plane: "#ece8f7", night: "#0f0a2e", line: "#d8d2e8", field: "#9a91b5", btn: "#4d22b8", onbtn: "#ffffff", btnh: "#3b1896", hot: "#ff8a4c" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,                           // false, коли сайт уже для справжнього клієнта
+  demoNote: "Зразок сайту. Назва, телефон, ціни, строки й тарифи умовні, фото з Unsplash. Теплове зображення будинку намальоване за розрахунком, це не знімок тепловізора.",
+  demoWorks: "У зразку стоять фото з Unsplash. На вашому сайті тут будуть ваші фасади.",
+
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/dakhy-3/", type: "HomeAndConstructionBusiness",
+    title: "Утеплення фасаду у Львові, розрахунок і ціна за м² | Тепла стіна",
+    description: "Утеплення й оздоблення фасадів у Львові та області. Посуньте повзунок і побачите, скільки тепла втрачає стіна, яка товщина потрібна і скільки коштує.",
+    business: { street: "", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], opens: "08:00", closes: "19:00" }
+  },
+
+  photos: { hero: "foto/teplo.webp", heroPhone: "foto/teplo-tel.webp", snow: "foto/zyma.webp", snowPhone: "foto/zyma-tel.webp", cold: "foto/uteplenyi.webp", coldPhone: "foto/uteplenyi-tel.webp", work: "foto/robota.webp" },
+  title: ["Утеплення фасаду, що тримає", "тепло"],     // друге слово ширшає разом з утепленням
+  lead: "Так будинок бачить тепловізор. Що яскравіше, то більше тепла йде надвір. Додайте утеплення і подивіться, як стіни темнішають.",
+  cta: "Замовити замір",
+  heroLoss: "йде крізь 1 м² стіни, коли надворі −10 °C",
+  startCm: 10,                          // товщина утеплювача на початку, см
+
+  // розрахунок: опір стіни без утеплення, м²·К/Вт
+  walls: [["Цегла 38 см", 0.73, "#b5654a"], ["Газоблок 30 см", 2.2, "#c9c6cf"], ["Бетонна панель", 0.45, "#9c98a6"]],
+  // утеплювач: теплопровідність, ціна за м² = база + за кожен см
+  wools: [["Мінеральна вата", 0.037, 880, 62], ["Пінополістирол", 0.038, 760, 36]],
+  // опалення: ціна однієї кВт·год тепла, грн
+  heats: [["Газ", 0.95], ["Електрика", 4.32], ["Пелети", 1.9]],
+  degreeDays: 3500,                     // градусо-дні опалення за сезон, Львів
+  inside: 20, outside: -10,
+  wallTitle: "Ваша стіна в розрізі",
+  wallLead: "Лінія показує температуру від кімнати до вулиці. Де вона перетинає нуль, там стіна промерзає.",
+  calcNote: "Розрахунок орієнтовний: лише стіни, без вікон, даху й підлоги. Точну товщину рахуємо після заміру, тарифи можна змінити.",
+
+  finTitle: "Яким буде фасад",
+  finishes: [
+    { name: "Штукатурка", photo: "foto/f1.webp", text: "Найпростіший і найтепліший на вигляд варіант. Колір наносять у масі або фарбують.", price: "від 480 грн/м²" },
+    { name: "Дошка", photo: "foto/f2.webp", text: "Дерев'яна або фіброцементна, на латах із вентиляцією. Пляму чи скол міняють однією дошкою.", price: "від 1 450 грн/м²" },
+    { name: "Вапняна фарба", photo: "foto/f3.webp", text: "Матова, з м'якими переходами тону. Добре лягає на старі будинки й дихає.", price: "від 620 грн/м²" },
+    { name: "Камінь", photo: "foto/f4.webp", text: "Кутові вставки або ціла стіна. Під важкий камінь робимо сталевий каркас.", price: "від 2 300 грн/м²" },
+    { name: "Вертикальний профіль", photo: "foto/f5.webp", text: "Рівні лінії для сучасних будинків. Метал або дерево, колір на вибір.", price: "від 1 200 грн/м²" }
+  ],
+
+  stepsTitle: "Два тижні, і будинок одягнений",
+  steps: [
+    ["Замір і вузли", "Міряємо стіни, перевіряємо, чи рівні, дивимося кути, відкоси й цоколь. Саме там найчастіше втрачають тепло."],
+    ["Кошторис", "Окремо матеріал, окремо робота. Після договору сума не змінюється."],
+    ["Утеплення", "Клеїмо, кріпимо дюбелями з пластиковим осердям, щоб не було холодних точок."],
+    ["Сітка й фініш", "Два шари з сіткою, потім штукатурка, дошка чи камінь. Риштування забираємо самі."]
+  ],
+
+  faqTitle: "Питають перед утепленням",
+  faq: [
+    ["Вата чи пінополістирол?", "Вата не горить і краще пропускає пару, тому її беруть для дерева й газоблоку. Пінополістирол дешевший і підходить для цегли та бетону."],
+    ["Яка товщина потрібна?", "Для цегли у Львові найчастіше 10–15 см. Далі кожен сантиметр додає все менше, це видно на розрахунку вище."],
+    ["Чи можна працювати взимку?", "Клеїти й штукатурити можна від +5 °C. Дошку й профіль на каркасі монтуємо і в мороз."],
+    ["Чи не з'явиться пліснява?", "Навпаки: стіна всередині стає теплішою, і на ній не збирається волога. Головне не забути про провітрювання."],
+    ["Яка гарантія?", "Три роки на роботу. Умови записуємо в договір."]
+  ],
+
+  privacy: [
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон і розрахунок із сайту.",
+    "Дані потрібні, щоб передзвонити вам і домовитися про замір. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+
+  formTitle: "Замір безкоштовний у Львові",
+  formLead: "Залиште номер. Передзвонимо, спитаємо про будинок і домовимося про день.",
+  formPick: "Що потрібно",
+  formServices: ["Утеплення і фініш", "Лише утеплення", "Лише оздоблення", "Цоколь або відкоси"],
+  formTimes: ["Одразу", "Після 18:00", "Завтра"],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  formDone: "Передзвонимо протягом 15 хвилин у робочий час і домовимося про замір."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/teplo.webp":[1700,997,1100,"UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JbACdAB6vqLiy6ZdKf0PAAP7ytI2iM3DLD5X0vTsrCSkdHBNqiLXnXg3vxYcAK9H9zUPSk8hvSMADbdyxdfewHaNnlmqHXxuNavfBVo513rsr4IyxTeviN2Jj3UAA"],"foto/zyma.webp":[1100,645,0,"UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAAwAPu1kqU2ppaOiMAgBMB2JaQDImB8jUOM47Iqn9VAAAP7v15ReBfPUDG3BFIwIbGW6H6ASf2rYKXiF4PEZCZNGL1eETMpqq2zQtuYBWcX1tkbPbzlOwAA="],"foto/uteplenyi.webp":[1500,880,0,"UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoUAAwAPu1iqU2ppaQiMAgBMB2JaACdL1AB1UPtihtueinIAAD+8rFIJ4NIhZ5r/Wf2d6a/6GGF0Foxcp9leN2Qqj09HgAA"],"foto/teplo-tel.webp":[1200,811,800,"UklGRrQAAABXRUJQVlA4IKgAAAAwBQCdASoUAA4APu1iqU2ppaOiMAgBMB2JbACdMoRwIsBxf9k2AaUoEJIlwfWtthp0wAD+8YBxff60x0YN/SII+flht8/lRKX8cTc+yWistXjI+sRmobYlfRTPkQLurQk666vfk+d4fEDOONU0cEWepSIzMvkVb85kJN4yjj1TykIkVt3wjB82a69QIVbznnn0Z+t26GuUxfKSr2LJKUE0Ur+MJOZqAAA="],"foto/zyma-tel.webp":[700,473,0,"UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAA4APu1iqU2ppaQiMAgBMB2JaQAAXePbMxr298UPS/AA/u1fKwdclxXxQ1rORoATL2VhIiRYRfpcm/W/SsdIjJr9t+YP0NtonKli8mUwQN7fmV+CYou03GqMO2IAAAA="],"foto/uteplenyi-tel.webp":[800,540,0,"UklGRmgAAABXRUJQVlA4IFwAAAAwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JbACdL1AB0ceOEze4PuxepwAA/vDUtNA2m8XmloOYF8961KpLFcQnt6URaXQEP1A2GY8YeXvuPLz7GTyY5Rgg3mAAAA=="],"foto/f1.webp":[1500,1485,860,"UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoUABQAPu1mrU+ppSQiMBgIATAdiWQAnTOR9tAkFDN+qYJN9t74pyW8ORBbNGAA3l1oZ54j+gMCUga459PGY0nZhFCi9Kfq6C0DR2frKhDxBiAvWiC8PLqylTECzNmT/kHG84mhor0Q/Tvflz1ckTZ9s/WR6Aby7OpBsuk9QgAUSoalRzQsJscMVgfdxn/jHRAAAA=="],"foto/f2.webp":[1500,1000,860,"UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbAB3BfK6YABHSWk8YfNVan0fTgAA/t0OcwOvGsoxlgLX+2IDmVvltrzHfuLeP5NnPznApiRaZm9/6uYQLj3VvTVlsAEtgySr8UK7pBN8jn9Ch5rdfv3EKx5VMcvSgAA="],"foto/f3.webp":[1500,1048,860,"UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JaAC7ACHOofxxIIv270GgAPvka3Jlyu7vtBuzLjElheAPiklw93im7p63l0iAQsw2L2KAc4e3LYE0NL0eY+ry26P2Np2SXw9x/oqCEEWjs4OYPv/pPQ8AgVJjfwbA0asjK5GQHAA="],"foto/f4.webp":[1700,1010,900,"UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAAwAPu1iqU2ppaQiMAgBMB2JZACdMoMeYEmmgNu7AP/mVP3kAP7HKzHEyrGpDzE7w/+9Uz5fp+gUB8mo5SuZQzQs28TiNJpmfXnLr8koZjb/IET1AZMU7pzJ/8kW8BbxyQDE5eu5sYUBOC+W+musG4MYLE0sFJOF8AAA"],"foto/f5.webp":[1500,1000,860,"UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZwDCgCEjew12frd/wAD+n7IyviopXXBYGkrd4+NgwGjM28nYiGxpjwyMEwxO699McN6PhkR/pExvWQP+YL/iOcokxbYJHfJy5sjzcq/NCXvagAA="],"foto/robota.webp":[1700,1134,900,"UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdABnCzMzeyxj9aR6AAPb8O8Jhj648nRDGfFSzH1qfw4VIdAhqotYojY4zUMg3Er6C82WP4xZCKJEtlcUbUflk33W7YcebFjDkWbfgCieqXTdD3IAA"]};
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('intro')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:var(--dw,600);margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,84px);line-height:1.02;letter-spacing:var(--ls,-.02em)}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:var(--ls,-.02em)}
+h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8vw,124px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border:0;border-radius:var(--r,4px);background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+.btn:active{opacity:.82}@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){.btn.o:hover{background:var(--ink);color:var(--page)}}
+.link{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--page)}
+header.top .in{display:flex;align-items:center;gap:34px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
+.logo{font-family:var(--disp);font-weight:var(--dw,600);font-size:24px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:28px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}header.top .btn{min-height:46px;padding:4px 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:var(--r,4px);background:var(--card,#fff);color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:var(--bad,#b3261e);outline-color:var(--bad,#b3261e)}.err{color:var(--bad,#b3261e);font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.chips button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 18px;border-radius:var(--rc,var(--r,4px));border:1px solid var(--field);background:none;cursor:pointer;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked),.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}form small button{padding:12px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:progress}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--plane);border-radius:var(--r,4px);font-size:16px;line-height:1.4}.sum button{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 26px 0;color:var(--mute);max-width:62ch;font-size:18px}.faq [open]>p{animation:up .4s}
+#pryv{border:0;border-radius:var(--r,4px);width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:var(--card,#fff);color:var(--ink)}#pryv::backdrop{background:#0c0c0cb3}#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+/* повзунок */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(currentColor,currentColor) 0/var(--v,50%) 100% no-repeat,var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-progress{height:3px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;border:0;background:var(--thumb,var(--ink));box-shadow:0 1px 6px #0004}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--thumb,var(--ink))}
+.rg{display:grid;gap:0}.rg>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rg b{font-family:var(--disp);font-weight:var(--dw,600);font-size:22px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{padding:56px 0 40px}.foot .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}.foot #note{flex-basis:100%;margin-top:18px;font-size:15px;opacity:.75;max-width:80ch}.foot .links{display:flex;gap:20px}
+.fab{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:760px){
+html{--hh:60px}.in{width:calc(100% - 40px)}.band{padding-block:62px}
+header.top .in{height:60px;gap:16px}header.top .btn{display:none}.logo{font-size:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}form .btn,.done .btn{width:100%}form{gap:18px}
+#times,#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#times label,#via label{padding:6px;min-height:50px;text-align:center}
+.faq summary{padding:18px 0}.faq details p{padding-right:20px;font-size:17px}h2{font-size:clamp(30px,8.6vw,40px)}
+.foot{padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px))}.foot .in{display:grid;justify-items:start;gap:4px}
+.fab{position:fixed;z-index:29;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:var(--rf,50%);box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f}.fab a:active{opacity:.85}
+.fab .fc{display:flex;align-items:center;gap:9px;width:auto;padding:0 20px 0 16px;border-radius:var(--rf,29px);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--fabc,#fff);color:var(--fabi,var(--ink))}.fab .ft{background:var(--call,var(--btn));color:var(--oncall,var(--onbtn))}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--call,var(--btn));opacity:0;animation:ring 2.2s 6s 4}
+.hero .go{display:none}
+html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.wipe{clip-path:inset(0 100% 0 0)}.rv.wipe.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+.rv.up2{clip-path:inset(100% 0 0)}.rv.up2.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+:root{--disp:"Roboto Flex","Roboto Flex z",system-ui,sans-serif;--text:"Roboto Flex","Roboto Flex z",system-ui,sans-serif;--dw:600;--ls:-.03em;--r:4px;--rc:4px;--fabc:#fff}
+@font-face{font-family:"Roboto Flex";font-stretch:60% 151%;font-weight:400 700;font-display:swap;src:url(shryft/rflex.woff2) format("woff2")}
+h1,h2,.d,.logo{font-stretch:112%}.m{color:var(--mute);font-size:15px;line-height:1.5;max-width:80ch}
+.logo{font-weight:700;letter-spacing:-.03em;font-stretch:130%;font-size:22px}.foot .logo{font-size:28px}
+header.top{background:var(--night);color:#fff}header.top .btn{background:#fff;color:var(--ink)}@media(hover:hover){header.top .btn:hover{background:#ffd9c4}}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(#0e0930 0 45%,#1c0e4c 66%,#240f5c);min-height:min(calc(100svh - 76px),900px);display:grid}
+.ph{position:absolute;right:0;top:0;bottom:0;width:76vw;overflow:hidden;-webkit-mask:linear-gradient(90deg,#0000,#000 24%);mask:linear-gradient(90deg,#0000,#000 24%)}.ph picture,.ph img{position:absolute;inset:0;width:100%;height:100%}.ph img{object-fit:cover;object-position:50% 40%;background:none!important}
+.hero .in{position:relative;z-index:2;display:grid;grid-template-rows:auto auto 1fr;padding-block:clamp(26px,5vh,60px) clamp(26px,4vh,44px)}
+h1{font-size:clamp(38px,4.3vw,74px);line-height:1.02;max-width:8.5em}#hw{display:block;font-size:1.24em;font-stretch:var(--wd,110%);color:var(--hot);letter-spacing:-.02em;white-space:nowrap}
+.hero .lead{margin-top:18px;max-width:34ch;color:#d9d3ec}
+.dial{align-self:end;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px clamp(32px,5vw,80px);align-items:end;--line:#ffffff40;--thumb:#fff}.dial .w b{display:block;font-size:clamp(46px,5vw,84px);line-height:.95;letter-spacing:-.04em;min-width:3.2em}.dial .w span{display:block;margin-top:8px;color:#d9d3ec;max-width:26ch;line-height:1.35}.dial .rg{font-size:18px}.dial input{color:var(--hot)}
+.snow{display:none}.scanon .snow{display:block;animation:scan 1.9s .9s cubic-bezier(.5,0,.4,1) both}.scan{display:none}.scanon .scan{display:block;position:absolute;top:0;bottom:0;left:0;width:3px;background:#fff;box-shadow:0 0 34px 8px #ff8a4c;animation:line 1.9s .9s cubic-bezier(.5,0,.4,1) both}
+@keyframes scan{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}@keyframes line{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:100%;opacity:0}}
+.intro .hero .in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.intro .hero .in>:nth-child(2){animation-delay:.12s}.intro .hero .in>:nth-child(3){animation-delay:.24s}
+.wall .lead{margin-top:14px;color:var(--mute);max-width:52ch}.wg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.86fr);gap:clamp(30px,5vw,84px);margin-top:36px;align-items:start}
+.cut svg{width:100%;border-radius:var(--r);overflow:hidden}.cut text{font-family:var(--text)}.verd{margin-top:16px;font-size:19px;line-height:1.4;min-height:2.8em}.verd b{font-weight:600}
+.ctl h3{margin:0 0 12px;font-size:17px;font-weight:600}.ctl .chips{margin-bottom:24px}.ctl .rg{margin-bottom:18px}.ctl .rg>span>span{font-weight:600;font-size:17px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,auto)) auto;gap:20px clamp(20px,3vw,48px);align-items:end;justify-content:space-between;margin:34px 0 18px;padding-top:26px;border-top:2px solid var(--ink)}.res span{display:block;color:var(--mute);font-size:16px}.res b{display:block;font-size:clamp(25px,2.5vw,40px);letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
+.fin{background:var(--plane)}.fg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);margin:36px 0 18px;align-items:center}.im{position:relative;aspect-ratio:1.35;border-radius:var(--r);overflow:hidden;background:#cfc7e4}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 100% 0);transition:clip-path 0s .7s}.im .is{clip-path:inset(0);z-index:1;transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.fl{display:grid}.fl button{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:baseline;padding:17px 0;border:0;border-top:1px solid #c6bde0;background:none;text-align:left}.fl .n{font-size:clamp(20px,1.8vw,27px);font-weight:600;letter-spacing:-.02em;font-stretch:90%;transition:font-stretch .4s}.fl .pr{color:var(--mute);font-size:16px;white-space:nowrap}.fl .t{grid-column:1/-1;display:grid;grid-template-rows:0fr;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .3s;line-height:1.45;color:var(--mute)}.fl [aria-pressed=true] .n{font-stretch:135%;color:var(--btn)}.fl [aria-pressed=true] .t{max-height:120px;opacity:1;padding-top:7px}
+.st{position:relative;background:var(--night);color:#fff}.st>img{width:100%;height:min(66vh,620px);object-fit:cover;object-position:50% 34%;-webkit-mask:linear-gradient(#000 62%,#0000);mask:linear-gradient(#000 62%,#0000)}.st .in{position:relative;margin-top:-60px;padding-bottom:clamp(60px,8vw,116px)}#steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(20px,2.6vw,44px)}#steps li{border-top:3px solid var(--hot);padding-top:16px}#steps p{margin-top:8px;color:#d9d3ec;font-size:16px;line-height:1.5}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start}.ask .faq{margin-top:28px}.fm{background:var(--plane);border-radius:var(--r);padding:clamp(24px,3.4vw,52px)}.fm .lead{margin:14px 0 28px;color:var(--mute)}
+.foot{background:var(--night);color:#fff}
+@media(max-width:1100px) and (min-width:761px){.res{grid-template-columns:1fr 1fr}#steps{grid-template-columns:1fr 1fr}.hero .lead{max-width:28ch}}
+@media(max-width:760px){
+.logo{font-size:19px}h1{font-size:clamp(30px,8.4vw,38px);max-width:none}#hw{font-size:1.36em;line-height:.98}
+.hero{display:block;min-height:0;background:var(--night)}.hero .in{display:contents}.hero{display:flex;flex-direction:column}.hero h1{order:0;margin:8px 20px 0}.ph{order:1;position:relative;width:100%;aspect-ratio:1350/912;margin-top:6px;-webkit-mask:none;mask:none;flex:none}.dial{order:2;align-self:stretch;margin:8px 20px 0;grid-template-columns:minmax(0,1fr);gap:4px}.dial .w{display:flex;align-items:center;gap:14px}.dial .w b{font-size:42px;min-width:2.7em}.dial .w span{margin:0;font-size:15px}.hero .lead{order:3;margin:18px 20px 40px;max-width:none}
+.wg,.fg,.ask{grid-template-columns:minmax(0,1fr)}.wg{margin-top:26px}.cut{margin-inline:-20px}.cut svg{border-radius:0}.verd{padding-inline:20px;font-size:18px}
+.res{grid-template-columns:1fr 1fr;gap:18px 16px}.res>div:first-child{grid-column:1/-1}.res .btn{grid-column:1/-1}.res b{font-size:27px}.res>div:first-child b{font-size:38px}
+.im{margin-inline:-20px;border-radius:0;aspect-ratio:1.2}.fl .pr{font-size:15px}
+.st>img{height:80vw}.st .in{margin-top:-30px}#steps{grid-template-columns:minmax(0,1fr);gap:24px}.fm{margin-inline:-20px;padding:40px 20px;border-radius:0}
+}
+@font-face{font-family:"Roboto Flex";font-weight:400 700;font-style:normal;font-display:swap;src:url(shryft/rflex.woff2) format("woff2")}
+@font-face{font-family:"Roboto Flex z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:100.5%;ascent-override:92.3%;descent-override:24.3%;line-gap-override:0%}
+</style>
+<meta name="description" content="Утеплення й оздоблення фасадів у Львові та області. Посуньте повзунок і побачите, скільки тепла втрачає стіна, яка товщина потрібна і скільки коштує."><meta name="theme-color" content="#faf9fd"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Тепла стіна"><meta property="og:title" content="Утеплення фасаду у Львові, розрахунок і ціна за м² | Тепла стіна"><meta property="og:description" content="Утеплення й оздоблення фасадів у Львові та області. Посуньте повзунок і побачите, скільки тепла втрачає стіна, яка товщина потрібна і скільки коштує."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Тепла стіна","description":"Утеплення й оздоблення фасадів у Львові та області. Посуньте повзунок і побачите, скільки тепла втрачає стіна, яка товщина потрібна і скільки коштує.","telephone":"+380670000000","address":{"@type":"PostalAddress","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"19:00"}],"url":"https://mrfrocor.github.io/Test-base/dakhy-3/","image":"https://mrfrocor.github.io/Test-base/dakhy-3/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/dakhy-3/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/dakhy-3/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/dakhy-3/"></head>
+<body>
+<a class="skip" href="#stina">До змісту</a>
+<header class="top"><div class="in"><a class="logo" href="#top" data-t="name">Тепла стіна</a>
+<nav aria-label="Розділи"><a href="#stina">Розрахунок</a><a href="#fasad">Фініш</a><a href="#kroky">Як працюємо</a><a href="#pytannia">Питання</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zaiavka" data-t="cta">Замовити замір</a></div></header>
+<main id="top">
+<section class="hero" id="hero"><div class="ph" id="ph"><picture><source media="(max-width:760px)" id="hero-s" srcset="foto/teplo-tel-800.webp 800w, foto/teplo-tel.webp 1200w" sizes="(min-resolution:2.5dppx) 62vw, 100vw"><img data-p="hero" id="hero-i" data-s="76vw" alt="Будинок узимку на екрані тепловізора: стіни світяться" fetchpriority="high" src="foto/teplo.webp" width="1700" height="997" srcset="foto/teplo-1100.webp 1100w, foto/teplo.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 47vw, 76vw" style="background:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoUAAwAPu1iqU2ppaOiMAgBMB2JbACdAB6vqLiy6ZdKf0PAAP7ytI2iM3DLD5X0vTsrCSkdHBNqiLXnXg3vxYcAK9H9zUPSk8hvSMADbdyxdfewHaNnlmqHXxuNavfBVo513rsr4IyxTeviN2Jj3UAA) 50%/cover" decoding="async"></picture><picture><source media="(max-width:760px)" id="cold-s" srcset="foto/uteplenyi-tel.webp"><img id="cold" alt="" src="foto/uteplenyi.webp" style="opacity: 0.94729;"></picture><picture class="snow" id="snow"><source media="(max-width:760px)" id="snow-s"><img id="snow-i" alt=""></picture><i class="scan" aria-hidden="true"></i></div>
+<div class="in"><h1 id="h1">Утеплення фасаду, що&nbsp;тримає <span id="hw" style="--wd: 120.66666666666666%;">тепло</span></h1><p class="lead" data-t="lead">Так будинок бачить тепловізор. Що&nbsp;яскравіше, то&nbsp;більше тепла йде надвір. Додайте утеплення і&nbsp;подивіться, як&nbsp;стіни темнішають.</p>
+<div class="dial"><p class="w"><b class="d" id="h-w">9&nbsp;Вт</b><span data-t="heroLoss">йде крізь 1&nbsp;м² стіни, коли надворі −10 °C</span></p><label class="rg"><span><span>Утеплення</span><b id="h-c">10&nbsp;см</b></span><input type="range" id="cm0" min="0" max="20" step="1" aria-label="Товщина утеплення" style="--v: 50%;"></label></div></div></section>
+<section class="band wall" id="stina" data-nofab=""><div class="in"><h2 data-t="wallTitle">Ваша стіна в&nbsp;розрізі</h2><p class="lead" data-t="wallLead">Лінія показує температуру від кімнати до&nbsp;вулиці. Де&nbsp;вона перетинає нуль, там стіна промерзає.</p>
+<div class="wg"><div class="cut"><svg id="cut" viewBox="0 0 720 420" role="img" aria-label="Цегла 38 см, утеплення 10 см. На стіні в кімнаті 18,9&nbsp;°C"><defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="#ffc169"></stop><stop offset="1" stop-color="#ffdcae"></stop></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#cbbdf0"></stop><stop offset="1" stop-color="#7a5fd0"></stop></linearGradient><pattern id="br" width="54" height="36" patternUnits="userSpaceOnUse" x="150"><rect width="54" height="36" fill="#e0cfc6"></rect><path d="M1 1h52v16H1zM-26 19h52v16h-52zM28 19h52v16H28z" fill="#b5654a"></path></pattern></defs>
+  <rect width="150" height="420" fill="url(#gi)"></rect><rect x="514" width="206" height="420" fill="url(#go)"></rect><rect x="150" width="270" height="420" fill="url(#br)"></rect><rect x="420" width="85" height="420" fill="#f0d37e"></rect><path d="M424 20.9L430 25.1L436 25.8L442 22.8L448 17.3L454 11.7L460 8.3L466 8.7L472 12.6L478 18.4L484 23.6L490 26.0L496 24.5M424 59.6L430 54.9L436 49.0L442 44.4L448 43.0L454 45.5L460 50.8L466 56.5L472 60.4L478 60.6L484 57.2L490 51.5L496 46.1M424 81.2L430 78.2L436 79.0L442 83.2L448 89.0L454 94.0L460 96.0L466 94.1L472 89.2L478 83.3L484 79.0L490 78.1L496 81.1M424 115.9L430 121.4L436 127.0L442 130.6L448 130.4L454 126.7L460 120.9L466 115.6L472 113.1L478 114.3L484 118.9L490 124.8L496 129.5M424 164.4L430 166.0L436 163.7L442 158.6L448 152.8L454 148.8L460 148.3L466 151.5L472 157.1L478 162.6L484 165.8L490 165.1L496 161.0M424 196.2L430 190.3L436 185.2L442 183.0L448 184.7L454 189.4L460 195.3L466 199.8L472 200.9L478 198.2L484 192.9L490 187.1L496 183.5M424 218.5L430 218.4L436 222.0L442 227.7L448 233.1L454 235.9L460 234.9L466 230.5L472 224.6L478 219.8L484 218.0L490 220.1L496 225.2M424 260.0L430 265.9L436 270.1L442 270.8L448 267.8L454 262.3L460 256.7L466 253.3L472 253.7L478 257.6L484 263.4L490 268.6L496 271.0M424 306.0L430 304.6L436 299.9L442 294.0L448 289.4L454 288.0L460 290.5L466 295.8L472 301.5L478 305.4L484 305.6L490 302.2L496 296.5M424 331.7L430 326.2L436 323.2L442 324.0L448 328.2L454 334.0L460 339.0L466 341.0L472 339.1L478 334.2L484 328.3L490 324.0L496 323.1M424 358.1L430 360.9L436 366.4L442 372.0L448 375.6L454 375.4L460 371.7L466 365.9L472 360.6L478 358.1L484 359.3L490 363.9L496 369.8M424 404.6L430 409.4L436 411.0L442 408.7L448 403.6L454 397.8L460 393.8L466 393.3L472 396.5L478 402.1L484 407.6L490 410.8L496 410.1" fill="none" stroke="#d2a63e" stroke-width="2.4"></path><rect x="505" width="9" height="420" fill="#fff"></rect>
+  <path d="M0.0 70.0L104.0 70.0L150.0 80.2L420.0 124.3L505.0 336.9L554.0 340.0L720.0 340.0" fill="none" stroke="#1a1038" stroke-width="13" stroke-linejoin="round" opacity=".16"></path><path d="M0.0 70.0L104.0 70.0L150.0 80.2L420.0 124.3L505.0 336.9L554.0 340.0L720.0 340.0" fill="none" stroke="#1a1038" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path>
+  <circle cx="470.3" cy="250" r="13" fill="#fff" stroke="#4d22b8" stroke-width="6"></circle><g transform="translate(470.3 220)"><rect x="-37" y="-31" width="74" height="36" rx="6" fill="#4d22b8"></rect><text y="-6" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">0 °C</text></g>
+  <text x="20" y="50" font-size="25" font-weight="600" fill="#1a1038">+20°</text><text x="700" y="320" text-anchor="end" font-size="25" font-weight="600" fill="#fff">−10°</text><text x="20" y="400" font-size="19" fill="#1a1038">кімната</text><text x="700" y="400" text-anchor="end" font-size="19" fill="#fff">вулиця</text></svg><p class="verd" id="verd" aria-live="polite"><b>18,9&nbsp;°C</b> на стіні в кімнаті. Нуль в утеплювачі: стіна лишається теплою.</p></div>
+<div class="ctl"><h3>Стіна</h3><div class="chips" id="c-w" role="group" aria-label="Стіна"><button type="button" data-cw="0" aria-pressed="true">Цегла 38&nbsp;см</button><button type="button" data-cw="1" aria-pressed="false">Газоблок 30&nbsp;см</button><button type="button" data-cw="2" aria-pressed="false">Бетонна панель</button></div><h3>Утеплювач</h3><div class="chips" id="c-i" role="group" aria-label="Утеплювач"><button type="button" data-ci="0" aria-pressed="true">Мінеральна вата</button><button type="button" data-ci="1" aria-pressed="false">Пінополістирол</button></div>
+<label class="rg"><span><span>Товщина</span><b id="c-cv">10&nbsp;см</b></span><input type="range" id="cm" min="0" max="20" step="1" style="--v: 50%;"></label>
+<label class="rg"><span><span>Площа стін</span><b id="c-av">150&nbsp;м²</b></span><input type="range" id="ar" min="40" max="400" step="10" value="150" style="--v: 30.555555555555557%;"></label>
+<h3>Чим опалюєте</h3><div class="chips" id="c-h" role="group" aria-label="Опалення"><button type="button" data-ch="0" aria-pressed="true">Газ</button><button type="button" data-ch="1" aria-pressed="false">Електрика</button><button type="button" data-ch="2" aria-pressed="false">Пелети</button></div></div></div>
+<div class="res"><div><span>Збережене тепло за рік</span><b class="d" id="r-k">13&nbsp;600&nbsp;кВт·год</b></div><div><span id="r-hl">У грошах, якщо газ</span><b class="d" id="r-m">12&nbsp;900&nbsp;грн</b></div><div><span>Утеплення з роботою</span><b class="d" id="r-p">225&nbsp;000&nbsp;грн</b></div><button class="btn" type="button" id="r-go">Замовити замір</button></div><p class="m" data-t="calcNote">Розрахунок орієнтовний: лише стіни, без вікон, даху й&nbsp;підлоги. Точну товщину рахуємо після заміру, тарифи можна змінити.</p></div></section>
+<section class="band fin" id="fasad"><div class="in"><h2 data-t="finTitle">Яким буде фасад</h2><div class="fg"><div class="im" id="f-img"><img src="foto/f1.webp" alt="Штукатурка" class="is" width="1500" height="1485" srcset="foto/f1-860.webp 860w, foto/f1.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 58vw" style="background:url(data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABQBQCdASoUABQAPu1mrU+ppSQiMBgIATAdiWQAnTOR9tAkFDN+qYJN9t74pyW8ORBbNGAA3l1oZ54j+gMCUga459PGY0nZhFCi9Kfq6C0DR2frKhDxBiAvWiC8PLqylTECzNmT/kHG84mhor0Q/Tvflz1ckTZ9s/WR6Aby7OpBsuk9QgAUSoalRzQsJscMVgfdxn/jHRAAAA==) 50%/cover" loading="lazy" decoding="async"><img src="foto/f2.webp" alt="Дошка" width="1500" height="1000" srcset="foto/f2-860.webp 860w, foto/f2.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 58vw" style="background:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JbAB3BfK6YABHSWk8YfNVan0fTgAA/t0OcwOvGsoxlgLX+2IDmVvltrzHfuLeP5NnPznApiRaZm9/6uYQLj3VvTVlsAEtgySr8UK7pBN8jn9Ch5rdfv3EKx5VMcvSgAA=) 50%/cover" loading="lazy" decoding="async"><img src="foto/f3.webp" alt="Вапняна фарба" width="1500" height="1048" srcset="foto/f3-860.webp 860w, foto/f3.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 58vw" style="background:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwAwCdASoUAA4APu1iqU2ppaOiMAgBMB2JaAC7ACHOofxxIIv270GgAPvka3Jlyu7vtBuzLjElheAPiklw93im7p63l0iAQsw2L2KAc4e3LYE0NL0eY+ry26P2Np2SXw9x/oqCEEWjs4OYPv/pPQ8AgVJjfwbA0asjK5GQHAA=) 50%/cover" loading="lazy" decoding="async"><img src="foto/f4.webp" alt="Камінь" width="1700" height="1010" srcset="foto/f4-900.webp 900w, foto/f4.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 58vw" style="background:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAAwAPu1iqU2ppaQiMAgBMB2JZACdMoMeYEmmgNu7AP/mVP3kAP7HKzHEyrGpDzE7w/+9Uz5fp+gUB8mo5SuZQzQs28TiNJpmfXnLr8koZjb/IET1AZMU7pzJ/8kW8BbxyQDE5eu5sYUBOC+W+musG4MYLE0sFJOF8AAA) 50%/cover" loading="lazy" decoding="async"><img src="foto/f5.webp" alt="Вертикальний профіль" width="1500" height="1000" srcset="foto/f5-860.webp 860w, foto/f5.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 58vw" style="background:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JZwDCgCEjew12frd/wAD+n7IyviopXXBYGkrd4+NgwGjM28nYiGxpjwyMEwxO699McN6PhkR/pExvWQP+YL/iOcokxbYJHfJy5sjzcq/NCXvagAA=) 50%/cover" loading="lazy" decoding="async"></div><div><div class="fl" id="f-l" role="group" aria-label="Оздоблення"><button type="button" data-fi="0" aria-pressed="true"><span class="n">Штукатурка</span><span class="pr">від 480&nbsp;грн/м²</span><span class="t">Найпростіший і&nbsp;найтепліший на&nbsp;вигляд варіант. Колір наносять у&nbsp;масі або фарбують.</span></button><button type="button" data-fi="1" aria-pressed="false"><span class="n">Дошка</span><span class="pr">від 1&nbsp;450&nbsp;грн/м²</span><span class="t">Дерев'яна або фіброцементна, на&nbsp;латах із&nbsp;вентиляцією. Пляму чи&nbsp;скол міняють однією дошкою.</span></button><button type="button" data-fi="2" aria-pressed="false"><span class="n">Вапняна фарба</span><span class="pr">від 620&nbsp;грн/м²</span><span class="t">Матова, з&nbsp;м'якими переходами тону. Добре лягає на&nbsp;старі будинки й&nbsp;дихає.</span></button><button type="button" data-fi="3" aria-pressed="false"><span class="n">Камінь</span><span class="pr">від 2&nbsp;300&nbsp;грн/м²</span><span class="t">Кутові вставки або ціла стіна. Під важкий камінь робимо сталевий каркас.</span></button><button type="button" data-fi="4" aria-pressed="false"><span class="n">Вертикальний профіль</span><span class="pr">від 1&nbsp;200&nbsp;грн/м²</span><span class="t">Рівні лінії для сучасних будинків. Метал або дерево, колір на&nbsp;вибір.</span></button></div></div></div><p class="m" data-demo="">У&nbsp;зразку стоять фото з&nbsp;Unsplash. На&nbsp;вашому сайті тут будуть ваші фасади.</p></div></section>
+<section class="st" id="kroky"><img data-p="work" data-s="100vw" alt="Майстер працює біля вікна на фасаді будинку" src="foto/robota.webp" width="1700" height="1134" srcset="foto/robota-900.webp 900w, foto/robota.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, 100vw" style="background:url(data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYgCdABnCzMzeyxj9aR6AAPb8O8Jhj648nRDGfFSzH1qfw4VIdAhqotYojY4zUMg3Er6C82WP4xZCKJEtlcUbUflk33W7YcebFjDkWbfgCieqXTdD3IAA) 50%/cover" loading="lazy" decoding="async"><div class="in"><h2 data-t="stepsTitle">Два тижні, і&nbsp;будинок одягнений</h2><ol id="steps"><li><h3>Замір і&nbsp;вузли</h3><p>Міряємо стіни, перевіряємо, чи&nbsp;рівні, дивимося кути, відкоси й&nbsp;цоколь. Саме там найчастіше втрачають тепло.</p></li><li><h3>Кошторис</h3><p>Окремо матеріал, окремо робота. Після договору сума не&nbsp;змінюється.</p></li><li><h3>Утеплення</h3><p>Клеїмо, кріпимо дюбелями з&nbsp;пластиковим осердям, щоб не&nbsp;було холодних точок.</p></li><li><h3>Сітка й&nbsp;фініш</h3><p>Два шари з&nbsp;сіткою, потім штукатурка, дошка чи&nbsp;камінь. Риштування забираємо самі.</p></li></ol></div></section>
+<section class="band"><div class="in ask"><div id="pytannia"><h2 data-t="faqTitle">Питають перед утепленням</h2><div class="faq" id="faq"><details name="faq"><summary><h3>Вата чи&nbsp;пінополістирол?</h3><i aria-hidden="true"></i></summary><p>Вата не&nbsp;горить і&nbsp;краще пропускає пару, тому її&nbsp;беруть для дерева й&nbsp;газоблоку. Пінополістирол дешевший і&nbsp;підходить для цегли та&nbsp;бетону.</p></details><details name="faq"><summary><h3>Яка товщина потрібна?</h3><i aria-hidden="true"></i></summary><p>Для цегли у&nbsp;Львові найчастіше 10–15&nbsp;см. Далі кожен сантиметр додає все менше, це&nbsp;видно на&nbsp;розрахунку вище.</p></details><details name="faq"><summary><h3>Чи&nbsp;можна працювати взимку?</h3><i aria-hidden="true"></i></summary><p>Клеїти й&nbsp;штукатурити можна від +5 °C. Дошку й&nbsp;профіль на&nbsp;каркасі монтуємо і&nbsp;в мороз.</p></details><details name="faq"><summary><h3>Чи&nbsp;не з'явиться пліснява?</h3><i aria-hidden="true"></i></summary><p>Навпаки: стіна всередині стає теплішою, і&nbsp;на ній не&nbsp;збирається волога. Головне не&nbsp;забути про провітрювання.</p></details><details name="faq"><summary><h3>Яка гарантія?</h3><i aria-hidden="true"></i></summary><p>Три роки на&nbsp;роботу. Умови записуємо в&nbsp;договір.</p></details></div></div><div class="fm" id="zaiavka"><h2 data-t="formTitle">Замір безкоштовний у&nbsp;Львові</h2><p class="lead" data-t="formLead">Залиште номер. Передзвонимо, спитаємо про будинок і&nbsp;домовимося про день.</p><form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати вибране"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Що&nbsp;потрібно</span><select id="f-service" name="service"><option>Утеплення і фініш</option><option>Лише утеплення</option><option>Лише оздоблення</option><option>Цоколь або відкоси</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset id="f-when"><legend>Коли зручно говорити</legend><div class="chips" id="times"><label><input type="radio" name="time" id="time-0" value="Одразу" checked="">Одразу</label><label><input type="radio" name="time" id="time-1" value="Після 18:00">Після 18:00</label><label><input type="radio" name="time" id="time-2" value="Завтра">Завтра</label></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Замовити замір</button>
+<small>Номер потрібен лише для цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Передзвонимо протягом 15 хвилин у&nbsp;робочий час і&nbsp;домовимося про замір.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
+</main>
+<footer class="foot"><div class="in"><span class="logo" data-t="name">Тепла стіна</span><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">пн–сб 8:00–19:00</span><span data-t="address">Львів і&nbsp;Львівська область</span><span class="links" id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни, строки й&nbsp;тарифи умовні, фото з&nbsp;Unsplash. Теплове зображення будинку намальоване за&nbsp;розрахунком, це&nbsp;не знімок тепловізора.</p></div></footer>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" style="font-size:26px">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон і&nbsp;розрахунок із&nbsp;сайту.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;домовитися про замір. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="fab" id="fab"><a class="fc" href="#stina"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="17" height="21" rx="2.5"></rect><path d="M8.5 7h9v3.5h-9zM9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01"></path></svg><span>Порахувати</span></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.500C3.6 13.3 10.7 20.4 19.5 21a1.4 1.4 0 0 0 1.5-1.400v-3.200a1.4 1.4 0 0 0-1.1-1.400l-3.2-.7a1.4 1.4 0 0 0-1.3.4l-1.3 1.400a13 13 0 0 1-5.2-5.200l1.4-1.300a1.4 1.4 0 0 0 .4-1.300L9 4.100A1.4 1.4 0 0 0 7.6 3z"></path></svg></a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0+$/,'').replace('.',',');
+const pl=(n,...f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:760px)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease='cubic-bezier(.2,.7,.2,1)';
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{if(!e)return;const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+const text=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+/* фото: розміри, менша копія для телефону і розмите мініфото беруться зі списку FOTO */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.62)}vw, ${m}`);
+const attrs=(src,sizes='100vw')=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:url(data:image/webp;base64,${f[3]}) 50%/cover"`:''};
+const pic=(src,alt='',sizes,cls='')=>`<img src="${esc(src)}" alt="${esc(alt)}"${cls&&` class="${cls}"`}${attrs(src,sizes)} loading="lazy" decoding="async">`;
+/* <img data-p="назва фото з CONFIG.photos"> */
+all('img[data-p]').forEach(e=>{const src=C.photos[e.dataset.p],t=document.createElement('div');t.innerHTML=pic(src,e.alt,e.dataset.s);for(const a of t.firstChild.attributes)if(!(a.name==='loading'&&e.hasAttribute('fetchpriority'))&&e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)});
+/* опис для Google і месенджерів */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;meta('name','description',G.description);meta('name','theme-color',C.colors.page);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':G.type||'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+if($('note')){text($('note'),C.demo?nb(C.demoNote):'');$('note').hidden=!C.demo}
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;text(e,nb(C.demoWorks))});
+if($('rev')){if(C.reviews.length)put($('rev'),C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join(''));else $('reviews').hidden=true}
+put($('steps'),(C.steps||[]).map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),(C.faq||[]).map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let picked='';
+put($('f-service'),C.formServices.map(n=>`<option>${esc(n)}</option>`).join(''));
+const radios=(n,a)=>put($(n==='time'?'times':'via'),a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+radios('time',C.formTimes);radios('via',C.formVia);$('f-when').hidden=!C.formTimes.length;
+const setSum=t=>{picked=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,t)=>{const s=$('f-service');if(service&&[...s.options].some(o=>o.value===service))s.value=service;setSum(nb(t));if(phone.matches)$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:picked,site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=name?`${name}, дякуємо!`:'Дякуємо!';
+  $('done-demo').textContent=C.endpoint?'':'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';setSum('');$('f-name').focus()};
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();
+/* телефон: кнопки справа внизу ховаються біля форми і там, де вони вже не потрібні */
+{const fab=$('fab'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('off',seen.size>0)},{rootMargin:'-12% 0px -12%'});io.observe($('form').parentElement);all('[data-nofab]').forEach(e=>io.observe(e))}
+/* сума, що дораховується на очах */
+const Roll=(e,fmt)=>{let v=0,raf=0;return t=>{cancelAnimationFrame(raf);if(still||!v||document.hidden){v=t;e.textContent=fmt(t);return}const a=v;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);v=p<1?a+(t-a)*(1-(1-p)**3):t;e.textContent=fmt(p<1?Math.round(v/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}};
+/* повзунки: тягнути можна з будь-якого місця смуги, гортання сторінки не чіпаємо */
+const track=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');
+const range=r=>{let p=null;const T=30;track(r);r.addEventListener('input',()=>track(r));
+  const set=x=>{const b=r.getBoundingClientRect(),k=clamp((x-b.left-T/2)/(b.width-T),0,1),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null})};
+/* вибір одного з кількох: кнопки з data-<key> */
+const pick=(box,key,fn)=>box.addEventListener('click',e=>{const b=e.target.closest(`[data-${key}]`);if(!b||!box.contains(b))return;all(`[data-${key}]`,box).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key],b)});
+/* запис на день і час: Book({who:[...], hours:[9,19], step:60, closed:[0]}) */
+const DAYS=['нд','пн','вт','ср','чт','пт','сб'],MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const Book=(dBox,tBox,o,on)=>{const now=new Date(),days=[];for(let i=0;days.length<o.days;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(o.closed.includes(d.getDay()))continue;if(!i&&now.getHours()+2>=o.hours[1])continue;days.push(d)}
+  let di=0,time='';const slots=()=>{const a=[];for(let m=o.hours[0]*60;m<=o.hours[1]*60-o.step;m+=o.step){if(days[di].toDateString()===now.toDateString()&&m<(now.getHours()+1)*60)continue;a.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return a};
+  const out=()=>on(time?`${DAYS[days[di].getDay()]}, ${days[di].getDate()} ${MON[days[di].getMonth()]}, ${time}`:'');
+  const times=()=>{const s=slots();if(!s.includes(time))time='';tBox.innerHTML=s.map(t=>`<button type="button" data-time="${t}" aria-pressed="${t===time}">${t}</button>`).join('');out()};
+  dBox.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${!i}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3)}</span></button>`).join('');
+  pick(dBox,'day',i=>{di=+i;times()});pick(tBox,'time',t=>{time=t;out()});times();return{set(d,t){di=d;time=t;all('[data-day]',dBox).forEach((x,i)=>x.setAttribute('aria-pressed',i===d));times()}}};
+/* решту фото вантажимо наперед, щойно відкрився перший екран */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]').filter(i=>i.offsetParent);
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  /* чекають на свою чергу; перевіряємо положення самі, бо після переходу за посиланням спостерігач пропускає закриті блоки */
+  let wait=[],q=false;const look=()=>{q=false;const H=innerHeight*.91;wait=wait.filter(e=>{if(e.getBoundingClientRect().top>H)return true;e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv);return false});if(!wait.length)removeEventListener('scroll',ask)},ask=()=>{if(!q){q=true;requestAnimationFrame(look)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');wait.push(e)})};
+/* поступ гортання через блок, 0..1 */
+const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
+  new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};
+{const s=$('hero-s'),P=C.photos,f=FOTO[P.heroPhone];s.srcset=`${P.heroPhone.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${P.heroPhone} ${f[0]}w`;s.sizes='(min-resolution:2.5dppx) 62vw, 100vw';$('cold-s').srcset=P.coldPhone;$('cold').src=P.cold;if(!still&&!PREVIEW){$('snow-s').srcset=P.snowPhone;$('snow-i').src=P.snow}}
+put($('h1'),`${esc(nb(C.title[0]))} <span id="hw">${esc(C.title[1])}</span>`);
+/* фізика стіни: опори, втрати, температура в кожній точці */
+const RI=.13,RE=.04,dT=C.inside-C.outside;let wi=0,ii=0,hi=0,cm=C.startCm;
+const Rw=i=>C.walls[i][1]-RI-RE,Ri=(c,i)=>c/100/C.wools[i][1],U=(w,i,c)=>1/(C.walls[w][1]+Ri(c,i));
+const a0=$('cm0'),a1=$('cm'),ar=$('ar'),max=U(0,0,0),min=U(0,0,20);[a0,a1].forEach(r=>{r.value=cm;range(r)});range(ar);
+const deg=t=>(Math.round(t*10)/10).toFixed(1).replace('.',',').replace('-','−')+'\u00a0°C';
+const hero=c=>{const u=U(0,0,c);$('cold').style.opacity=clamp((max-u)/(max-min)*1.06,0,1);text($('h-w'),Math.round(u*dT)+'\u00a0Вт');text($('h-c'),c<.5?'немає':Math.round(c)+'\u00a0см');$('hw').style.setProperty('--wd',60+91*Math.min(1,c/15)+'%')};
+const draw=()=>{const [wn,,col]=C.walls[wi],W=wi===2?170:wi===1?230:270,I=cm*8.5,x0=150,x1=x0+W,x2=x1+I,x3=x2+(cm?9:14),q=dT/(C.walls[wi][1]+Ri(cm,ii)),t=[C.inside];t.push(t[0]-q*RI);t.push(t[1]-q*Rw(wi));t.push(t[2]-q*Ri(cm,ii));
+  const y=v=>70+(C.inside-v)/dT*270,pt=[[0,y(t[0])],[x0-46,y(t[0])],[x0,y(t[1])],[x1,y(t[2])],[x2,y(t[3])],[x3+40,y(C.outside)],[720,y(C.outside)]];
+  let zero=null;for(let i=2;i<5;i++){const a=t[i-1],b=[t[2],t[3],C.outside][i-2],A=pt[i],B=pt[i+1];if(a>=0&&b<0){const k=a/(a-b);zero=[A[0]+(B[0]-A[0])*k,i];break}}
+  const wool=Array.from({length:12},(_,r)=>{let d='';const h=35;for(let X=x1+4;X<x2-3;X+=6)d+=`${d?'L':'M'}${X} ${(r*h+17+Math.sin((X-x1)/9+r*1.7)*9).toFixed(1)}`;return d}).join('');
+  put($('cut'),`<defs><linearGradient id="gi" x1="0" x2="1"><stop offset="0" stop-color="#ffc169"/><stop offset="1" stop-color="#ffdcae"/></linearGradient><linearGradient id="go" x1="0" x2="1"><stop offset="0" stop-color="#cbbdf0"/><stop offset="1" stop-color="#7a5fd0"/></linearGradient>${wi===0?'<pattern id="br" width="54" height="36" patternUnits="userSpaceOnUse" x="150"><rect width="54" height="36" fill="#e0cfc6"/><path d="M1 1h52v16H1zM-26 19h52v16h-52zM28 19h52v16H28z" fill="#b5654a"/></pattern>':wi===1?'<pattern id="br" width="150" height="100" patternUnits="userSpaceOnUse" x="150"><rect width="150" height="100" fill="#eceaf0"/><path d="M1 1h148v98H1z" fill="#cfccd6"/><path d="M22 20h4M60 44h5M98 16h4M126 60h5M40 78h4M84 84h5M112 34h3" stroke="#b3afbd" stroke-width="4" stroke-linecap="round"/></pattern>':'<pattern id="br" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#a29ead"/><path d="M8 10h5M34 22h7M50 48h5M18 44h6M44 6h3" stroke="#8a8697" stroke-width="5" stroke-linecap="round"/></pattern>'}</defs>
+  <rect width="${x0}" height="420" fill="url(#gi)"/><rect x="${x3}" width="${720-x3}" height="420" fill="url(#go)"/><rect x="${x0}" width="${W}" height="420" fill="url(#br)"/>${cm?`<rect x="${x1}" width="${I}" height="420" fill="${ii?'#f6f4fb':'#f0d37e'}"/>${ii?`<path d="${Array.from({length:Math.max(0,Math.round(I/17))*22},(_,k)=>{const n=Math.round(I/17);return`M${(x1+9+(k%n)*17+(k/n&1?4:0)).toFixed(0)} ${10+(k/n|0)*19}h.1`}).join('')}" stroke="#d9d3ea" stroke-width="11" stroke-linecap="round"/>`:`<path d="${wool}" fill="none" stroke="#d2a63e" stroke-width="2.4"/>`}`:''}<rect x="${x2}" width="${x3-x2}" height="420" fill="#fff"/>
+  <path d="${pt.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="#1a1038" stroke-width="13" stroke-linejoin="round" opacity=".16"/><path d="${pt.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}" fill="none" stroke="#1a1038" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  ${zero?`<circle cx="${zero[0].toFixed(1)}" cy="${y(0)}" r="13" fill="#fff" stroke="#4d22b8" stroke-width="6"/><g transform="translate(${clamp(zero[0],64,650).toFixed(1)} ${y(0)-30})"><rect x="-37" y="-31" width="74" height="36" rx="6" fill="#4d22b8"/><text y="-6" text-anchor="middle" fill="#fff" font-size="23" font-weight="600">0 °C</text></g>`:''}
+  <text x="20" y="${y(C.inside)-20}" font-size="25" font-weight="600" fill="#1a1038">+${C.inside}°</text><text x="700" y="${y(C.outside)-20}" text-anchor="end" font-size="25" font-weight="600" fill="${x3>600?'#1a1038':'#fff'}">−${-C.outside}°</text><text x="20" y="400" font-size="19" fill="#1a1038">кімната</text><text x="700" y="400" text-anchor="end" font-size="19" fill="#fff">вулиця</text>`);
+  $('cut').setAttribute('aria-label',`${wn}, утеплення ${cm} см. На стіні в кімнаті ${deg(t[1])}`);
+  put($('verd'),`<b>${deg(t[1])}</b> на стіні в кімнаті. ${zero&&zero[1]===2?'Нуль усередині стіни: вона промерзає.':zero&&zero[1]===3?'Нуль в утеплювачі: стіна лишається теплою.':'Стіна не промерзає.'}`);
+  text($('c-cv'),cm?cm+'\u00a0см':'немає');text($('c-av'),ar.value+'\u00a0м²');hero(cm);
+  const kwh=Math.round((U(wi,ii,0)-U(wi,ii,cm))*ar.value*C.degreeDays*24/1000/100)*100,pr=cm?Math.round((C.wools[ii][2]+C.wools[ii][3]*cm)*ar.value/1000)*1000:0;
+  text($('r-k'),kwh.toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0кВт·год');text($('r-hl'),`У грошах, якщо ${C.heats[hi][0].toLowerCase()}`);text($('r-m'),uah(Math.round(kwh*C.heats[hi][1]/100)*100));text($('r-p'),uah(pr));
+  sumT=`${wn}, ${cm?`${C.wools[ii][0].toLowerCase()} ${cm} см`:'без утеплення'}, ${ar.value} м². Близько ${uah(pr)}`};
+let sumT='';const chips=(id,k,L)=>put($(id),L.map((l,i)=>`<button type="button" data-${k}="${i}" aria-pressed="${!i}">${esc(nb(l[0]))}</button>`).join(''));chips('c-w','cw',C.walls);chips('c-i','ci',C.wools);chips('c-h','ch',C.heats);
+pick($('c-w'),'cw',i=>{wi=+i;draw()});pick($('c-i'),'ci',i=>{ii=+i;draw()});pick($('c-h'),'ch',i=>{hi=+i;draw()});
+const setCm=(v,from)=>{cm=v;for(const r of[a0,a1])if(r!==from){r.value=v;track(r)}draw()};
+let gl=0;a0.addEventListener('input',()=>{cancelAnimationFrame(gl);gl=-1;setCm(+a0.value,a0)});a1.addEventListener('input',()=>setCm(+a1.value,a1));ar.addEventListener('input',draw);draw();
+/* початок: зимове фото, прохід тепловізора, потім утеплення гасить стіни */
+if(!still&&!PREVIEW){const p=$('ph');p.classList.add('scanon');p.addEventListener('animationend',e=>{if(e.animationName==='scan')p.classList.remove('scanon')});hero(0);a0.value=0;track(a0);setTimeout(()=>{if(gl<0)return;let t0;const f=t=>{if(gl<0)return;t0??=t;const k=Math.min(1,(t-t0)/1900),v=C.startCm*(k<.5?2*k*k:1-(2-2*k)**2/2);hero(v);a0.value=v;track(a0);if(k<1)gl=requestAnimationFrame(f);else{a0.value=cm;track(a0);hero(cm)}};gl=requestAnimationFrame(f)},3500)}
+$('r-go').onclick=()=>toForm(C.formServices[0],sumT);
+/* оздоблення */
+put($('f-l'),C.finishes.map((f,i)=>`<button type="button" data-fi="${i}" aria-pressed="${!i}"><span class="n">${esc(nb(f.name))}</span><span class="pr">${esc(nb(f.price))}</span><span class="t">${esc(nb(f.text))}</span></button>`).join(''));
+put($('f-img'),C.finishes.map((f,i)=>pic(f.photo,f.name,'(max-width:760px) 100vw, 58vw',i?'':'is')).join(''));
+pick($('f-l'),'fi',i=>all('#f-img img').forEach((e,j)=>e.classList.toggle('is',j===+i)));
+appear([['h2','words'],['.cut','wipe'],['.res>div','rise',3],['.im','wipe'],['.fl button','rise',5],['#steps li','rise',4],['.fm','rise']]);
+}
+</script>
+
+
+
+</body></html>

@@ -377,10 +377,12 @@ addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=al
 const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
 const appear=L=>{if(still)return;
   const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
-  const io=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:v})=>{if(!v)return;io.unobserve(e);e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv)}),{rootMargin:'0px 0px -9%'});
+  /* чекають на свою чергу; перевіряємо положення самі, бо після переходу за посиланням спостерігач пропускає закриті блоки */
+  let wait=[],q=false;const look=()=>{q=false;const H=innerHeight*.91;wait=wait.filter(e=>{if(e.getBoundingClientRect().top>H)return true;e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv);return false});if(!wait.length)removeEventListener('scroll',ask)},ask=()=>{if(!q){q=true;requestAnimationFrame(look)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
   for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
     if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
-    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');io.observe(e)})};
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');wait.push(e)})};
 /* поступ гортання через блок, 0..1 */
 const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
   new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};

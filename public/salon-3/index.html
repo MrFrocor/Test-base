@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<title>Масаж, догляд за обличчям, манікюр у Львові | Шавлія</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/ysabeau.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/oblychchia-700.webp" media="(max-width:760px)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/oblychchia.webp" media="(min-width:761px)">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Шавлія",
+  phone: "067 000 00 00",
+  hours: "щодня 9:00–21:00",
+  address: "Львів, адреса салону",
+  links: { Instagram: "", Facebook: "", Viber: "" },   // порожні посилання не показуються
+  colors: { page: "#f3f4ee", ink: "#2b382c", mute: "#5a665a", plane: "#dfe5d8", line: "#c9d1c2", field: "#8a9788", btn: "#a4502f", onbtn: "#ffffff", btnh: "#863e22" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,                           // false, коли сайт уже для справжнього клієнта
+  demoNote: "Зразок сайту. Назва, телефон, ціни й години умовні, фото з Unsplash.",
+
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/salon-3/", type: "DaySpa",
+    title: "Масаж, догляд за обличчям, манікюр у Львові | Шавлія",
+    description: "Салон краси у Львові: масаж, догляд за обличчям, манікюр. Вкажіть, скільки маєте часу, і сайт складе програму з ціною та годиною завершення.",
+    business: { street: "", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "09:00", closes: "21:00" }
+  },
+
+  photos: { hero: "foto/oblychchia.webp", face: "foto/spa.webp", hands: "foto/nihti.webp", rest: "foto/ruky.webp", visit: "foto/rushnyk.webp" },
+  title: "Масаж і догляд за ваш вільний час",
+  lead: "Покажіть, скільки маєте. Складемо програму, щоб ви нікуди не поспішали.",
+  cta: "Записатися",
+
+  timeStart: 120,                       // скільки хвилин стоїть на початку
+  wishes: [["rest", "Відпочити"], ["face", "Обличчя"], ["hands", "Руки"]],
+
+  // послуги: хвилини, ціна, наскільки підходить до бажання (0–4), need = лише разом з іншою
+  services: [
+    { id: "body",  name: "Масаж спини й плечей",    min: 60, price: 1000, rest: 4, face: 1, hands: 1, color: "#5f7a5c", photo: "foto/masazh.webp", text: "Повільний, з теплою олією." },
+    { id: "head",  name: "Масаж голови й шиї",      min: 30, price: 500,  rest: 4, face: 2, hands: 1, color: "#8fa887", photo: "foto/masazh.webp", text: "Знімає напругу після екрана." },
+    { id: "clean", name: "Догляд за обличчям",      min: 60, price: 1200, rest: 1, face: 4, hands: 0, color: "#c9805f", photo: "foto/maska.webp",  text: "Очищення, сироватка, крем за типом шкіри." },
+    { id: "stone", name: "Масаж обличчя каменем",   min: 30, price: 550,  rest: 2, face: 3, hands: 0, color: "#e0ab8e", photo: "foto/kamin.webp",  text: "Прохолодний камінь, рух за рухом." },
+    { id: "mani",  name: "Манікюр",                 min: 60, price: 650,  rest: 0, face: 0, hands: 4, color: "#a86a80", photo: "foto/kvitka.webp", text: "Обробка й форма." },
+    { id: "gel",   name: "Покриття гель-лаком",     min: 30, price: 350,  rest: 0, face: 0, hands: 3, color: "#cf9bac", photo: "foto/nihti.webp",  text: "Тримається до трьох тижнів.", need: "mani" },
+    { id: "arm",   name: "Масаж рук",               min: 30, price: 400,  rest: 2, face: 0, hands: 3, color: "#b8a26c", photo: "foto/ruky.webp",   text: "Від долонь до плечей." }
+  ],
+
+  planTitle: "Ваша програма",
+  planLead: "О котрій вам зручно прийти?",
+  planFrom: 9, planTo: 19,              // години початку
+  planNote: "Між процедурами не треба вдягатися й чекати: майстри підходять до вас.",
+
+  menuTitle: "Усе, що ми робимо",
+  menu: [
+    { photo: "rest",  title: "Масаж", alt: "Майстер робить масаж руки", items: [["Спина й плечі", 60, 1000], ["Голова й шия", 30, 500], ["Руки", 30, 400], ["Усе тіло", 90, 1500]] },
+    { photo: "face",  title: "Обличчя", alt: "Косметолог доглядає за обличчям", items: [["Догляд за типом шкіри", 60, 1200], ["Масаж каменем", 30, 550], ["Зволожувальна маска", 30, 450], ["Форма й фарбування брів", 45, 500]] },
+    { photo: "hands", title: "Нігті", alt: "Рука з манікюром тримає гілку евкаліпта", items: [["Манікюр", 60, 650], ["Покриття гель-лаком", 30, 350], ["Педикюр", 90, 850], ["Дизайн одного нігтя", 5, 40]] }
+  ],
+
+  visitTitle: "Як усе проходить",
+  visit: [["Приходите за 5 хвилин", "Чай, капці, шафка на ключ."], ["Кажете, як вам зручно", "Сильніше чи легше, з музикою чи в тиші."], ["Ідете без поспіху", "Дзеркало, вода, ще кілька хвилин для себе."]],
+  waitTitle: "Краще перенести візит, якщо",
+  wait: ["є температура або застуда", "шкіра подразнена чи щойно засмагла", "нещодавно була операція або травма", "ви вагітні й не радилися з лікарем щодо масажу"],
+  waitNote: "Сумніваєтеся? Подзвоніть, підкажемо, що можна робити.",
+
+  faqTitle: "Відповіді перед візитом",
+  faq: [
+    ["Можна змінити програму вже в салоні?", "Так. Якщо захочеться іншого і майстер вільний, замінимо процедуру. Різницю в ціні скажемо одразу."],
+    ["Що взяти з собою?", "Нічого. Рушники, халат, капці й косметика для вмивання в нас є."],
+    ["Можна прийти вдвох?", "Так, є дві кімнати поруч. Напишіть про це в заявці або скажіть телефоном."],
+    ["Що, як я запізнюся?", "До 15 хвилин зачекаємо. Якщо більше, трохи скоротимо програму або перенесемо."],
+    ["Як скасувати запис?", "Подзвоніть за три години до візиту. Оплати наперед немає."]
+  ],
+
+  privacy: [
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон, вибрану програму, бажаний день і час.",
+    "Дані потрібні, щоб передзвонити вам і підтвердити запис. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+
+  formTitle: "Оберіть свій день",
+  formLead: "Передзвонимо й підтвердимо час.",
+  booking: { who: ["Для мене", "Для двох"], days: 14, hours: [9, 20], step: 60, closed: [] },   // closed: 0 = неділя … 6 = субота
+  formPick: "Що плануєте",
+  formServices: ["Програма за часом", "Масаж", "Обличчя", "Нігті", "Ще не знаю"],
+  formTimes: [],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  formDone: "Передзвонимо протягом 15 хвилин у робочий час і підтвердимо запис."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/oblychchia.webp":[1100,1100,700,"UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoUABQAPu1ur1IppiQiqAgBMB2JQBYdgY61JZ2SwRQQ3Yq6DcHa2+xyQAD4qnpM60dJHHP637zsbv/QGf+q9GBQ9jW/zOtCd/Vb8qPHHsoyvEZOhNiwczDrhbXIBQZh6XgzdbR+OeU1kCzCUxddLBkBR9dvegITXxCoOQzrzvE3CZaAOxbEEYEY4PnKYFuCi7ArmQFzH9u8kjBuXzruZEHwGB8AAA=="],"foto/spa.webp":[1900,1267,1000,"UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgBENgPVravQfgspLQAM3WjHQkkrl2PbfyMCTJyaU/Z1k/VCrNsMQ2sr45L2NVFqhICRMaLckpg15L5hKwtQl2jaPsomHWbOf5ApIry5bfd5AUUgv9A5oAAA=="],"foto/nihti.webp":[1200,1620,760,"UklGRr4AAABXRUJQVlA4ILIAAACQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JQBfs+pA5OEd3226rTgCm5lueBCUL8uy3DKtgAAD+i7CVbUiF6CgcLuR2fGuQGQTSxI10Vv3//Nyp17qCVBnMbeiGtYlneYQtbIBpyJBQligS6XJawrZez5BHxYHFU1YQvWJYc9YwvaTVOV0hZI192FJhPAr70J3YhLbtvDqll6DbeB/EqQR/57QfqoH6/fFrHPzQOtUdeAAA"],"foto/masazh.webp":[1200,1595,760,"UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JZgCdACHhKPKSvZf+5nUP1OV0sIRcH3A1r/QA/oolhzMgrCPL7IcBbH84rasoXbZQvnGJHGposVeP+NT82eSkdOtiIH8rE/J389+Htaq/UyHr3T8oOU3/NnnUq6dbnO/L8P0gqOD91IOy8Y7XifE5WAnvPRHb8Hc25N3eiepRSBx+wRaZtKRNCvggN+Vi7/3DE8rSvhvrpX4lp5ZYYtaa1SDBZZhdsRAUzliBaAA="],"foto/ruky.webp":[1200,1296,700,"UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoUABYAPu1mqk8ppaOiKA1RMB2JaACdMoR7KAt2/JRzof+CSUEyMQ6VK20wAOqki8IHbx1pS5luRnaQlWM3m7zRwzQUhNF93NlX5OHtdkrS1vNVOAl4BCoi6PU4QzpVrPmhV9ozENWZbRlhAbBU5S80HYyqTlcChVGwVlWAzTLtyi2Q2os+ZxWm+Q7vf75yxNmLvDhaVhKxq3aLnYBwG+6g+IAAAA=="],"foto/maska.webp":[900,918,560,"UklGRpoAAABXRUJQVlA4II4AAAAQBQCdASoUABQAPu1usFIppiSiqAgBMB2JYwCxHy/A93zRhOU9tRFnr0x/x14f3MzAAP7SVYFuvWIsf41PsYFEwebfOgRsUMGm0GZ071RH8Y4TRcx7GNKGM9hd+wYxU/e/4ZoqiK7GY7/ojO6/vQ6KRJU3y/WqOoI6mtpf23cMuqIiYz0KYI2WpJmJwQAA"],"foto/kamin.webp":[900,864,560,"UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoUABMAPu1ur1IppiQiqAgBMB2JQBdgAQL885UkSOd9fc8kMEw9PWAA++pUFLn/SnaDAzwZpj8GTqP4LHDevN1fBJ3hrh/JTPpgY1k9Chdrj1pEIPKcYXdrXJF8ThsG07nFvaEaKuGx7VN8XPFE9I8jxujtuOoKLHaWGqXJl3JiQybIKnJNg8mLLX4K8pUUnQAAAA=="],"foto/kvitka.webp":[900,945,560,"UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoUABUAPu1wsFIppiSiqAgBMB2JYwDH5dwAegz4vPOM04sWKgVchiBRAAD+6nBWzTnlEupOV7UYAPIOhzKJqLAsSbljPsT/KWq7+8VFWYk2tPh8Er8hK5iBxWFjrs1GV5fkx5nnnW13K2/2ZN/8UktJJzk4IQyhZEaZ1nWq3A91IAAA"],"foto/rushnyk.webp":[1700,1134,900,"UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoUAA0APu1kq04ppaQiMAgBMB2JYwCsABRy1tflOJCgAPxaiY+X3mdVMusXI0z8t04U4HMYDZsuifua25qlGt3PVOb77MhkmEmZL5gKnR+zHehMYQbBHiDZWiY76Z+AAAA="]};
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('intro')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:var(--dw,600);margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,84px);line-height:1.02;letter-spacing:var(--ls,-.02em)}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:var(--ls,-.02em)}
+h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8vw,124px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border:0;border-radius:var(--r,4px);background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+.btn:active{opacity:.82}@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){.btn.o:hover{background:var(--ink);color:var(--page)}}
+.link{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--page)}
+header.top .in{display:flex;align-items:center;gap:34px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
+.logo{font-family:var(--disp);font-weight:var(--dw,600);font-size:24px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:28px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}header.top .btn{min-height:46px;padding:4px 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:var(--r,4px);background:var(--card,#fff);color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:var(--bad,#b3261e);outline-color:var(--bad,#b3261e)}.err{color:var(--bad,#b3261e);font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.chips button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 18px;border-radius:var(--rc,var(--r,4px));border:1px solid var(--field);background:none;cursor:pointer;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked),.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}form small button{padding:12px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:progress}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--plane);border-radius:var(--r,4px);font-size:16px;line-height:1.4}.sum button{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 26px 0;color:var(--mute);max-width:62ch;font-size:18px}.faq [open]>p{animation:up .4s}
+#pryv{border:0;border-radius:var(--r,4px);width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:var(--card,#fff);color:var(--ink)}#pryv::backdrop{background:#0c0c0cb3}#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+/* повзунок */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(currentColor,currentColor) 0/var(--v,50%) 100% no-repeat,var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-progress{height:3px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;border:0;background:var(--thumb,var(--ink));box-shadow:0 1px 6px #0004}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--thumb,var(--ink))}
+.rg{display:grid;gap:0}.rg>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rg b{font-family:var(--disp);font-weight:var(--dw,600);font-size:22px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{padding:56px 0 40px}.foot .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}.foot #note{flex-basis:100%;margin-top:18px;font-size:15px;opacity:.75;max-width:80ch}.foot .links{display:flex;gap:20px}
+.fab{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:760px){
+html{--hh:60px}.in{width:calc(100% - 40px)}.band{padding-block:62px}
+header.top .in{height:60px;gap:16px}header.top .btn{display:none}.logo{font-size:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}form .btn,.done .btn{width:100%}form{gap:18px}
+#times,#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#times label,#via label{padding:6px;min-height:50px;text-align:center}
+.faq summary{padding:18px 0}.faq details p{padding-right:20px;font-size:17px}h2{font-size:clamp(30px,8.6vw,40px)}
+.foot{padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px))}.foot .in{display:grid;justify-items:start;gap:4px}
+.fab{position:fixed;z-index:29;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:var(--rf,50%);box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f}.fab a:active{opacity:.85}
+.fab .fc{display:flex;align-items:center;gap:9px;width:auto;padding:0 20px 0 16px;border-radius:var(--rf,29px);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--fabc,#fff);color:var(--fabi,var(--ink))}.fab .ft{background:var(--call,var(--btn));color:var(--oncall,var(--onbtn))}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--call,var(--btn));opacity:0;animation:ring 2.2s 6s 4}
+.hero .go{display:none}
+html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.wipe{clip-path:inset(0 100% 0 0)}.rv.wipe.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+.rv.up2{clip-path:inset(100% 0 0)}.rv.up2.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+:root{--disp:"Ysabeau","Ysabeau z",Optima,sans-serif;--text:var(--disp);--dw:300;--ls:-.02em;--r:14px;--rc:99px;--fabc:#fff}
+body{font-size:20px}.m{color:var(--mute);font-size:18px;line-height:1.45}h2{font-size:clamp(44px,5.8vw,96px);line-height:1.02;font-weight:300}h3{font-weight:500;font-size:clamp(23px,1.8vw,28px);line-height:1.2}.lead{font-size:clamp(20px,1.6vw,25px);line-height:1.4}
+.logo{font-size:34px;font-weight:400}.foot .logo{font-size:46px}.btn{font-size:19px;font-weight:600;border-radius:99px}.chips button,.chips label{font-size:18px;font-weight:500}
+header.top{background:var(--plane)}
+.hero{background:var(--plane);overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) min(50vw,calc(100svh - 120px),760px);grid-template-rows:auto auto;gap:0 clamp(28px,4.5vw,80px);align-content:center;min-height:min(calc(100svh - 76px),900px);padding-block:28px}
+.tx{align-self:end}h1{font-size:clamp(52px,6.3vw,108px);line-height:.98;font-weight:300;letter-spacing:-.025em}.hero .lead{margin-top:20px;max-width:27em;color:var(--mute)}
+.clk{position:relative;grid-column:2;grid-row:1/3;align-self:center;aspect-ratio:1}.clk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.face{position:absolute;inset:8.5%;border-radius:50%;overflow:hidden;background:#d8b795}.face img{width:100%;height:100%;object-fit:cover}.face::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#3a1f0fc2,#3a1f0f66 24%,#0000 46%)}
+.face i{position:absolute;z-index:1;inset:-20%;background:linear-gradient(100deg,#0000 40%,#fff3d999 50%,#0000 60%);mix-blend-mode:soft-light}
+.trk{fill:none;stroke:#fff;stroke-width:16}.tk{stroke:var(--field);stroke-width:2}#seg path{fill:none;stroke-width:16;stroke-linecap:butt}.kn{fill:var(--ink);stroke:#fff;stroke-width:5}#knob{pointer-events:auto;cursor:grab;touch-action:none}
+.rd{position:absolute;z-index:2;left:0;right:0;bottom:15%;text-align:center;color:#fff;pointer-events:none}.rd b{display:block;font-size:clamp(50px,6.2vw,104px);line-height:1;font-weight:300}.rd span{display:block;margin-top:4px;font-size:clamp(20px,1.7vw,27px);font-weight:500}
+.ctl{align-self:start;max-width:600px;margin-top:26px}.ctl input{--thumb:var(--ink);--line:#b3bfac}.ctl .chips{margin-top:8px}#leg{list-style:none;margin:20px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;min-height:3.2em;align-content:start}#leg li{display:flex;align-items:center;gap:9px;font-weight:500}#leg li::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c)}
+.plan .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:clamp(36px,6vw,104px)}.pw{position:relative;overflow:hidden;border-radius:999px 999px 0 0;min-height:700px;background:var(--plane)}.pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc>.lead{margin-top:22px;color:var(--mute)}.hrs{display:flex;align-items:center;gap:22px;margin:10px 0 24px}.hrs b{font-size:clamp(46px,4vw,64px);line-height:1.1;min-width:2.7em;text-align:center}.hrs button{width:54px;height:54px;border-radius:50%;border:1px solid var(--field);background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
+#line{list-style:none;margin:0;padding:0;display:grid;gap:6px}#line button{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:16px;align-items:start;width:100%;min-height:calc(40px + var(--h)*1px);padding:14px 18px;border:0;border-radius:14px;background:color-mix(in srgb,var(--c) 20%,var(--page));color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:inset 6px 0 var(--c);transition:background .25s}#line [aria-pressed=true]{background:color-mix(in srgb,var(--c) 38%,var(--page))}#line time{font-weight:600;font-size:21px;line-height:1.3}#line b{display:block;font-weight:600;font-size:21px;line-height:1.3}#line small{font-size:17px;line-height:1.35}#line i{font-style:normal;font-size:18px;line-height:1.4;text-align:right;white-space:nowrap}
+.tot{display:flex;flex-wrap:wrap;gap:12px 56px;margin:28px 0 22px}.tot span{display:block;color:var(--mute);font-size:18px}.tot b{display:block;font-size:clamp(42px,3.9vw,62px);line-height:1.1;white-space:nowrap}.pc .m{margin-top:16px;max-width:36em}
+.menu{background:#fff}#menu{display:grid;gap:clamp(48px,7vw,110px);margin-top:clamp(36px,5vw,72px)}#menu article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:center}#menu article:nth-child(even) img{order:2}#menu img{width:100%;height:clamp(360px,42vw,640px);object-fit:cover;border-radius:14px}#menu article:nth-child(odd) img{object-position:50% 40%}#menu h3{font-size:clamp(38px,3.8vw,62px);font-weight:300}#menu ul{list-style:none;margin:18px 0 0;padding:0}#menu li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.3}#menu small{display:inline-block;margin-left:12px;color:var(--mute);font-size:18px}#menu b{flex:none;font-weight:600}
+.visit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--ink);color:#fff}.visit>img{width:100%;height:100%;min-height:600px;object-fit:cover;object-position:40% 50%}.vx{align-self:center;padding:clamp(56px,7vw,110px) max(40px,calc((100vw - 1400px)/2)) clamp(56px,7vw,110px) clamp(32px,5vw,88px)}#visit{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}#visit p{color:#dbe2d6;margin-top:4px}
+.wait .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(36px,6vw,104px);align-items:start}.wait h2{font-size:clamp(38px,4.2vw,68px);line-height:1.06}#wait{margin:0 0 20px;padding:0;list-style:none}#wait li{padding:14px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.35}
+.book{background:var(--plane)}.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:start}.bk .lead{margin-top:14px;color:var(--mute)}.bk h3{margin:26px 0 12px;font-size:21px}.bk .chips button{background:#fff;border-color:#fff}.bk .chips [aria-pressed=true]{background:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:16px;padding:2px}.days::-webkit-scrollbar{display:none}.days button{flex:none;display:grid;justify-items:center;gap:1px;width:74px;padding:12px 0;border:0;border-radius:99px;background:#fff;line-height:1.2}.days b{font-weight:400;font-size:31px}.days small,.days span{font-size:16px;color:var(--mute)}.days [aria-pressed=true]{background:var(--ink);color:#fff}.days [aria-pressed=true] *{color:inherit}
+.fm{background:#fff;border-radius:22px;padding:clamp(22px,3vw,44px)}.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px 80px}
+.foot{background:var(--ink);color:#fff}
+@keyframes iris{from{clip-path:circle(8% at 50% 50%)}to{clip-path:circle(50% at 50% 50%)}}@keyframes sun{from{transform:translateX(-60%)}to{transform:translateX(60%)}}@keyframes calm{from{transform:scale(1.18)}to{transform:none}}
+.intro .face{animation:iris 1.7s cubic-bezier(.3,.6,.1,1) both}.intro .face img{animation:calm 2.6s cubic-bezier(.2,.7,.2,1) both}.intro .hero .tx,.intro .ctl,.intro .rd{animation:up .9s cubic-bezier(.2,.7,.2,1) .15s both}.intro .ctl{animation-delay:.35s}.intro .rd{animation-delay:.8s}
+@media(prefers-reduced-motion:no-preference){.face i{animation:sun 9s ease-in-out 1.5s infinite alternate}}
+@media(max-width:1000px) and (min-width:761px){.hero .in{grid-template-columns:minmax(0,1fr) 44vw}h1{font-size:50px}}
+@media(max-width:760px){
+body{font-size:19px}h1{font-size:clamp(34px,9.8vw,44px);line-height:1}h2{font-size:clamp(40px,11.5vw,52px)}.logo{font-size:31px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding-block:12px 40px}.tx{display:contents}.hero .lead{order:4;margin-top:18px}.clk{grid-column:1;grid-row:auto;width:min(82vw,44svh);margin:14px auto 0}.trk,#seg path{stroke-width:20}.kn{r:21px}.rd b{font-size:54px}.rd span{font-size:21px}
+.ctl{margin-top:6px;width:100%}.ctl .chips{margin-top:2px;flex-wrap:nowrap}.ctl .chips button{flex:1 1 auto;padding:4px 10px}#leg{margin:18px 0 0;display:grid;gap:4px;min-height:7em}
+.plan .in,#menu article,.visit,.wait .in,.book .in,.fq{grid-template-columns:minmax(0,1fr)}.pw{min-height:0;height:104vw;order:2}.plan .in{gap:36px}.hrs{justify-content:space-between}.hrs b{font-size:56px}#line button{grid-template-columns:3.2em minmax(0,1fr) auto;gap:10px;padding:13px 14px 13px 18px}#line b,#line time{font-size:20px}.tot{gap:12px 40px}.pc .btn{width:100%}
+#menu article:nth-child(even) img{order:0}#menu article{gap:20px}#menu img{height:84vw;border-radius:12px}#menu li{font-size:20px;padding:13px 0}
+.visit>img{min-height:0;height:72vw}.vx{padding:44px 20px 60px}#wait li{font-size:20px}
+.days{margin-inline:-20px;padding-inline:20px}.hours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.hours button{padding:4px}.fm{margin-inline:-8px}
+}
+@font-face{font-family:"Ysabeau";font-weight:300 600;font-style:normal;font-display:swap;src:url(shryft/ysabeau.woff2) format("woff2")}
+@font-face{font-family:"Ysabeau z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:91.7%;ascent-override:114.9%;descent-override:31.5%;line-gap-override:0%}
+</style>
+<meta name="description" content="Салон краси у Львові: масаж, догляд за обличчям, манікюр. Вкажіть, скільки маєте часу, і сайт складе програму з ціною та годиною завершення."><meta name="theme-color" content="#f3f4ee"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Шавлія"><meta property="og:title" content="Масаж, догляд за обличчям, манікюр у Львові | Шавлія"><meta property="og:description" content="Салон краси у Львові: масаж, догляд за обличчям, манікюр. Вкажіть, скільки маєте часу, і сайт складе програму з ціною та годиною завершення."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"DaySpa","name":"Шавлія","description":"Салон краси у Львові: масаж, догляд за обличчям, манікюр. Вкажіть, скільки маєте часу, і сайт складе програму з ціною та годиною завершення.","telephone":"+380670000000","address":{"@type":"PostalAddress","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],"url":"https://mrfrocor.github.io/Test-base/salon-3/","image":"https://mrfrocor.github.io/Test-base/salon-3/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/salon-3/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/salon-3/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/salon-3/"></head>
+<body>
+<a class="skip" href="#prohrama">До змісту</a>
+<header class="top"><div class="in"><a class="logo" href="#top" data-t="name">Шавлія</a>
+<nav aria-label="Розділи"><a href="#prohrama">Програма</a><a href="#posluhy">Послуги й ціни</a><a href="#vizyt">Як усе проходить</a><a href="#pytannia">Питання</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zapys" data-t="cta">Записатися</a></div></header>
+<main id="top">
+<section class="hero"><div class="in"><div class="tx"><h1 data-t="title">Масаж і&nbsp;догляд за&nbsp;ваш вільний час</h1><p class="lead" data-t="lead">Покажіть, скільки маєте. Складемо програму, щоб ви&nbsp;нікуди не&nbsp;поспішали.</p></div>
+<div class="clk" id="clk"><div class="face"><img data-p="hero" data-s="(max-width:760px) 78vw, 46vw" alt="Обличчя з заплющеними очима в теплому світлі" fetchpriority="high" src="foto/oblychchia.webp" width="1100" height="1100" srcset="foto/oblychchia-700.webp 700w, foto/oblychchia.webp 1100w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 48vw, (max-width:760px) 78vw, 46vw" style="background:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoUABQAPu1ur1IppiQiqAgBMB2JQBYdgY61JZ2SwRQQ3Yq6DcHa2+xyQAD4qnpM60dJHHP637zsbv/QGf+q9GBQ9jW/zOtCd/Vb8qPHHsoyvEZOhNiwczDrhbXIBQZh6XgzdbR+OeU1kCzCUxddLBkBR9dvegITXxCoOQzrzvE3CZaAOxbEEYEY4PnKYFuCi7ArmQFzH9u8kjBuXzruZEHwGB8AAA==) 50%/cover" decoding="async"><i></i></div><svg viewBox="0 0 600 600" aria-hidden="true"><g id="tick"><circle cx="300" cy="300" r="276" class="trk"></circle><path d="M300.0 33.0L300.0 15.0" class="tk"></path><path d="M492.3 107.7L498.0 102.0" class="tk"></path><path d="M567.0 300.0L585.0 300.0" class="tk"></path><path d="M492.3 492.3L498.0 498.0" class="tk"></path><path d="M300.0 567.0L300.0 585.0" class="tk"></path><path d="M107.7 492.3L102.0 498.0" class="tk"></path><path d="M33.0 300.0L15.0 300.0" class="tk"></path><path d="M107.7 107.7L102.0 102.0" class="tk"></path></g><g id="seg"><path d="M300.0 24.0A276 276 0 0 1 576.0 300.0" stroke="#5f7a5c"></path><path d="M575.8 309.7A276 276 0 0 1 495.2 495.2" stroke="#8fa887"></path><path d="M488.2 501.9A276 276 0 0 1 300.0 576.0" stroke="#e0ab8e"></path></g><g id="knob" transform="translate(300.0,576.0)"><circle r="40" fill="transparent"></circle><circle class="kn" r="17"></circle></g></svg><p class="rd"><b class="d" id="h-t">2 год</b><span id="h-p">2&nbsp;050&nbsp;грн</span></p></div>
+<div class="ctl"><input type="range" id="tm" min="30" max="240" step="30" aria-label="Скільки маєте часу, хвилин" style="--v: 42.857142857142854%;"><div class="chips" id="ws" role="group" aria-label="Чого хочеться"><button type="button" data-ws="rest" aria-pressed="true">Відпочити</button><button type="button" data-ws="face" aria-pressed="false">Обличчя</button><button type="button" data-ws="hands" aria-pressed="false">Руки</button></div><ul id="leg" aria-live="polite"><li style="--c:#5f7a5c">Масаж спини й&nbsp;плечей</li><li style="--c:#8fa887">Масаж голови й&nbsp;шиї</li><li style="--c:#e0ab8e">Масаж обличчя каменем</li></ul><a class="btn go" href="#prohrama">Подивитися програму</a></div></div></section>
+<section class="band plan" id="prohrama"><div class="in"><div class="pw" id="pw"><img src="foto/masazh.webp" alt="Масаж спини й плечей" width="1200" height="1595" srcset="foto/masazh-760.webp 760w, foto/masazh.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 42vw" style="background:url(data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JZgCdACHhKPKSvZf+5nUP1OV0sIRcH3A1r/QA/oolhzMgrCPL7IcBbH84rasoXbZQvnGJHGposVeP+NT82eSkdOtiIH8rE/J389+Htaq/UyHr3T8oOU3/NnnUq6dbnO/L8P0gqOD91IOy8Y7XifE5WAnvPRHb8Hc25N3eiepRSBx+wRaZtKRNCvggN+Vi7/3DE8rSvhvrpX4lp5ZYYtaa1SDBZZhdsRAUzliBaAA=) 50%/cover" loading="lazy" decoding="async" data-f="foto/masazh.webp"></div><div class="pc"><h2 data-t="planTitle">Ваша програма</h2><p class="lead" data-t="planLead">О&nbsp;котрій вам зручно прийти?</p><div class="hrs"><button type="button" id="h-m" aria-label="На пів години раніше">−</button><b class="d" id="h-s" aria-live="polite">11:00</b><button type="button" id="h-q" aria-label="На пів години пізніше">+</button></div>
+<ol id="line"><li><button type="button" data-ln="0" aria-pressed="true" style="--c:#5f7a5c;--h:60"><time>11:00</time><span><b>Масаж спини й&nbsp;плечей</b><small>Повільний, з&nbsp;теплою олією.</small></span><i>1 год<br>1&nbsp;000&nbsp;грн</i></button></li><li><button type="button" data-ln="1" aria-pressed="false" style="--c:#8fa887;--h:30"><time>12:00</time><span><b>Масаж голови й&nbsp;шиї</b><small>Знімає напругу після екрана.</small></span><i>30 хв<br>500&nbsp;грн</i></button></li><li><button type="button" data-ln="2" aria-pressed="false" style="--c:#e0ab8e;--h:30"><time>12:30</time><span><b>Масаж обличчя каменем</b><small>Прохолодний камінь, рух за&nbsp;рухом.</small></span><i>30 хв<br>550&nbsp;грн</i></button></li></ol><div class="tot"><p><span>Разом</span><b class="d" id="p-s">2&nbsp;050&nbsp;грн</b></p><p><span>Закінчите</span><b class="d" id="p-e">13:00</b></p></div><button class="btn" type="button" id="p-go">Записатися на цю програму</button><p class="m" data-t="planNote">Між процедурами не&nbsp;треба вдягатися й&nbsp;чекати: майстри підходять до&nbsp;вас.</p></div></div></section>
+<section class="band menu" id="posluhy"><div class="in"><h2 data-t="menuTitle">Усе, що&nbsp;ми робимо</h2><div id="menu"><article><img src="foto/ruky.webp" alt="Майстер робить масаж руки" width="1200" height="1296" srcset="foto/ruky-700.webp 700w, foto/ruky.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAAAQBQCdASoUABYAPu1mqk8ppaOiKA1RMB2JaACdMoR7KAt2/JRzof+CSUEyMQ6VK20wAOqki8IHbx1pS5luRnaQlWM3m7zRwzQUhNF93NlX5OHtdkrS1vNVOAl4BCoi6PU4QzpVrPmhV9ozENWZbRlhAbBU5S80HYyqTlcChVGwVlWAzTLtyi2Q2os+ZxWm+Q7vf75yxNmLvDhaVhKxq3aLnYBwG+6g+IAAAA==) 50%/cover" loading="lazy" decoding="async"><div><h3 class="d">Масаж</h3><ul><li><span>Спина й&nbsp;плечі<small>60 хв</small></span><b>1&nbsp;000&nbsp;грн</b></li><li><span>Голова й&nbsp;шия<small>30 хв</small></span><b>500&nbsp;грн</b></li><li><span>Руки<small>30 хв</small></span><b>400&nbsp;грн</b></li><li><span>Усе тіло<small>90 хв</small></span><b>1&nbsp;500&nbsp;грн</b></li></ul></div></article><article><img src="foto/spa.webp" alt="Косметолог доглядає за обличчям" width="1900" height="1267" srcset="foto/spa-1000.webp 1000w, foto/spa.webp 1900w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JQBOgBENgPVravQfgspLQAM3WjHQkkrl2PbfyMCTJyaU/Z1k/VCrNsMQ2sr45L2NVFqhICRMaLckpg15L5hKwtQl2jaPsomHWbOf5ApIry5bfd5AUUgv9A5oAAA==) 50%/cover" loading="lazy" decoding="async"><div><h3 class="d">Обличчя</h3><ul><li><span>Догляд за&nbsp;типом шкіри<small>60 хв</small></span><b>1&nbsp;200&nbsp;грн</b></li><li><span>Масаж каменем<small>30 хв</small></span><b>550&nbsp;грн</b></li><li><span>Зволожувальна маска<small>30 хв</small></span><b>450&nbsp;грн</b></li><li><span>Форма й&nbsp;фарбування брів<small>45 хв</small></span><b>500&nbsp;грн</b></li></ul></div></article><article><img src="foto/nihti.webp" alt="Рука з манікюром тримає гілку евкаліпта" width="1200" height="1620" srcset="foto/nihti-760.webp 760w, foto/nihti.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAACQBQCdASoUABsAPu1mqk2ppaQiMAgBMB2JQBfs+pA5OEd3226rTgCm5lueBCUL8uy3DKtgAAD+i7CVbUiF6CgcLuR2fGuQGQTSxI10Vv3//Nyp17qCVBnMbeiGtYlneYQtbIBpyJBQligS6XJawrZez5BHxYHFU1YQvWJYc9YwvaTVOV0hZI192FJhPAr70J3YhLbtvDqll6DbeB/EqQR/57QfqoH6/fFrHPzQOtUdeAAA) 50%/cover" loading="lazy" decoding="async"><div><h3 class="d">Нігті</h3><ul><li><span>Манікюр<small>60 хв</small></span><b>650&nbsp;грн</b></li><li><span>Покриття гель-лаком<small>30 хв</small></span><b>350&nbsp;грн</b></li><li><span>Педикюр<small>90 хв</small></span><b>850&nbsp;грн</b></li><li><span>Дизайн одного нігтя<small>5 хв</small></span><b>40&nbsp;грн</b></li></ul></div></article></div></div></section>
+<section class="visit" id="vizyt"><img data-p="visit" data-s="(max-width:760px) 100vw, 55vw" alt="Рушник, свічка і тюльпани на столику" src="foto/rushnyk.webp" width="1700" height="1134" srcset="foto/rushnyk-900.webp 900w, foto/rushnyk.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 55vw" style="background:url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAACQAwCdASoUAA0APu1kq04ppaQiMAgBMB2JYwCsABRy1tflOJCgAPxaiY+X3mdVMusXI0z8t04U4HMYDZsuifua25qlGt3PVOb77MhkmEmZL5gKnR+zHehMYQbBHiDZWiY76Z+AAAA=) 50%/cover" loading="lazy" decoding="async"><div class="vx"><h2 data-t="visitTitle">Як&nbsp;усе проходить</h2><ul id="visit"><li><h3>Приходите за&nbsp;5 хвилин</h3><p>Чай, капці, шафка на&nbsp;ключ.</p></li><li><h3>Кажете, як&nbsp;вам зручно</h3><p>Сильніше чи&nbsp;легше, з&nbsp;музикою чи&nbsp;в тиші.</p></li><li><h3>Ідете без поспіху</h3><p>Дзеркало, вода, ще&nbsp;кілька хвилин для себе.</p></li></ul></div></section>
+<section class="band wait"><div class="in"><h2 data-t="waitTitle">Краще перенести візит, якщо</h2><div><ul id="wait"><li>є&nbsp;температура або застуда</li><li>шкіра подразнена чи&nbsp;щойно засмагла</li><li>нещодавно була операція або травма</li><li>ви&nbsp;вагітні й&nbsp;не радилися з&nbsp;лікарем щодо масажу</li></ul><p class="m"><span data-t="waitNote">Сумніваєтеся? Подзвоніть, підкажемо, що&nbsp;можна робити.</span></p></div></div></section>
+<section class="band book" id="zapys"><div class="in"><div class="bk"><h2 data-t="formTitle">Оберіть свій день</h2><p class="lead" data-t="formLead">Передзвонимо й&nbsp;підтвердимо час.</p><h3>Для кого</h3><div class="chips" id="b-who" role="group" aria-label="Для кого"><button type="button" data-who="Для мене" aria-pressed="true">Для мене</button><button type="button" data-who="Для двох" aria-pressed="false">Для двох</button></div><h3>Коли</h3><div class="days" id="b-days" data-live="" role="group" aria-label="День"></div><div class="chips hours" id="b-time" data-live="" role="group" aria-label="Година"></div></div>
+<div class="fm" id="zaiavka"><form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати вибране"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Що&nbsp;плануєте</span><select id="f-service" name="service"><option>Програма за часом</option><option>Масаж</option><option>Обличчя</option><option>Нігті</option><option>Ще не знаю</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset id="f-when" hidden=""><legend>Коли зручно говорити</legend><div class="chips" id="times"></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Записатися</button>
+<small>Номер потрібен лише для цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Передзвонимо протягом 15 хвилин у&nbsp;робочий час і&nbsp;підтвердимо запис.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
+<section class="band" id="pytannia"><div class="in fq"><h2 data-t="faqTitle">Відповіді перед візитом</h2><div class="faq" id="faq"><details name="faq"><summary><h3>Можна змінити програму вже в&nbsp;салоні?</h3><i aria-hidden="true"></i></summary><p>Так. Якщо захочеться іншого і&nbsp;майстер вільний, замінимо процедуру. Різницю в&nbsp;ціні скажемо одразу.</p></details><details name="faq"><summary><h3>Що&nbsp;взяти з&nbsp;собою?</h3><i aria-hidden="true"></i></summary><p>Нічого. Рушники, халат, капці й&nbsp;косметика для вмивання в&nbsp;нас є.</p></details><details name="faq"><summary><h3>Можна прийти вдвох?</h3><i aria-hidden="true"></i></summary><p>Так, є&nbsp;дві кімнати поруч. Напишіть про це&nbsp;в заявці або скажіть телефоном.</p></details><details name="faq"><summary><h3>Що, як&nbsp;я запізнюся?</h3><i aria-hidden="true"></i></summary><p>До&nbsp;15 хвилин зачекаємо. Якщо більше, трохи скоротимо програму або перенесемо.</p></details><details name="faq"><summary><h3>Як&nbsp;скасувати запис?</h3><i aria-hidden="true"></i></summary><p>Подзвоніть за&nbsp;три години до&nbsp;візиту. Оплати наперед немає.</p></details></div></div></section>
+</main>
+<footer class="foot"><div class="in"><span class="logo" data-t="name">Шавлія</span><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">щодня 9:00–21:00</span><span data-t="address">Львів, адреса салону</span><span class="links" id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни й&nbsp;години умовні, фото з&nbsp;Unsplash.</p></div></footer>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" style="font-size:26px">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон, вибрану програму, бажаний день і&nbsp;час.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;підтвердити запис. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="fab" id="fab"><a class="fc" href="#zapys"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="19" height="17.5" rx="2.5"></rect><path d="M3.5 11h19M8.5 2.5v5M17.5 2.5v5M9 16.500l2.500 2.500 5-5"></path></svg><span>Записатися</span></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.500C3.6 13.3 10.7 20.4 19.5 21a1.4 1.4 0 0 0 1.5-1.400v-3.200a1.4 1.4 0 0 0-1.1-1.400l-3.2-.7a1.4 1.4 0 0 0-1.3.4l-1.3 1.400a13 13 0 0 1-5.2-5.200l1.4-1.300a1.4 1.4 0 0 0 .4-1.300L9 4.100A1.4 1.4 0 0 0 7.6 3z"></path></svg></a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0+$/,'').replace('.',',');
+const pl=(n,...f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:760px)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease='cubic-bezier(.2,.7,.2,1)';
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{if(!e)return;const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+const text=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+/* фото: розміри, менша копія для телефону і розмите мініфото беруться зі списку FOTO */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.62)}vw, ${m}`);
+const attrs=(src,sizes='100vw')=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:url(data:image/webp;base64,${f[3]}) 50%/cover"`:''};
+const pic=(src,alt='',sizes,cls='')=>`<img src="${esc(src)}" alt="${esc(alt)}"${cls&&` class="${cls}"`}${attrs(src,sizes)} loading="lazy" decoding="async">`;
+/* <img data-p="назва фото з CONFIG.photos"> */
+all('img[data-p]').forEach(e=>{const src=C.photos[e.dataset.p],t=document.createElement('div');t.innerHTML=pic(src,e.alt,e.dataset.s);for(const a of t.firstChild.attributes)if(!(a.name==='loading'&&e.hasAttribute('fetchpriority'))&&e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)});
+/* опис для Google і месенджерів */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;meta('name','description',G.description);meta('name','theme-color',C.colors.page);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':G.type||'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+if($('note')){text($('note'),C.demo?nb(C.demoNote):'');$('note').hidden=!C.demo}
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;text(e,nb(C.demoWorks))});
+if($('rev')){if(C.reviews.length)put($('rev'),C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join(''));else $('reviews').hidden=true}
+put($('steps'),(C.steps||[]).map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),(C.faq||[]).map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let picked='';
+put($('f-service'),C.formServices.map(n=>`<option>${esc(n)}</option>`).join(''));
+const radios=(n,a)=>put($(n==='time'?'times':'via'),a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+radios('time',C.formTimes);radios('via',C.formVia);$('f-when').hidden=!C.formTimes.length;
+const setSum=t=>{picked=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,t)=>{const s=$('f-service');if(service&&[...s.options].some(o=>o.value===service))s.value=service;setSum(nb(t));if(phone.matches)$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:picked,site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=name?`${name}, дякуємо!`:'Дякуємо!';
+  $('done-demo').textContent=C.endpoint?'':'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';setSum('');$('f-name').focus()};
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();
+/* телефон: кнопки справа внизу ховаються біля форми і там, де вони вже не потрібні */
+{const fab=$('fab'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('off',seen.size>0)},{rootMargin:'-12% 0px -12%'});io.observe($('form').parentElement);all('[data-nofab]').forEach(e=>io.observe(e))}
+/* сума, що дораховується на очах */
+const Roll=(e,fmt)=>{let v=0,raf=0;return t=>{cancelAnimationFrame(raf);if(still||!v||document.hidden){v=t;e.textContent=fmt(t);return}const a=v;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);v=p<1?a+(t-a)*(1-(1-p)**3):t;e.textContent=fmt(p<1?Math.round(v/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}};
+/* повзунки: тягнути можна з будь-якого місця смуги, гортання сторінки не чіпаємо */
+const track=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');
+const range=r=>{let p=null;const T=30;track(r);r.addEventListener('input',()=>track(r));
+  const set=x=>{const b=r.getBoundingClientRect(),k=clamp((x-b.left-T/2)/(b.width-T),0,1),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null})};
+/* вибір одного з кількох: кнопки з data-<key> */
+const pick=(box,key,fn)=>box.addEventListener('click',e=>{const b=e.target.closest(`[data-${key}]`);if(!b||!box.contains(b))return;all(`[data-${key}]`,box).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key],b)});
+/* запис на день і час: Book({who:[...], hours:[9,19], step:60, closed:[0]}) */
+const DAYS=['нд','пн','вт','ср','чт','пт','сб'],MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const Book=(dBox,tBox,o,on)=>{const now=new Date(),days=[];for(let i=0;days.length<o.days;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(o.closed.includes(d.getDay()))continue;if(!i&&now.getHours()+2>=o.hours[1])continue;days.push(d)}
+  let di=0,time='';const slots=()=>{const a=[];for(let m=o.hours[0]*60;m<=o.hours[1]*60-o.step;m+=o.step){if(days[di].toDateString()===now.toDateString()&&m<(now.getHours()+1)*60)continue;a.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return a};
+  const out=()=>on(time?`${DAYS[days[di].getDay()]}, ${days[di].getDate()} ${MON[days[di].getMonth()]}, ${time}`:'');
+  const times=()=>{const s=slots();if(!s.includes(time))time='';tBox.innerHTML=s.map(t=>`<button type="button" data-time="${t}" aria-pressed="${t===time}">${t}</button>`).join('');out()};
+  dBox.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${!i}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3)}</span></button>`).join('');
+  pick(dBox,'day',i=>{di=+i;times()});pick(tBox,'time',t=>{time=t;out()});times();return{set(d,t){di=d;time=t;all('[data-day]',dBox).forEach((x,i)=>x.setAttribute('aria-pressed',i===d));times()}}};
+/* решту фото вантажимо наперед, щойно відкрився перший екран */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]').filter(i=>i.offsetParent);
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  /* чекають на свою чергу; перевіряємо положення самі, бо після переходу за посиланням спостерігач пропускає закриті блоки */
+  let wait=[],q=false;const look=()=>{q=false;const H=innerHeight*.91;wait=wait.filter(e=>{if(e.getBoundingClientRect().top>H)return true;e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv);return false});if(!wait.length)removeEventListener('scroll',ask)},ask=()=>{if(!q){q=true;requestAnimationFrame(look)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');wait.push(e)})};
+/* поступ гортання через блок, 0..1 */
+const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
+  new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};
+/* програма: набір послуг, який найкраще підходить до бажання і займає весь час */
+const S=C.services,tm=$('tm'),dur=m=>nb(m<60?m+' хв':num(m/60)+' год'),hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let min=C.timeStart,wish=C.wishes[0][0],set=[],at=11*60,price=0,open_=0;
+const best=(T,w)=>{let b=[],bs=-1;for(let k=1;k<1<<S.length;k++){const p=S.filter((s,i)=>k>>i&1),t=p.reduce((a,s)=>a+s.min,0);if(t>T||p.some(s=>s.need&&!p.some(o=>o.id===s.need)))continue;const v=p.reduce((a,s)=>a+s.min*(s[w]+2),0)+p.length;if(v>bs){bs=v;b=p}}return b};
+/* циферблат: повне коло це чотири години */
+const TAU=Math.PI*2,R0=276,pt=(a,r)=>[300+Math.sin(a)*r,300-Math.cos(a)*r].map(n=>n.toFixed(1)).join(' '),arc=(a,b)=>`M${pt(a,R0)}A${R0} ${R0} 0 ${b-a>Math.PI?1:0} 1 ${pt(b,R0)}`,ang=m=>m/240*TAU;
+put($('tick'),`<circle cx="300" cy="300" r="${R0}" class="trk"></circle>`+[...Array(8)].map((_,i)=>`<path d="M${pt(i/8*TAU,R0-(i%2?4:9))}L${pt(i/8*TAU,R0+(i%2?4:9))}" class="tk"></path>`).join(''));
+const ring=m=>{let a=0;put($('seg'),set.map(s=>{const f=a,t=Math.min(a+s.min,m);a+=s.min;return t>f?`<path d="${arc(ang(f)+(f?.035:0),Math.min(ang(t),TAU-.02))}" stroke="${s.color}"></path>`:''}).join(''));$('knob').setAttribute('transform',`translate(${pt(ang(m),R0).replace(' ',',')})`)};
+const rP=Roll($('h-p'),uah),rS=Roll($('p-s'),uah);
+const line=()=>{let t=at;put($('line'),set.map((s,i)=>{const f=t;t+=s.min;return`<li><button type="button" data-ln="${i}" aria-pressed="${i===open_}" style="--c:${s.color};--h:${s.min}"><time>${hm(f)}</time><span><b>${esc(nb(s.name))}</b><small>${esc(nb(s.text))}</small></span><i>${dur(s.min)}<br>${uah(s.price)}</i></button></li>`}).join(''));text($('h-s'),hm(at));text($('p-e'),hm(t));photo()};
+const photo=()=>{const s=set[open_];if(!s)return;const b=$('pw'),cur=b.lastElementChild;if(cur&&cur.dataset.f===s.photo)return;b.insertAdjacentHTML('beforeend',pic(s.photo,s.name,'(max-width:760px) 100vw, 42vw'));const n=b.lastElementChild;n.dataset.f=s.photo;if(cur&&!still){n.animate([{opacity:0,transform:'scale(1.040)'},{opacity:1,transform:'none'}],{duration:600,easing:'ease-out'}).onfinish=()=>cur.remove()}else if(cur)cur.remove()};
+let run=0;const comp=(m,anim)=>{min=m;set=best(m,wish);open_=0;price=set.reduce((a,s)=>a+s.price,0);const last=C.planTo*60;if(at>last)at=last;text($('h-t'),dur(m));rP(price);rS(price);
+  put($('leg'),set.map(s=>`<li style="--c:${s.color}">${esc(nb(s.name))}</li>`).join(''));line();cancelAnimationFrame(run);if(!anim||still){ring(m);return}const t0=performance.now(),f=t=>{const k=clamp((t-t0)/anim,0,1);ring(Math.max(1,m*(1-Math.pow(1-k,3))));if(k<1)run=requestAnimationFrame(f)};ring(1);run=requestAnimationFrame(f)};
+put($('ws'),C.wishes.map(([k,t],i)=>`<button type="button" data-ws="${k}" aria-pressed="${!i}">${esc(t)}</button>`).join(''));
+pick($('ws'),'ws',w=>{wish=w;comp(min,500)});range(tm);tm.value=min;track(tm);tm.addEventListener('input',()=>{if(+tm.value!==min)comp(+tm.value)});
+/* ручку можна тягнути по колу */
+const kn=$('knob'),ck=$('clk');let drag=false;kn.addEventListener('pointerdown',e=>{drag=true;kn.setPointerCapture(e.pointerId);e.preventDefault()});kn.addEventListener('pointermove',e=>{if(!drag)return;const r=ck.getBoundingClientRect();let a=Math.atan2(e.clientX-r.left-r.width/2,r.top+r.height/2-e.clientY);if(a<0)a+=TAU;let m=Math.round(a/TAU*8)*30;if(min>=180&&m<=60)m=240;if(min<=60&&m>=180)m=30;m=clamp(m,30,240);if(m!==min){comp(m);tm.value=m;track(tm)}});for(const x of['pointerup','pointercancel'])kn.addEventListener(x,()=>drag=false);
+comp(min,PREVIEW?0:1900);
+const step=d=>{at=clamp(at+d,C.planFrom*60,C.planTo*60);line()};$('h-m').onclick=()=>step(-30);$('h-q').onclick=()=>step(30);
+$('line').addEventListener('click',e=>{const b=e.target.closest('[data-ln]');if(!b)return;open_=+b.dataset.ln;all('[data-ln]').forEach(x=>x.setAttribute('aria-pressed',x===b));photo()});
+put($('menu'),C.menu.map(m=>`<article>${pic(C.photos[m.photo],m.alt,'(max-width:760px) 100vw, 46vw')}<div><h3 class="d">${esc(m.title)}</h3><ul>${m.items.map(([n,t,p])=>`<li><span>${esc(nb(n))}<small>${nb(t+' хв')}</small></span><b>${uah(p)}</b></li>`).join('')}</ul></div></article>`).join(''));
+put($('visit'),C.visit.map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));put($('wait'),C.wait.map(t=>`<li>${esc(nb(t))}</li>`).join(''));
+/* запис */
+var extra='',who=C.booking.who[0],slot='';
+put($('b-who'),C.booking.who.map((w,i)=>`<button type="button" data-who="${esc(w)}" aria-pressed="${!i}">${esc(w)}</button>`).join(''));
+function booked(){setSum(nb([extra,slot&&who+', '+slot].filter(Boolean).join('. ')))}
+$('p-go').onclick=()=>{$('f-service').value=C.formServices[0];extra=`${dur(min)}, початок о ${hm(at)}: ${set.map(s=>s.name.toLowerCase()).join(', ')}, ${uah(price)}`;booked();$('zapys').scrollIntoView()};
+$('sum-x').addEventListener('click',()=>{extra=''});pick($('b-who'),'who',w=>{who=w;if(slot)booked()});Book($('b-days'),$('b-time'),C.booking,t=>{slot=t;if(slot||extra)booked();else setSum('')});
+appear([['h2','words'],['#menu img','wipe'],['#menu li','rise',4],['.visit>img','wipe'],['#visit li','rise',3],['#wait li','rise',4],['.fm','rise']]);
+}
+</script>
+
+
+
+</body></html>

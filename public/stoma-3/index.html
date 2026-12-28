@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<title>Сімейна стоматологія у Львові, дитячий стоматолог | Всі свої</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/rubik.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/rodyna-tel-860.webp" media="(max-width:760px)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/rodyna-1400.webp" media="(min-width:761px)" imagesrcset="foto/rodyna-1400.webp 1400w, foto/rodyna.webp 2200w" imagesizes="100vw">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Всі свої",
+  phone: "067 000 00 00",
+  hours: "щодня 8:00–20:00",
+  address: "Львів, адреса клініки",
+  links: { Instagram: "", Telegram: "", Viber: "" },   // порожні посилання не показуються
+  colors: { page: "#ffffff", ink: "#0f2d45", mute: "#4a6478", plane: "#dceefa", sky: "#dceefa", line: "#c6dae8", field: "#86a2b6", btn: "#c23f28", onbtn: "#ffffff", btnh: "#a2311d", sun: "#ffd9a0" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,                           // false, коли сайт уже для справжнього клієнта
+  demoNote: "Зразок сайту. Назва, телефон, ціни, знижка й години прийому умовні, фото з Unsplash.",
+  demoWorks: "У зразку стоїть фото з Unsplash. На вашому сайті тут буде ваш кабінет.",
+
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/stoma-3/", type: "Dentist",
+    title: "Сімейна стоматологія у Львові, дитячий стоматолог | Всі свої",
+    description: "Сімейна стоматологія у Львові: діти від першого зуба, дорослі й старші батьки. Складіть один візит на всю родину і побачите час та ціну.",
+    business: { street: "", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], opens: "08:00", closes: "20:00" }
+  },
+
+  photos: { hero: "foto/rodyna.webp", heroPhone: "foto/rodyna-tel.webp", first: "foto/khlopchyk.webp", room: "foto/kabinet.webp" },
+  title: "Стоматологія, куди йдуть усією родиною",
+  lead: "Поки дитина знайомиться з лікарем, батьки вже на чистці. Один візит замість чотирьох.",
+  cta: "Записатися",
+  heroSecond: "Скласти візит",
+
+  planTitle: "Складіть один візит на всіх",
+  planLead: "Додайте, хто прийде. Порахуємо, скільки часу це займе у двох кабінетах і скільки коштує.",
+  // хто: назва, вік, що робимо, хвилини, ціна, скільки стоїть на початку, колір смуги
+  people: [
+    { name: "Дорослий", age: "", what: "огляд і чистка", min: 60, price: 1600, n: 2, color: "#0f2d45", ink: "#ffffff" },
+    { name: "Малюк", age: "до 6 років", what: "знайомство й огляд", min: 30, price: 300, n: 1, color: "#ffd9a0", ink: "#0f2d45" },
+    { name: "Школяр", age: "7–12 років", what: "огляд і м'яка чистка", min: 40, price: 900, n: 1, color: "#f4a48f", ink: "#0f2d45" },
+    { name: "Підліток", age: "13–17 років", what: "огляд, чистка, прикус", min: 50, price: 1100, n: 0, color: "#7fb8dc", ink: "#0f2d45" },
+    { name: "Бабуся чи дідусь", age: "", what: "огляд, чистка, протези", min: 60, price: 1500, n: 0, color: "#b9d3bd", ink: "#0f2d45" }
+  ],
+  maxPeople: 7,
+  familyFrom: 3, familyOff: 10,          // знижка у відсотках, якщо прийшло стільки людей або більше. 0 = без знижки
+  startHour: 10,
+  planNote: "Час і ціна орієнтовні. Якщо комусь треба лікування, лікар скаже окремо і нічого не почне без вашої згоди.",
+
+  ageTitle: "Що відбувається із зубами за віком",
+  // baby, adult: скільки молочних і постійних зубів
+  ages: [
+    { at: "6 місяців", photo: "foto/v0.webp", baby: 2,  adult: 0,  text: "З'являється перший зуб. Це й привід для першого візиту: лікар покаже, як чистити й чим.", doing: "Консультація, 20 хвилин" },
+    { at: "3 роки",    photo: "foto/v1.webp", baby: 20, adult: 0,  text: "Усі молочні вже на місці. Карієс у них росте швидко, тому дивимося двічі на рік.", doing: "Огляд і фторування" },
+    { at: "6 років",   photo: "foto/v2.webp", baby: 20, adult: 4,  text: "За молочними виросли перші постійні. Їх часто плутають із молочними й не лікують, а вони на все життя.", doing: "Герметизація, щоб не було карієсу" },
+    { at: "9 років",   photo: "foto/v3.webp", baby: 12, adult: 12, text: "Половина зубів уже постійна. Видно, чи всім вистачає місця.", doing: "Огляд ортодонта" },
+    { at: "18 років і далі", photo: "foto/v4.webp", baby: 0, adult: 32, text: "Усі постійні, часом із зубами мудрості. Далі головне не пропускати чистку.", doing: "Огляд і чистка двічі на рік" }
+  ],
+  ageStart: 2,
+
+  firstTitle: "Перший візит без сліз",
+  steps: [
+    ["Спершу дивимося крісло", "Дитина катається на ньому, рахує лампи, тримає дзеркальце. Лікувати ніхто не поспішає."],
+    ["Потім рахуємо зуби", "Лікар називає кожен зуб і записує в картку. Мама або тато поруч увесь час."],
+    ["Тоді вирішуємо", "Якщо треба лікувати, домовляємося про окремий день. Якщо дитина не готова, приходимо ще раз безкоштовно."]
+  ],
+
+  pricesTitle: "Ціни для малих і дорослих",
+  prices: [
+    { name: "Дітям", rows: [["Перше знайомство", "300 грн"], ["Пломба на молочний зуб", "від 900 грн"], ["Герметизація одного зуба", "600 грн"], ["М'яка чистка", "900 грн"], ["Фторування", "500 грн"], ["Довідка для школи чи садка", "150 грн"]] },
+    { name: "Дорослим", rows: [["Огляд, знімок і план", "400 грн"], ["Професійна чистка", "1 600 грн"], ["Пломба", "від 1 400 грн"], ["Лікування каналу", "від 1 900 грн"], ["Коронка", "від 7 500 грн"], ["Імплант", "від 13 000 грн"]] }
+  ],
+
+  faqTitle: "Питають батьки",
+  faq: [
+    ["З якого віку приводити дитину?", "Від першого зуба, зазвичай це 6–8 місяців. Далі двічі на рік."],
+    ["Чи треба лікувати молочні зуби?", "Так. Карієс із молочного зуба переходить на постійний, який росте під ним."],
+    ["Чи можна бути поруч із дитиною?", "Так, увесь час. Крісло для мами або тата стоїть поруч."],
+    ["Що робити, якщо дитина боїться?", "Скажіть нам під час запису. Перший візит зробимо тільки ознайомчим, без жодних інструментів."],
+    ["Чи всі мають прийти в один день?", "Ні. Але разом швидше, і від трьох людей діє сімейна знижка."]
+  ],
+
+  privacy: [
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон, хто прийде, бажаний день і час.",
+    "Дані потрібні, щоб передзвонити вам і підтвердити запис. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+
+  formTitle: "Коли вам зручно?",
+  formLead: "Оберіть день і час. Адміністратор передзвонить і підтвердить запис на всіх.",
+  booking: { days: 12, hours: [8, 20], step: 60, closed: [] },   // closed: 0 = неділя, 6 = субота
+  formPick: "Хто прийде",
+  formServices: ["Уся родина", "Дитина", "Дорослий", "Гострий біль"],
+  formTimes: [],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  formDone: "Адміністратор передзвонить протягом 15 хвилин у робочий час і підтвердить запис."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/rodyna.webp":[2200,1086,1400,"UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JbACdMoMYNcAAojcj730IbNrKEMY4AP5T7tPZo6Eu6ZXKqUW4ldYBg1BjSeJiJdineG9RPOIyfsQHA4GteusS7l+MF/7dFqdGxi9oFHZpORgSWqH33CV6YuPJrcZz9hvy/SV7/i2fB1uZ63R+Pw3/nnPAAA=="],"foto/rodyna-tel.webp":[1300,966,860,"UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoUAA8APu1iqU2ppaOiMAgBMB2JbACdMoR4PoFGtf9gDNlUtwN+b7GWrtsiAAD8rGsPhUb8mxrD2s+j9GLbvr7/8OyynbNNX5xxFHekm5c9StH9NZuF55g43SJOlxhlqsZimuCoQNeoGrm5zi6m620r0bXLTrciRaBHc3NysQY/5ttsA5v6N48dnO8To0iyFUsCNBkYrj7p6ySs0nGZ4W11weJlS4XAAAA="],"foto/v0.webp":[1200,1023,760,"UklGRroAAABXRUJQVlA4IK4AAADQBACdASoUABEAPu1wsFIppiSiqAgBMB2JQBb3AiC4JkK9E4MYFyENcOPsJ9o8AAD+3fvp8GyvTmlOtl9btA64dsZ6kOYOLojXEwrbIZkzCXXyDUIH2bifYvPncePPxWrusTVqg35LY79MZ5FKv8gGMI9D7a1pHXsH1I8jezEQxzSBprZdjwrRgOyLtW36dn6/qaKnCq3akd/ipyH+gAWOpNXPDBwEze5aKNO3YAA="],"foto/v1.webp":[1200,1291,760,"UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABYAPu1sq1EppaOiqAqpMB2JQAAFKAYvF66yd7zOSr0UnTv5ICMw9YWAAP7qw9qDEa4GuaX4Wi+YcvtOlIqA9lncGnst8FRFIPOwNAmL07V99lcIoRNTt5S29l0IfWI51U5epPs4hS7vFtL9+VGfvdEvmGyJGvOxi2W249BIS1/L2hZo35UwH77U9/iEcLnB+NLW3WEL/vnk1T5p7SSvIT7c2ZoKO6kvHT+I4nAAAA=="],"foto/v2.webp":[1200,1405,760,"UklGRvgAAABXRUJQVlA4IOwAAABwBgCdASoUABcAPu1qr1CppaQiqAqpMB2JbACdMoSER9IpAM8E0EEcvySxl9busKp/s/Axe+1+Ea6QYgAAzduNCdnTL+1Ql3ZM2TGeLAkAdQAp3WIJlL2Ka9i9YD0YYx0EfqL0vYiDzzh35JtCxGmZz4RxFSOsFpDvTCfLsXlfBA7plMtelxlcKiS2cHDgST4cGTmXgcGoJ5+6Kd9F6h3ne5oUtttNTPS4i609z9FJ5TRaF2UvfW4DCdu2bu2h19w3qlLSpRLR7keIePJLicU0jmQ/yoO6eq9KasLgCiTOTJ6JbN9/B+fOGfjgAA=="],"foto/v3.webp":[1200,1083,760,"UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoUABIAPu1ur1IppiQiqAgBMB2JYwC06A0xYjVAB5b330OQfOeBTEE6pF32iwAA/ulN4wYuJGVLyglXq1ZwY7biqpy2HP+iq0JNEpxEiNlxN1NtdGu+qMSUU6d0NiEngo1LLTmtVrkfxdvOsAus5FftIXYx+JZnHSeE9leNS93m2iv3p+AwEzgGo8J2aBnmNhSTRmtHEoAg8AWqxGdSdidyw9PWQMEisNYUyDXG+AQJ4kz6wEbz/2D5UKXBAAAA"],"foto/v4.webp":[1200,1326,760,"UklGRrwAAABXRUJQVlA4ILAAAADQBQCdASoUABYAPu1usFIppiSiqAgBMB2JagCdMoPJ5BYhKWKKScARd4vCPsZN/n/lwM1KlLkAAM42jXDEs7eh+spTUxsVgJEkAg6uHRi9xuzCkbGcUCazLc0uCstm5q1eRRpA4IDj+aMtnDs0E3pt4GzDuh5bIdv/iAIEnHKzsqKFI4+KiYIpCf4tbdtovMjGVA+jMKLCtaIXsWI5tiAM4vme56KF2/HaG/yManEAAA=="],"foto/kabinet.webp":[1700,1134,900,"UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBdgBFHxfT0G+jGurEN5gAD8y4pgXIcsfZQWDBibwFnGY22DxCpbuIf/CFRrnri44DkfsppuBw5Ilt3OATab9qYrMgLOkpIeNJnSHCzhpFm2kGZmnj65yhy3gYgjov+8bucSzVm+XAlWbQAAAA=="],"foto/khlopchyk.webp":[1500,1055,860,"UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JQBdmUJclHGALVpo89eDT6s8agAD813Ryrch/XXyTR7PuQxeVzlPmhtVa71JhgGG8z59Q+WYLEl9lOjZktWk5/DSKuJqNgevefvlijjnhVqsn9N3PYD2MLoiMnc4qb9PC4H3b2q3U/UbGBw4wAA=="]};
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('intro')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:var(--dw,600);margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,84px);line-height:1.02;letter-spacing:var(--ls,-.02em)}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:var(--ls,-.02em)}
+h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8vw,124px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border:0;border-radius:var(--r,4px);background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+.btn:active{opacity:.82}@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){.btn.o:hover{background:var(--ink);color:var(--page)}}
+.link{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--page)}
+header.top .in{display:flex;align-items:center;gap:34px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
+.logo{font-family:var(--disp);font-weight:var(--dw,600);font-size:24px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:28px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}header.top .btn{min-height:46px;padding:4px 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:var(--r,4px);background:var(--card,#fff);color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:var(--bad,#b3261e);outline-color:var(--bad,#b3261e)}.err{color:var(--bad,#b3261e);font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.chips button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 18px;border-radius:var(--rc,var(--r,4px));border:1px solid var(--field);background:none;cursor:pointer;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked),.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}form small button{padding:12px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:progress}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--plane);border-radius:var(--r,4px);font-size:16px;line-height:1.4}.sum button{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 26px 0;color:var(--mute);max-width:62ch;font-size:18px}.faq [open]>p{animation:up .4s}
+#pryv{border:0;border-radius:var(--r,4px);width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:var(--card,#fff);color:var(--ink)}#pryv::backdrop{background:#0c0c0cb3}#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+/* повзунок */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(currentColor,currentColor) 0/var(--v,50%) 100% no-repeat,var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-progress{height:3px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;border:0;background:var(--thumb,var(--ink));box-shadow:0 1px 6px #0004}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--thumb,var(--ink))}
+.rg{display:grid;gap:0}.rg>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rg b{font-family:var(--disp);font-weight:var(--dw,600);font-size:22px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{padding:56px 0 40px}.foot .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}.foot #note{flex-basis:100%;margin-top:18px;font-size:15px;opacity:.75;max-width:80ch}.foot .links{display:flex;gap:20px}
+.fab{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:760px){
+html{--hh:60px}.in{width:calc(100% - 40px)}.band{padding-block:62px}
+header.top .in{height:60px;gap:16px}header.top .btn{display:none}.logo{font-size:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}form .btn,.done .btn{width:100%}form{gap:18px}
+#times,#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#times label,#via label{padding:6px;min-height:50px;text-align:center}
+.faq summary{padding:18px 0}.faq details p{padding-right:20px;font-size:17px}h2{font-size:clamp(30px,8.6vw,40px)}
+.foot{padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px))}.foot .in{display:grid;justify-items:start;gap:4px}
+.fab{position:fixed;z-index:29;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:var(--rf,50%);box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f}.fab a:active{opacity:.85}
+.fab .fc{display:flex;align-items:center;gap:9px;width:auto;padding:0 20px 0 16px;border-radius:var(--rf,29px);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--fabc,#fff);color:var(--fabi,var(--ink))}.fab .ft{background:var(--call,var(--btn));color:var(--oncall,var(--onbtn))}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--call,var(--btn));opacity:0;animation:ring 2.2s 6s 4}
+.hero .go{display:none}
+html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.wipe{clip-path:inset(0 100% 0 0)}.rv.wipe.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+.rv.up2{clip-path:inset(100% 0 0)}.rv.up2.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+:root{--disp:"Rubik","Rubik z",system-ui,sans-serif;--text:"Rubik","Rubik z",system-ui,sans-serif;--dw:600;--ls:-.035em;--r:16px;--rc:30px;--fabc:#fff}
+.btn{border-radius:30px}.m{color:var(--mute);font-size:15px;line-height:1.5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.03em}.logo svg{color:var(--btn)}.foot .logo{font-size:30px}
+header.top,.hero{background:var(--sky)}
+.hero{padding-top:clamp(18px,3vh,44px);overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px clamp(30px,5vw,90px);align-items:end}
+h1{font-size:clamp(42px,6vw,104px);line-height:.98;letter-spacing:-.045em}.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.ph{margin-top:clamp(24px,4vh,46px);background:linear-gradient(var(--sky) 50%,#fff 50%)}.ph img{width:100%;aspect-ratio:2200/1085;object-fit:cover;background:none!important}
+@property --a{syntax:"<percentage>";inherits:true;initial-value:0%}@property --b{syntax:"<percentage>";inherits:true;initial-value:0%}@property --c{syntax:"<percentage>";inherits:true;initial-value:0%}@property --e4{syntax:"<percentage>";inherits:true;initial-value:0%}
+.faces{animation:faces 2.7s both}.faces img{--m:radial-gradient(circle farthest-corner at 28.5% 42%,#000 var(--a),#0000 calc(var(--a) + .15%)),radial-gradient(circle farthest-corner at 47% 51%,#000 var(--b),#0000 calc(var(--b) + .15%)),radial-gradient(circle farthest-corner at 73% 78%,#000 var(--c),#0000 calc(var(--c) + .15%)),radial-gradient(circle farthest-corner at 78% 34%,#000 var(--e4),#0000 calc(var(--e4) + .15%));-webkit-mask:var(--m);mask:var(--m)}
+@keyframes faces{0%{--a:0%;--b:0%;--c:0%;--e4:0%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}16%{--a:12%;--b:0%;--c:0%;--e4:0%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}28%{--a:12%;--b:11%;--c:0%;--e4:0%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}40%{--a:12%;--b:11%;--c:12%;--e4:0%;animation-timing-function:cubic-bezier(.3,1.5,.5,1)}52%,64%{--a:12%;--b:11%;--c:12%;--e4:12%;animation-timing-function:cubic-bezier(.6,0,.3,1)}100%{--a:105%;--b:105%;--c:105%;--e4:105%}}
+.intro .hero .in>*{animation:up .7s cubic-bezier(.2,.7,.2,1) both}.intro .hero .ht{animation-delay:.15s}
+.plan .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(36px,6vw,100px);align-items:center}.pl .lead{margin-top:18px;color:var(--mute);max-width:42ch}
+#who{list-style:none;margin:28px 0 0;padding:0}#who li{display:flex;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}#who li>i{flex:none;width:14px;height:42px;border-radius:7px}#who li>div:nth-child(2){flex:1;line-height:1.3}#who b{display:block;font-weight:600;font-size:19px}#who span{color:var(--mute);font-size:15px}
+.st{display:flex;align-items:center;gap:4px}.st button{width:46px;height:46px;border:0;border-radius:50%;background:var(--sky);font-size:24px;line-height:1;display:grid;place-items:center;transition:background .2s}.st button:disabled{opacity:.45;cursor:default}.st button:active{background:var(--line)}.st output{width:34px;text-align:center;font-weight:600;font-size:21px}
+.plan .card{background:var(--sky);border-radius:32px;padding:clamp(22px,2.8vw,42px)}.lanes{display:grid;gap:16px}.ln small{display:block;margin-bottom:7px;font-size:15px}.ln>div{position:relative;height:76px;border-radius:14px;background:#fff;overflow:hidden}
+.ln span{position:absolute;top:0;bottom:0;padding:12px 6px 0 12px;border-radius:14px;box-shadow:inset 0 0 0 2px #fff;overflow:hidden;line-height:1.25;animation:pop .45s cubic-bezier(.2,1.2,.4,1)}.ln span b{display:block;font-weight:600;font-size:16px;white-space:nowrap}.ln em{font-style:normal;font-size:14px;opacity:.9;white-space:nowrap}@keyframes pop{from{transform:scaleX(.3);opacity:0;transform-origin:0 50%}}
+.ax{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:-6px}
+.tot{display:grid;grid-template-columns:.8fr 1fr;gap:20px;margin:26px 0 22px}.tot span{display:block;font-size:15px;color:var(--mute)}.tot b{font-size:clamp(25px,2.7vw,42px);letter-spacing:-.04em;line-height:1.15;white-space:nowrap}.card .btn{width:100%}.card .btn:disabled{opacity:.5}.card .m{margin-top:16px}
+.age{padding-top:0}.ag{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,6vw,100px);align-items:center;margin-top:36px}.im{position:relative;aspect-ratio:1/1;border-radius:32px;overflow:hidden;background:var(--sky)}.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .5s,transform 1s}.im .is{opacity:1;transform:none}
+.cnt{margin-top:30px;font-size:clamp(26px,2.8vw,42px);letter-spacing:-.035em;line-height:1.1}.teeth{display:grid;grid-template-columns:repeat(16,1fr);gap:7px 5px;margin:22px 0 10px}.teeth svg{width:100%;overflow:visible}.teeth path{fill:#fff;stroke:var(--line);stroke-width:1.5;transition:fill .4s,stroke .4s}.teeth .a path{fill:var(--ink);stroke:var(--ink)}.teeth .b path{fill:var(--btn);stroke:var(--btn)}
+.leg{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}.leg i{width:12px;height:12px;border-radius:50%;background:var(--btn)}.leg .a{margin-left:14px;background:var(--ink)}
+.tx{margin-top:22px;font-size:19px;max-width:46ch;min-height:4.7em}.do{margin-top:16px;font-weight:600}
+.first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--sun)}.first>img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:42% 40%}.fi{align-self:center;padding:clamp(56px,7vw,110px) max(40px,calc((100vw - 1400px)/2)) clamp(56px,7vw,110px) clamp(32px,5vw,88px)}
+#steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px}#steps p{margin-top:6px;max-width:44ch}
+#prices{display:grid;grid-template-columns:1fr 1fr;gap:40px clamp(36px,6vw,100px);margin-top:36px}#prices h3{font-size:28px;padding-bottom:12px;color:var(--btn)}#prices ul{list-style:none;margin:0;padding:0}#prices li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:17px 0;border-top:1px solid var(--line);font-size:19px;line-height:1.3}#prices b{flex:none;font-weight:600}
+.room{padding-bottom:20px}.room img{width:100%;height:clamp(300px,46vw,680px);object-fit:cover;object-position:50% 60%}.room .m{margin-top:12px}
+.book{background:var(--sky)}.book .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,5vw,84px);align-items:start}.bk .lead{margin-top:16px;color:var(--mute)}.bk .chips button{background:#fff;border-color:#fff}.bk .chips [aria-pressed=true]{background:var(--ink)}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 16px;padding:2px}.days::-webkit-scrollbar{display:none}.days button{flex:none;display:grid;justify-items:center;gap:1px;width:74px;padding:11px 0 12px;border:0;border-radius:20px;background:#fff;line-height:1.2}.days b{font-weight:600;font-size:25px}.days small,.days span{font-size:14px;color:var(--mute)}.days [aria-pressed=true]{background:var(--ink);color:#fff}.days [aria-pressed=true] *{color:inherit}
+.fm{background:#fff;border-radius:32px;padding:clamp(22px,3vw,44px)}
+.fq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 80px}
+.foot{background:var(--ink);color:#fff}
+@media(max-width:760px){
+h1{font-size:clamp(38px,10.6vw,48px)}.hero{padding-top:10px}.hero .in{display:contents}.hero{display:flex;flex-direction:column}.hero h1{margin:0 20px}.ph{margin-top:20px;background:none}.ph img{aspect-ratio:1738/1291}.ht{padding:22px 20px 40px;background:var(--sky)}.go .btn{flex:1 1 100%}.go .o{display:none}
+.faces img{--m:radial-gradient(circle farthest-corner at 22% 35%,#000 var(--a),#0000 calc(var(--a) + .15%)),radial-gradient(circle farthest-corner at 45.5% 43%,#000 var(--b),#0000 calc(var(--b) + .15%)),radial-gradient(circle farthest-corner at 78.5% 65%,#000 var(--c),#0000 calc(var(--c) + .15%)),radial-gradient(circle farthest-corner at 85% 28%,#000 var(--e4),#0000 calc(var(--e4) + .15%))}
+.plan .in,.ag,.book .in,.fq,.first,#prices{grid-template-columns:minmax(0,1fr)}.plan .card{margin-inline:-8px;border-radius:26px}.ln span{padding-left:9px}.ln span b{font-size:14px}.ln em{font-size:13px}#who li{gap:12px}#who b{font-size:18px}.st button{width:44px;height:44px}.st output{width:28px}
+.ag{gap:22px;margin-top:24px}.im{border-radius:26px}.teeth{gap:6px 3px}.cnt{margin-top:22px}.tx{font-size:18px;min-height:4.7em}#a-tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}#a-tabs button{flex:none}
+.first>img{height:auto;min-height:0;aspect-ratio:1.15}.fi{padding:36px 20px 52px}#prices{gap:44px}#prices li{font-size:18px;padding:15px 0}
+.days{margin-inline:-20px;padding-inline:20px}.hours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.hours button{padding:4px}.fm{margin-inline:-8px;border-radius:26px}
+}
+@font-face{font-family:"Rubik";font-weight:400 700;font-style:normal;font-display:swap;src:url(shryft/rubik.woff2) format("woff2")}
+@font-face{font-family:"Rubik z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:103.9%;ascent-override:90.0%;descent-override:24.1%;line-gap-override:0%}
+</style>
+<meta name="description" content="Сімейна стоматологія у Львові: діти від першого зуба, дорослі й старші батьки. Складіть один візит на всю родину і побачите час та ціну."><meta name="theme-color" content="#ffffff"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Всі свої"><meta property="og:title" content="Сімейна стоматологія у Львові, дитячий стоматолог | Всі свої"><meta property="og:description" content="Сімейна стоматологія у Львові: діти від першого зуба, дорослі й старші батьки. Складіть один візит на всю родину і побачите час та ціну."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"Dentist","name":"Всі свої","description":"Сімейна стоматологія у Львові: діти від першого зуба, дорослі й старші батьки. Складіть один візит на всю родину і побачите час та ціну.","telephone":"+380670000000","address":{"@type":"PostalAddress","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"20:00"}],"url":"https://mrfrocor.github.io/Test-base/stoma-3/","image":"https://mrfrocor.github.io/Test-base/stoma-3/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/stoma-3/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/stoma-3/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/stoma-3/"></head>
+<body>
+<a class="skip" href="#vizyt">До змісту</a>
+<header class="top"><div class="in"><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 4C5 4 2 11 4.500 20c1.300 5 2.300 6 3.500 13 1 6 2 10 5 10 3.500 0 3-6 4.800-12 1-3 2-4.500 6.200-4.500s5.200 1.500 6.200 4.500C32 37 31.500 43 35 43c3 0 4-4 5-10 1.200-7 2.200-8 3.500-13C46 11 43 4 34 4c-4 0-6 2-10 2s-6-2-10-2z" fill="currentColor"></path><path d="M16 16c4.500 5.500 11.500 5.500 16 0" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"></path></svg><span data-t="name">Всі свої</span></a>
+<nav aria-label="Розділи"><a href="#vizyt">Скласти візит</a><a href="#vik">За віком</a><a href="#ciny">Ціни</a><a href="#pytannia">Питання</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zapys" data-t="cta">Записатися</a></div></header>
+<main id="top">
+<section class="hero"><div class="in"><h1 data-t="title">Стоматологія, куди йдуть усією родиною</h1><div class="ht"><p class="lead" data-t="lead">Поки дитина знайомиться з&nbsp;лікарем, батьки вже на&nbsp;чистці. Один візит замість чотирьох.</p><div class="go"><a class="btn" href="#vizyt" data-t="heroSecond">Скласти візит</a><a class="btn o" data-telh="" href="tel:+380670000000">Подзвонити</a></div></div></div>
+<div class="ph" id="ph"><picture><source media="(max-width:760px)" id="hero-s" srcset="foto/rodyna-tel-860.webp 860w, foto/rodyna-tel.webp 1300w" sizes="(min-resolution:2.5dppx) 66vw, 100vw"><img data-p="hero" id="hero-i" data-s="100vw" alt="Мама, тато і дві доньки сміються просто неба" fetchpriority="high" src="foto/rodyna.webp" width="2200" height="1086" srcset="foto/rodyna-1400.webp 1400w, foto/rodyna.webp 2200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, 100vw" style="background:url(data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACwBACdASoUAAoAPu1iqU2ppaOiMAgBMB2JbACdMoMYNcAAojcj730IbNrKEMY4AP5T7tPZo6Eu6ZXKqUW4ldYBg1BjSeJiJdineG9RPOIyfsQHA4GteusS7l+MF/7dFqdGxi9oFHZpORgSWqH33CV6YuPJrcZz9hvy/SV7/i2fB1uZ63R+Pw3/nnPAAA==) 50%/cover" decoding="async"></picture></div></section>
+<section class="band plan" id="vizyt" data-nofab=""><div class="in"><div class="pl"><h2 data-t="planTitle">Складіть один візит на&nbsp;всіх</h2><p class="lead" data-t="planLead">Додайте, хто прийде. Порахуємо, скільки часу це&nbsp;займе у&nbsp;двох кабінетах і&nbsp;скільки коштує.</p><ul id="who"><li><i style="background:#0f2d45"></i><div><b>Дорослий</b><span>огляд і&nbsp;чистка</span></div><div class="st"><button type="button" data-w="0" data-d="-1" aria-label="Дорослий: менше">−</button><output id="w-0">2</output><button type="button" data-w="0" data-d="1" aria-label="Дорослий: більше">+</button></div></li><li><i style="background:#ffd9a0"></i><div><b>Малюк</b><span>до&nbsp;6 років, знайомство й&nbsp;огляд</span></div><div class="st"><button type="button" data-w="1" data-d="-1" aria-label="Малюк: менше">−</button><output id="w-1">1</output><button type="button" data-w="1" data-d="1" aria-label="Малюк: більше">+</button></div></li><li><i style="background:#f4a48f"></i><div><b>Школяр</b><span>7–12 років, огляд і&nbsp;м'яка чистка</span></div><div class="st"><button type="button" data-w="2" data-d="-1" aria-label="Школяр: менше">−</button><output id="w-2">1</output><button type="button" data-w="2" data-d="1" aria-label="Школяр: більше">+</button></div></li><li><i style="background:#7fb8dc"></i><div><b>Підліток</b><span>13–17 років, огляд, чистка, прикус</span></div><div class="st"><button type="button" data-w="3" data-d="-1" aria-label="Підліток: менше" disabled="">−</button><output id="w-3">0</output><button type="button" data-w="3" data-d="1" aria-label="Підліток: більше">+</button></div></li><li><i style="background:#b9d3bd"></i><div><b>Бабуся чи&nbsp;дідусь</b><span>огляд, чистка, протези</span></div><div class="st"><button type="button" data-w="4" data-d="-1" aria-label="Бабуся чи дідусь: менше" disabled="">−</button><output id="w-4">0</output><button type="button" data-w="4" data-d="1" aria-label="Бабуся чи дідусь: більше">+</button></div></li></ul></div>
+<div class="card"><div class="lanes" id="lanes" role="img" aria-label="Розклад: Дорослий 60 хв, Дорослий 60 хв, Школяр 40 хв, Малюк 30 хв"><div class="ln"><small>Кабінет 1</small><div><span style="left:0.00%;width:60.00%;background:#0f2d45;color:#ffffff"><b>Дорослий</b><em>60 хв</em></span><span style="left:60.00%;width:40.00%;background:#f4a48f;color:#0f2d45"><b>Школяр</b><em>40 хв</em></span></div></div><div class="ln"><small>Кабінет 2</small><div><span style="left:0.00%;width:60.00%;background:#0f2d45;color:#ffffff"><b>Дорослий</b><em>60 хв</em></span><span style="left:60.00%;width:30.00%;background:#ffd9a0;color:#0f2d45"><b>Малюк</b><em>30 хв</em></span></div></div><div class="ax"><span>10:00</span><span>10:50</span><span>11:40</span></div></div><div class="tot"><div><span>Час на всіх</span><b class="d" id="p-t">1 год 40 хв</b></div><div><span id="p-o">Разом, зі знижкою 10%</span><b class="d" id="p-s">3&nbsp;960&nbsp;грн</b></div></div><button class="btn" type="button" id="p-go">Записати всіх разом</button><p class="m" data-t="planNote">Час і&nbsp;ціна орієнтовні. Якщо комусь треба лікування, лікар скаже окремо і&nbsp;нічого не&nbsp;почне без вашої згоди.</p></div></div></section>
+<section class="band age" id="vik"><div class="in"><h2 data-t="ageTitle">Що&nbsp;відбувається із&nbsp;зубами за&nbsp;віком</h2><div class="ag"><div class="im" id="a-img"><img src="foto/v0.webp" alt="6 місяців" width="1200" height="1023" srcset="foto/v0-760.webp 760w, foto/v0.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAADQBACdASoUABEAPu1wsFIppiSiqAgBMB2JQBb3AiC4JkK9E4MYFyENcOPsJ9o8AAD+3fvp8GyvTmlOtl9btA64dsZ6kOYOLojXEwrbIZkzCXXyDUIH2bifYvPncePPxWrusTVqg35LY79MZ5FKv8gGMI9D7a1pHXsH1I8jezEQxzSBprZdjwrRgOyLtW36dn6/qaKnCq3akd/ipyH+gAWOpNXPDBwEze5aKNO3YAA=) 50%/cover" loading="lazy" decoding="async"><img src="foto/v1.webp" alt="3 роки" width="1200" height="1291" srcset="foto/v1-760.webp 760w, foto/v1.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAAAQBQCdASoUABYAPu1sq1EppaOiqAqpMB2JQAAFKAYvF66yd7zOSr0UnTv5ICMw9YWAAP7qw9qDEa4GuaX4Wi+YcvtOlIqA9lncGnst8FRFIPOwNAmL07V99lcIoRNTt5S29l0IfWI51U5epPs4hS7vFtL9+VGfvdEvmGyJGvOxi2W249BIS1/L2hZo35UwH77U9/iEcLnB+NLW3WEL/vnk1T5p7SSvIT7c2ZoKO6kvHT+I4nAAAA==) 50%/cover" loading="lazy" decoding="async"><img src="foto/v2.webp" alt="6 років" class="is" width="1200" height="1405" srcset="foto/v2-760.webp 760w, foto/v2.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBgCdASoUABcAPu1qr1CppaQiqAqpMB2JbACdMoSER9IpAM8E0EEcvySxl9busKp/s/Axe+1+Ea6QYgAAzduNCdnTL+1Ql3ZM2TGeLAkAdQAp3WIJlL2Ka9i9YD0YYx0EfqL0vYiDzzh35JtCxGmZz4RxFSOsFpDvTCfLsXlfBA7plMtelxlcKiS2cHDgST4cGTmXgcGoJ5+6Kd9F6h3ne5oUtttNTPS4i609z9FJ5TRaF2UvfW4DCdu2bu2h19w3qlLSpRLR7keIePJLicU0jmQ/yoO6eq9KasLgCiTOTJ6JbN9/B+fOGfjgAA==) 50%/cover" loading="lazy" decoding="async"><img src="foto/v3.webp" alt="9 років" width="1200" height="1083" srcset="foto/v3-760.webp 760w, foto/v3.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABQBQCdASoUABIAPu1ur1IppiQiqAgBMB2JYwC06A0xYjVAB5b330OQfOeBTEE6pF32iwAA/ulN4wYuJGVLyglXq1ZwY7biqpy2HP+iq0JNEpxEiNlxN1NtdGu+qMSUU6d0NiEngo1LLTmtVrkfxdvOsAus5FftIXYx+JZnHSeE9leNS93m2iv3p+AwEzgGo8J2aBnmNhSTRmtHEoAg8AWqxGdSdidyw9PWQMEisNYUyDXG+AQJ4kz6wEbz/2D5UKXBAAAA) 50%/cover" loading="lazy" decoding="async"><img src="foto/v4.webp" alt="18 років і далі" width="1200" height="1326" srcset="foto/v4-760.webp 760w, foto/v4.webp 1200w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 46vw" style="background:url(data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAADQBQCdASoUABYAPu1usFIppiSiqAgBMB2JagCdMoPJ5BYhKWKKScARd4vCPsZN/n/lwM1KlLkAAM42jXDEs7eh+spTUxsVgJEkAg6uHRi9xuzCkbGcUCazLc0uCstm5q1eRRpA4IDj+aMtnDs0E3pt4GzDuh5bIdv/iAIEnHKzsqKFI4+KiYIpCf4tbdtovMjGVA+jMKLCtaIXsWI5tiAM4vme56KF2/HaG/yManEAAA==) 50%/cover" loading="lazy" decoding="async"></div><div><div class="chips" id="a-tabs" role="group" aria-label="Вік"><button type="button" data-ag="0" aria-pressed="false">6 місяців</button><button type="button" data-ag="1" aria-pressed="false">3 роки</button><button type="button" data-ag="2" aria-pressed="true">6 років</button><button type="button" data-ag="3" aria-pressed="false">9 років</button><button type="button" data-ag="4" aria-pressed="false">18 років і&nbsp;далі</button></div><p class="d cnt" id="a-c">20 молочних і 4 постійні</p><div class="teeth" id="a-teeth" aria-hidden="true"><svg viewBox="0 0 24 22" class="a"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="a"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="a"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="a"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class="b"><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg><svg viewBox="0 0 24 22" class=""><path d="M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z"></path></svg></div><p class="leg" aria-hidden="true"><i class="b"></i>молочні<i class="a"></i>постійні</p><p class="tx" id="a-x">За&nbsp;молочними виросли перші постійні. Їх&nbsp;часто плутають із&nbsp;молочними й&nbsp;не лікують, а&nbsp;вони на&nbsp;все життя.</p><p class="do" id="a-d">Герметизація, щоб не&nbsp;було карієсу</p></div></div></div></section>
+<section class="first"><img data-p="first" data-s="(max-width:760px) 100vw, 50vw" alt="Хлопчик у білій футболці широко усміхається" src="foto/khlopchyk.webp" width="1500" height="1055" srcset="foto/khlopchyk-860.webp 860w, foto/khlopchyk.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 50vw" style="background:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAABwBACdASoUAA4APu1iqU2ppaOiMAgBMB2JQBdmUJclHGALVpo89eDT6s8agAD813Ryrch/XXyTR7PuQxeVzlPmhtVa71JhgGG8z59Q+WYLEl9lOjZktWk5/DSKuJqNgevefvlijjnhVqsn9N3PYD2MLoiMnc4qb9PC4H3b2q3U/UbGBw4wAA==) 50%/cover" loading="lazy" decoding="async"><div class="fi"><h2 data-t="firstTitle">Перший візит без сліз</h2><ol id="steps"><li><h3>Спершу дивимося крісло</h3><p>Дитина катається на&nbsp;ньому, рахує лампи, тримає дзеркальце. Лікувати ніхто не&nbsp;поспішає.</p></li><li><h3>Потім рахуємо зуби</h3><p>Лікар називає кожен зуб і&nbsp;записує в&nbsp;картку. Мама або тато поруч увесь час.</p></li><li><h3>Тоді вирішуємо</h3><p>Якщо треба лікувати, домовляємося про окремий день. Якщо дитина не&nbsp;готова, приходимо ще&nbsp;раз безкоштовно.</p></li></ol></div></section>
+<section class="band" id="ciny"><div class="in"><h2 data-t="pricesTitle">Ціни для малих і&nbsp;дорослих</h2><div id="prices"><div><h3>Дітям</h3><ul><li><span>Перше знайомство</span><b>300&nbsp;грн</b></li><li><span>Пломба на&nbsp;молочний зуб</span><b>від 900&nbsp;грн</b></li><li><span>Герметизація одного зуба</span><b>600&nbsp;грн</b></li><li><span>М'яка чистка</span><b>900&nbsp;грн</b></li><li><span>Фторування</span><b>500&nbsp;грн</b></li><li><span>Довідка для школи чи&nbsp;садка</span><b>150&nbsp;грн</b></li></ul></div><div><h3>Дорослим</h3><ul><li><span>Огляд, знімок і&nbsp;план</span><b>400&nbsp;грн</b></li><li><span>Професійна чистка</span><b>1&nbsp;600&nbsp;грн</b></li><li><span>Пломба</span><b>від 1&nbsp;400&nbsp;грн</b></li><li><span>Лікування каналу</span><b>від 1&nbsp;900&nbsp;грн</b></li><li><span>Коронка</span><b>від 7&nbsp;500&nbsp;грн</b></li><li><span>Імплант</span><b>від 13&nbsp;000&nbsp;грн</b></li></ul></div></div></div></section>
+<section class="room"><img data-p="room" data-s="100vw" alt="Світлий стоматологічний кабінет із помаранчевим кріслом" src="foto/kabinet.webp" width="1700" height="1134" srcset="foto/kabinet-900.webp 900w, foto/kabinet.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, 100vw" style="background:url(data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoUAA0APu1iqU2ppaOiMAgBMB2JQBdgBFHxfT0G+jGurEN5gAD8y4pgXIcsfZQWDBibwFnGY22DxCpbuIf/CFRrnri44DkfsppuBw5Ilt3OATab9qYrMgLOkpIeNJnSHCzhpFm2kGZmnj65yhy3gYgjov+8bucSzVm+XAlWbQAAAA==) 50%/cover" loading="lazy" decoding="async"><p class="in m" data-demo="">У&nbsp;зразку стоїть фото з&nbsp;Unsplash. На&nbsp;вашому сайті тут буде ваш кабінет.</p></section>
+<section class="band book" id="zapys"><div class="in"><div class="bk"><h2 data-t="formTitle">Коли вам зручно?</h2><p class="lead" data-t="formLead">Оберіть день і&nbsp;час. Адміністратор передзвонить і&nbsp;підтвердить запис на&nbsp;всіх.</p>
+<div class="days" id="b-days" data-live="" role="group" aria-label="День"></div><div class="chips hours" id="b-time" data-live="" role="group" aria-label="Година"></div></div>
+<div class="fm" id="zaiavka"><form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати вибране"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Хто прийде</span><select id="f-service" name="service"><option>Уся родина</option><option>Дитина</option><option>Дорослий</option><option>Гострий біль</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset id="f-when" hidden=""><legend>Коли зручно говорити</legend><div class="chips" id="times"></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Записатися</button>
+<small>Номер потрібен лише для цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Адміністратор передзвонить протягом 15 хвилин у&nbsp;робочий час і&nbsp;підтвердить запис.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
+<section class="band" id="pytannia"><div class="in fq"><h2 data-t="faqTitle">Питають батьки</h2><div class="faq" id="faq"><details name="faq"><summary><h3>З&nbsp;якого віку приводити дитину?</h3><i aria-hidden="true"></i></summary><p>Від першого зуба, зазвичай це&nbsp;6–8 місяців. Далі двічі на&nbsp;рік.</p></details><details name="faq"><summary><h3>Чи&nbsp;треба лікувати молочні зуби?</h3><i aria-hidden="true"></i></summary><p>Так. Карієс із&nbsp;молочного зуба переходить на&nbsp;постійний, який росте під ним.</p></details><details name="faq"><summary><h3>Чи&nbsp;можна бути поруч із&nbsp;дитиною?</h3><i aria-hidden="true"></i></summary><p>Так, увесь час. Крісло для мами або тата стоїть поруч.</p></details><details name="faq"><summary><h3>Що&nbsp;робити, якщо дитина боїться?</h3><i aria-hidden="true"></i></summary><p>Скажіть нам під час запису. Перший візит зробимо тільки ознайомчим, без жодних інструментів.</p></details><details name="faq"><summary><h3>Чи&nbsp;всі мають прийти в&nbsp;один день?</h3><i aria-hidden="true"></i></summary><p>Ні. Але разом швидше, і&nbsp;від трьох людей діє сімейна знижка.</p></details></div></div></section>
+</main>
+<footer class="foot"><div class="in"><span class="logo" data-t="name">Всі свої</span><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">щодня 8:00–20:00</span><span data-t="address">Львів, адреса клініки</span><span class="links" id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни, знижка й&nbsp;години прийому умовні, фото з&nbsp;Unsplash.</p></div></footer>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" style="font-size:26px">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон, хто прийде, бажаний день і&nbsp;час.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;підтвердити запис. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="fab" id="fab"><a class="fc" href="#zapys"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="19" height="17.5" rx="2.5"></rect><path d="M3.5 11h19M8.5 2.5v5M17.5 2.5v5M9 16.500l2.500 2.500 5-5"></path></svg><span>Записатися</span></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.500C3.6 13.3 10.7 20.4 19.5 21a1.4 1.4 0 0 0 1.5-1.400v-3.200a1.4 1.4 0 0 0-1.1-1.400l-3.2-.7a1.4 1.4 0 0 0-1.3.4l-1.3 1.400a13 13 0 0 1-5.2-5.200l1.4-1.300a1.4 1.4 0 0 0 .4-1.300L9 4.100A1.4 1.4 0 0 0 7.6 3z"></path></svg></a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0+$/,'').replace('.',',');
+const pl=(n,...f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:760px)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease='cubic-bezier(.2,.7,.2,1)';
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{if(!e)return;const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+const text=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+/* фото: розміри, менша копія для телефону і розмите мініфото беруться зі списку FOTO */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.62)}vw, ${m}`);
+const attrs=(src,sizes='100vw')=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:url(data:image/webp;base64,${f[3]}) 50%/cover"`:''};
+const pic=(src,alt='',sizes,cls='')=>`<img src="${esc(src)}" alt="${esc(alt)}"${cls&&` class="${cls}"`}${attrs(src,sizes)} loading="lazy" decoding="async">`;
+/* <img data-p="назва фото з CONFIG.photos"> */
+all('img[data-p]').forEach(e=>{const src=C.photos[e.dataset.p],t=document.createElement('div');t.innerHTML=pic(src,e.alt,e.dataset.s);for(const a of t.firstChild.attributes)if(!(a.name==='loading'&&e.hasAttribute('fetchpriority'))&&e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)});
+/* опис для Google і месенджерів */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;meta('name','description',G.description);meta('name','theme-color',C.colors.page);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':G.type||'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+if($('note')){text($('note'),C.demo?nb(C.demoNote):'');$('note').hidden=!C.demo}
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;text(e,nb(C.demoWorks))});
+if($('rev')){if(C.reviews.length)put($('rev'),C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join(''));else $('reviews').hidden=true}
+put($('steps'),(C.steps||[]).map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),(C.faq||[]).map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let picked='';
+put($('f-service'),C.formServices.map(n=>`<option>${esc(n)}</option>`).join(''));
+const radios=(n,a)=>put($(n==='time'?'times':'via'),a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+radios('time',C.formTimes);radios('via',C.formVia);$('f-when').hidden=!C.formTimes.length;
+const setSum=t=>{picked=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,t)=>{const s=$('f-service');if(service&&[...s.options].some(o=>o.value===service))s.value=service;setSum(nb(t));if(phone.matches)$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:picked,site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=name?`${name}, дякуємо!`:'Дякуємо!';
+  $('done-demo').textContent=C.endpoint?'':'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';setSum('');$('f-name').focus()};
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();
+/* телефон: кнопки справа внизу ховаються біля форми і там, де вони вже не потрібні */
+{const fab=$('fab'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('off',seen.size>0)},{rootMargin:'-12% 0px -12%'});io.observe($('form').parentElement);all('[data-nofab]').forEach(e=>io.observe(e))}
+/* сума, що дораховується на очах */
+const Roll=(e,fmt)=>{let v=0,raf=0;return t=>{cancelAnimationFrame(raf);if(still||!v||document.hidden){v=t;e.textContent=fmt(t);return}const a=v;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);v=p<1?a+(t-a)*(1-(1-p)**3):t;e.textContent=fmt(p<1?Math.round(v/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}};
+/* повзунки: тягнути можна з будь-якого місця смуги, гортання сторінки не чіпаємо */
+const track=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');
+const range=r=>{let p=null;const T=30;track(r);r.addEventListener('input',()=>track(r));
+  const set=x=>{const b=r.getBoundingClientRect(),k=clamp((x-b.left-T/2)/(b.width-T),0,1),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null})};
+/* вибір одного з кількох: кнопки з data-<key> */
+const pick=(box,key,fn)=>box.addEventListener('click',e=>{const b=e.target.closest(`[data-${key}]`);if(!b||!box.contains(b))return;all(`[data-${key}]`,box).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key],b)});
+/* запис на день і час: Book({who:[...], hours:[9,19], step:60, closed:[0]}) */
+const DAYS=['нд','пн','вт','ср','чт','пт','сб'],MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const Book=(dBox,tBox,o,on)=>{const now=new Date(),days=[];for(let i=0;days.length<o.days;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(o.closed.includes(d.getDay()))continue;if(!i&&now.getHours()+2>=o.hours[1])continue;days.push(d)}
+  let di=0,time='';const slots=()=>{const a=[];for(let m=o.hours[0]*60;m<=o.hours[1]*60-o.step;m+=o.step){if(days[di].toDateString()===now.toDateString()&&m<(now.getHours()+1)*60)continue;a.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return a};
+  const out=()=>on(time?`${DAYS[days[di].getDay()]}, ${days[di].getDate()} ${MON[days[di].getMonth()]}, ${time}`:'');
+  const times=()=>{const s=slots();if(!s.includes(time))time='';tBox.innerHTML=s.map(t=>`<button type="button" data-time="${t}" aria-pressed="${t===time}">${t}</button>`).join('');out()};
+  dBox.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${!i}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3)}</span></button>`).join('');
+  pick(dBox,'day',i=>{di=+i;times()});pick(tBox,'time',t=>{time=t;out()});times();return{set(d,t){di=d;time=t;all('[data-day]',dBox).forEach((x,i)=>x.setAttribute('aria-pressed',i===d));times()}}};
+/* решту фото вантажимо наперед, щойно відкрився перший екран */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]').filter(i=>i.offsetParent);
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  const io=new IntersectionObserver(es=>es.forEach(({target:e,isIntersecting:v})=>{if(!v)return;io.unobserve(e);e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv)}),{rootMargin:'0px 0px -9%'});
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');io.observe(e)})};
+/* поступ гортання через блок, 0..1 */
+const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
+  new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};
+{const s=$('hero-s'),f=FOTO[C.photos.heroPhone];s.srcset=`${C.photos.heroPhone.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${C.photos.heroPhone} ${f[0]}w`;s.sizes='(min-resolution:2.5dppx) 66vw, 100vw'}
+if(!still&&!PREVIEW){const p=$('ph');p.classList.add('faces');p.addEventListener('animationend',e=>{if(e.animationName==='faces')p.classList.remove('faces')})}
+/* візит на всю родину: хто прийде, два кабінети, час і ціна */
+const N=C.people.map(p=>p.n);
+put($('who'),C.people.map((p,i)=>`<li><i style="background:${p.color}"></i><div><b>${esc(nb(p.name))}</b><span>${esc(nb([p.age,p.what].filter(Boolean).join(', ')))}</span></div><div class="st"><button type="button" data-w="${i}" data-d="-1" aria-label="${esc(p.name)}: менше">−</button><output id="w-${i}">${p.n}</output><button type="button" data-w="${i}" data-d="1" aria-label="${esc(p.name)}: більше">+</button></div></li>`).join(''));
+const hm=m=>`${m/60|0?`${m/60|0} год `:''}${m%60?`${m%60} хв`:''}`.trim(),clock=m=>`${C.startHour+(m/60|0)}:${String(m%60).padStart(2,'0')}`;
+const rS=Roll($('p-s'),uah);let txt='';
+const plan=()=>{const L=[],total=N.reduce((a,b)=>a+b,0);C.people.forEach((p,i)=>{for(let k=0;k<N[i];k++)L.push([p,i])});L.sort((a,b)=>b[0].min-a[0].min);
+  const lane=[[],[]],end=[0,0];for(const [p,i] of L){const j=end[0]<=end[1]?0:1;lane[j].push([p,i,end[j]]);end[j]+=p.min}
+  const T=Math.max(60,...end),sum=L.reduce((a,[p])=>a+p.price,0),off=C.familyOff&&total>=C.familyFrom?C.familyOff:0,s=Math.round(sum*(1-off/100)/10)*10;
+  put($('lanes'),lane.map((l,j)=>`<div class="ln"><small>Кабінет ${j+1}</small><div>${l.map(([p,,a])=>`<span style="left:${(a/T*100).toFixed(2)}%;width:${(p.min/T*100).toFixed(2)}%;background:${p.color};color:${p.ink}"><b>${esc(nb(p.name.split(' ')[0]))}</b><em>${p.min} хв</em></span>`).join('')}</div></div>`).join('')+`<div class="ax"><span>${clock(0)}</span><span>${clock(Math.round(T/20)*10)}</span><span>${clock(T)}</span></div>`);
+  $('lanes').setAttribute('aria-label',total?`Розклад: ${L.map(([p])=>p.name+' '+p.min+' хв').join(', ')}`:'Поки нікого не додано');
+  N.forEach((n,i)=>{text($('w-'+i),n);const [a,b]=all(`[data-w="${i}"]`);a.disabled=!n;b.disabled=total>=C.maxPeople});
+  text($('p-t'),total?nb(hm(T)):'0 хв');text($('p-o'),off?`Разом, зі знижкою ${off}%`:'Разом');if($('p-s').textContent!==uah(s))rS(s);$('p-go').disabled=!total;
+  txt=total?`${C.people.map((p,i)=>N[i]&&`${p.name}: ${N[i]}`).filter(Boolean).join(', ')}. ${hm(T)}, ${uah(s)}`:''};
+plan();$('who').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;N[i]=Math.max(0,N[i]+ +b.dataset.d);plan()});
+var slot='',extra='';const booked=()=>{const t=[extra,slot].filter(Boolean).join('. ');setSum(nb(t))};
+$('p-go').onclick=()=>{extra=txt;$('f-service').value=C.formServices[0];booked();$('zapys').scrollIntoView()};$('sum-x').addEventListener('click',()=>{extra=''});
+/* зуби за віком */
+put($('a-tabs'),C.ages.map((a,i)=>`<button type="button" data-ag="${i}" aria-pressed="${i===C.ageStart}">${esc(nb(a.at))}</button>`).join(''));
+put($('a-img'),C.ages.map((a,i)=>pic(a.photo,a.at,'(max-width:760px) 100vw, 46vw',i===C.ageStart?'is':'')).join(''));
+const TP='M7 1C2.500 1 1 4.500 2.200 9c.7 2.500 1.200 3 1.800 6.500C4.500 18.500 5 21 6.500 21c1.800 0 1.500-3 2.400-6 .5-1.500 1-2.200 3.100-2.200s2.600.7 3.100 2.200c.9 3 .6 6 2.400 6 1.500 0 2-2.500 2.500-5.500.6-3.500 1.100-4 1.800-6.500C23 4.500 21.500 1 17 1c-2 0-3 1-5 1S9 1 7 1z';
+put($('a-teeth'),Array.from({length:32},()=>`<svg viewBox="0 0 24 22"><path d="${TP}"/></svg>`).join(''));
+const TT=[...$('a-teeth').children],cnt=(n,f)=>n?`${n} ${pl(n,...f)}`:'';
+const age=i=>{const a=C.ages[i];all('#a-img img').forEach((e,j)=>e.classList.toggle('is',j===i));TT.forEach((t,j)=>t.setAttribute('class',j<a.adult?'a':j<a.adult+a.baby?'b':''));
+  text($('a-c'),[cnt(a.baby,['молочний','молочні','молочних']),cnt(a.adult,['постійний','постійні','постійних'])].filter(Boolean).join(' і '));text($('a-x'),nb(a.text));text($('a-d'),nb(a.doing))};
+age(C.ageStart);pick($('a-tabs'),'ag',i=>age(+i));
+put($('prices'),C.prices.map(p=>`<div><h3>${esc(p.name)}</h3><ul>${p.rows.map(([a,b])=>`<li><span>${esc(nb(a))}</span><b>${esc(nb(b))}</b></li>`).join('')}</ul></div>`).join(''));
+Book($('b-days'),$('b-time'),C.booking,t=>{slot=t;t||extra?booked():setSum('')});
+appear([['h2','words'],['#who li','rise',5],['.plan .card','rise'],['.im','up2'],['.first>img','wipe'],['#steps li','rise',3],['#prices li','rise',6],['.fm','rise']]);
+}
+</script>
+
+
+
+</body></html>

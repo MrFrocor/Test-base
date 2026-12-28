@@ -39,7 +39,13 @@ ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): he
 - `public/vikna-2/`: вікна і двері, запітніле скло, https://mrfrocor.github.io/Test-base/vikna-2/
 - `public/vikna-3/`: вікна і двері, конструктор, https://mrfrocor.github.io/Test-base/vikna-3/
 - `public/stoma/`: стоматологія, https://mrfrocor.github.io/Test-base/stoma/
+- `public/stoma-2/`: стоматологія, відбілювання, https://mrfrocor.github.io/Test-base/stoma-2/
+- `public/stoma-3/`: стоматологія, сімейна, https://mrfrocor.github.io/Test-base/stoma-3/
 - `public/dakhy/`: дахи й фасади, https://mrfrocor.github.io/Test-base/dakhy/
+- `public/dakhy-2/`: дахи й фасади, ремонт даху, https://mrfrocor.github.io/Test-base/dakhy-2/
+- `public/dakhy-3/`: дахи й фасади, утеплення, https://mrfrocor.github.io/Test-base/dakhy-3/
 - `public/salon/`: салон краси, https://mrfrocor.github.io/Test-base/salon/
+- `public/salon-2/`: салон краси, фарбування волосся, https://mrfrocor.github.io/Test-base/salon-2/
+- `public/salon-3/`: салон краси, догляд і масаж, https://mrfrocor.github.io/Test-base/salon-3/
 
 Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

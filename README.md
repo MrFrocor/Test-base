@@ -47,5 +47,6 @@ ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): he
 - `public/salon/`: салон краси, https://mrfrocor.github.io/Test-base/salon/
 - `public/salon-2/`: салон краси, фарбування волосся, https://mrfrocor.github.io/Test-base/salon-2/
 - `public/salon-3/`: салон краси, догляд і масаж, https://mrfrocor.github.io/Test-base/salon-3/
+- `public/portfolio/`: сайт-портфоліо з усіма прикладами, https://mrfrocor.github.io/Test-base/portfolio/
 
 Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

@@ -396,7 +396,7 @@ const show=i=>{ni=i;const n=N[i],me=++run;hero.style.setProperty('--t',n.tint);a
   if(PREVIEW){set();return}
   hv.classList.remove('on');hv.pause();set();if(still)return;
   hv.src='video/'+n.id+'.mp4';if(vis)hv.play().catch(()=>{});if(phone.matches){const b=$('nc').children[i],p=$('nc');p.scrollTo({left:b.offsetLeft-20,behavior:'smooth'})}
-  for(const e of[hk.parentElement,hb.parentElement])e.animate([{opacity:.0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:650,easing:ease})};
+  if(me>1)for(const e of[hk.parentElement,hb.parentElement])e.animate([{opacity:.0,translate:'0 26px'},{opacity:1,translate:'0 0'}],{duration:650,easing:ease})};
 hv.addEventListener('playing',()=>hv.classList.add('on'));hv.addEventListener('ended',()=>{const me=run;setTimeout(()=>{if(auto&&vis&&me===run){if(ni===N.length-1)auto=false;show((ni+1)%N.length)}},900)});
 if(PREVIEW||still)show(0);else{at(hk,pic(F('k-'+N[0].id),'Сайт: '+N[0].name.toLowerCase(),'320px'));addEventListener('load',()=>{if(!run)show(0)});if(document.readyState==='complete')show(0)}
 pick($('nc'),'ni',i=>{auto=false;show(+i)});

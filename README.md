@@ -47,6 +47,22 @@ ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): he
 - `public/salon/`: салон краси, https://mrfrocor.github.io/Test-base/salon/
 - `public/salon-2/`: салон краси, фарбування волосся, https://mrfrocor.github.io/Test-base/salon-2/
 - `public/salon-3/`: салон краси, догляд і масаж, https://mrfrocor.github.io/Test-base/salon-3/
+- `public/kukhni/`: кухні й меблі, https://mrfrocor.github.io/Test-base/kukhni/
+- `public/remont/`: ремонт квартир, https://mrfrocor.github.io/Test-base/remont/
+- `public/sonce/`: сонячні панелі, https://mrfrocor.github.io/Test-base/sonce/
+- `public/klimat/`: кондиціонери й опалення, https://mrfrocor.github.io/Test-base/klimat/
+- `public/vorota/`: ворота, паркани, навіси, https://mrfrocor.github.io/Test-base/vorota/
+- `public/skhody/`: сходи, скло, душові, https://mrfrocor.github.io/Test-base/skhody/
+- `public/avto/`: автосервіс і детейлінг, https://mrfrocor.github.io/Test-base/avto/
+- `public/klining/`: клінінг і хімчистка, https://mrfrocor.github.io/Test-base/klining/
+- `public/vet/`: ветклініка й грумінг, https://mrfrocor.github.io/Test-base/vet/
+- `public/kosmet/`: косметологія та масаж, https://mrfrocor.github.io/Test-base/kosmet/
+- `public/pereizd/`: перевезення й переїзди, https://mrfrocor.github.io/Test-base/pereizd/
+- `public/sad/`: ландшафт і автополив, https://mrfrocor.github.io/Test-base/sad/
+- `public/shkola/`: мовні школи й гуртки, https://mrfrocor.github.io/Test-base/shkola/
+- `public/foto/`: фотографи й ведучі, https://mrfrocor.github.io/Test-base/foto/
+- `public/pravo/`: юристи та бухгалтери, https://mrfrocor.github.io/Test-base/pravo/
+- `public/khatky/`: оренда будиночків і бань, https://mrfrocor.github.io/Test-base/khatky/
 - `public/portfolio/`: сайт-портфоліо з усіма прикладами, тепер перехід на https://sait-order.online
 
 Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

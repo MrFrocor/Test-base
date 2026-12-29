@@ -63,6 +63,22 @@ ID фото на Unsplash (адреса: `https://unsplash.com/photos/<id>`): he
 - `public/foto/`: фотографи й ведучі, https://mrfrocor.github.io/Test-base/foto/
 - `public/pravo/`: юристи та бухгалтери, https://mrfrocor.github.io/Test-base/pravo/
 - `public/khatky/`: оренда будиночків і бань, https://mrfrocor.github.io/Test-base/khatky/
+- `public/kukhni-2/`: шафи-купе й гардеробні, https://mrfrocor.github.io/Test-base/kukhni-2/
+- `public/remont-2/`: ванна під ключ, https://mrfrocor.github.io/Test-base/remont-2/
+- `public/sonce-2/`: сонячні станції для бізнесу, https://mrfrocor.github.io/Test-base/sonce-2/
+- `public/klimat-2/`: опалення, https://mrfrocor.github.io/Test-base/klimat-2/
+- `public/vorota-2/`: гаражні ворота, https://mrfrocor.github.io/Test-base/vorota-2/
+- `public/skhody-2/`: скляні перегородки, https://mrfrocor.github.io/Test-base/skhody-2/
+- `public/avto-2/`: шиномонтаж, https://mrfrocor.github.io/Test-base/avto-2/
+- `public/klining-2/`: хімчистка меблів, https://mrfrocor.github.io/Test-base/klining-2/
+- `public/vet-2/`: грумінг, https://mrfrocor.github.io/Test-base/vet-2/
+- `public/kosmet-2/`: студія догляду за шкірою, https://mrfrocor.github.io/Test-base/kosmet-2/
+- `public/sad-2/`: проєктування саду, https://mrfrocor.github.io/Test-base/sad-2/
+- `public/pereizd-2/`: перевезення між містами, https://mrfrocor.github.io/Test-base/pereizd-2/
+- `public/shkola-2/`: дитячі гуртки, https://mrfrocor.github.io/Test-base/shkola-2/
+- `public/foto-2/`: сімейний фотограф, https://mrfrocor.github.io/Test-base/foto-2/
+- `public/pravo-2/`: перевірка договорів, https://mrfrocor.github.io/Test-base/pravo-2/
+- `public/khatky-2/`: зимові хатки з чаном, https://mrfrocor.github.io/Test-base/khatky-2/
 - `public/portfolio/`: сайт-портфоліо з усіма прикладами, тепер перехід на https://sait-order.online
 
 Назви, телефони й ціни в них умовні, тому від пошуку Google вони закриті (`noindex`). Заявки нікуди не надсилаються. Фото з Unsplash, шрифт Fixel (OFL).

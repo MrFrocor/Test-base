@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<title>Перевірка договорів у Львові: ціна й строк | Дрібний шрифт</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+<link rel="preload" href="shryft/fira6.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="shryft/fira4.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/pidpys-tel-820.webp" media="(max-width:760px)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="foto/pidpys-1100.webp" media="(min-width:761px)" imagesrcset="foto/pidpys-1100.webp 1100w, foto/pidpys.webp 2000w" imagesizes="52vw">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="ikonka.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikonka-180.png">
+<script>
+/* ===== ТУТ ЗМІНЮЄТЬСЯ ВСЕ ПІД КЛІЄНТА: назва, телефон, кольори, ціни, тексти, фото ===== */
+const CONFIG = {
+  name: "Дрібний шрифт",
+  phone: "067 000 00 00",
+  hours: "пн–пт 9:00–19:00",
+  address: "Львів, вул. Зразкова, 17",
+  links: { Telegram: "", LinkedIn: "", Facebook: "" },   // порожні посилання не показуються
+  colors: { page: "#f6f4f8", ink: "#2a2236", mute: "#655c72", plane: "#e6dff0", line: "#dad3e3", field: "#938a9f", btn: "#4b3a63", onbtn: "#ffffff", btnh: "#38294c", card: "#ffffff", dark: "#2a2236", mark: "#f7c4b2" },
+  endpoint: "",                         // адреса, куди йдуть заявки. Порожньо = заявка нікуди не надсилається
+  demo: true,                           // false, коли сайт уже для справжнього клієнта
+  demoNote: "Зразок сайту. Назва, телефон, ціни й строки умовні, фото з Unsplash.",
+  demoWorks: "У зразку стоять фото з Unsplash. На вашому сайті тут будуть ваші приклади.",
+  privacy: [
+    "Через форму ми отримуємо лише те, що ви вписали: ім'я, телефон і вибране на сайті.",
+    "Дані потрібні, щоб передзвонити вам і домовитися про роботу. Ми не продаємо їх і не надсилаємо рекламних розсилок.",
+    "Щоб дізнатися, що ми зберігаємо, або видалити ці дані, подзвоніть нам: {phone}."
+  ],
+  formVia: ["Дзвінок", "Viber", "Telegram"],
+  google: {
+    url: "https://mrfrocor.github.io/Test-base/pravo-2/", type: "LegalService",
+    title: "Перевірка договорів у Львові: ціна й строк | Дрібний шрифт",
+    description: "Прочитаємо договір перед підписом і покажемо ризики простими словами. Оренда, підряд, робота, поставка. Ціна залежить від кількості сторінок, рахуйте на сайті.",
+    business: { street: "вул. Зразкова, 17", city: "Львів", region: "Львівська область", days: ["Monday","Tuesday","Wednesday","Thursday","Friday"], opens: "09:00", closes: "19:00" }
+  },
+  photos: { hero: "foto/pidpys.webp", heroPhone: "foto/pidpys-tel.webp", table: "foto/stil.webp", ask: "foto/dvi.webp" },
+
+  title: "Прочитаємо договір до підпису",
+  lead: "Покажемо, де ви ризикуєте, і напишемо, що просити змінити.",
+  cta: "Надіслати договір", heroBtn: "Знайти ризики в прикладі",
+  heroClause: "Орендодавець може [змінити ціну в будь-який час], повідомивши орендаря [після] такої зміни.",
+
+  docTitle: "Знайдіть, де тут пастка",
+  docLead: "Торкніться виділених слів. Так виглядає наша перевірка.",
+  // [слова в дужках] виділяються маркером; до кожного йде пояснення і що просити
+  docs: [
+    { name: "Оренда", head: "Договір оренди приміщення", rows: [
+      ["2.3", "Орендодавець може [змінити розмір оплати в будь-який час].", "Сьогодні платите 20 000, через місяць попросять 30 000, і це буде за договором.", "Зміна ціни раз на рік, за згодою обох сторін."],
+      ["4.1", "Орендар виконує [будь-який ремонт] за власний рахунок.", "Сюди потрапить і протікання даху, і заміна труб у стіні.", "Дрібний ремонт на вас, капітальний на власнику."],
+      ["7.2", "Гарантійний внесок [не повертається у разі дострокового виїзду].", "Навіть якщо ви попередили за три місяці й лишили все цілим.", "Повернення внеску, якщо попередили за 30 днів."]] },
+    { name: "Ремонт", head: "Договір підряду", rows: [
+      ["1.4", "Перелік робіт [може уточнюватися виконавцем].", "Уточнити можна й на чистову ціну вдвічі більшу.", "Кошторис як додаток, зміни лише з двома підписами."],
+      ["3.1", "Замовник сплачує [80% вартості до початку робіт].", "Якщо бригада зникне, повертати доведеться дуже довго.", "Оплата частинами після кожного прийнятого етапу."],
+      ["6.5", "Роботи вважаються прийнятими, якщо замовник [не подав зауважень за один день].", "Тріщини й перекоси видно через тиждень, а не ввечері.", "Акт із двома підписами й гарантія від 12 місяців."]] },
+    { name: "Робота", head: "Договір про співпрацю", rows: [
+      ["2.2", "Виконавець [доступний щодня з 9:00 до 21:00].", "Дванадцять годин очікування ніхто не оплачує.", "Конкретні години або оплата за результат."],
+      ["5.3", "Усі матеріали належать замовнику [з моменту створення].", "Вам ще не заплатили, а ваша робота вже чужа.", "Права переходять після повної оплати."],
+      ["8.1", "Виконавець [не працює з іншими компаніями галузі три роки].", "Фактично вам забороняють заробляти своєю справою.", "Прибрати або обмежити переліком клієнтів."]] },
+    { name: "Поставка", head: "Договір поставки товару", rows: [
+      ["2.6", "Строк поставки [орієнтовний].", "За запізнення на місяць ніхто не відповідає.", "Дата й сума за кожен день затримки."],
+      ["4.2", "Товар приймається [за кількістю місць].", "Коробок десять, а що в них, з'ясується потім і без вас.", "Перевірка якості протягом кількох днів після отримання."],
+      ["9.4", "Спори вирішуються [за місцем постачальника].", "Кожна суперечка коштуватиме вам дороги в інше місто.", "Нейтральний порядок або ваше місто."]] }
+  ],
+  noteLabel: "Чому це ризик", askLabel: "Що просити", noteLeft: "Лишилося знайти: {n}", noteDone: "Усі три знайшли. У справжньому договорі їх зазвичай складніше помітити.", noteBtn: "Перевірити мій договір",
+
+  priceTitle: "Порахуйте перевірку",
+  // вид: назва, ціна з першими 5 сторінками, грн за кожну наступну сторінку
+  types: [["Оренда", 1500, 120], ["Ремонт", 1700, 120], ["Робота", 1400, 110], ["Поставка", 2200, 160], ["Купівля житла", 3500, 180]],
+  included: 5,
+  extraTitle: "Додати",
+  extras: [["Текст правок для другої сторони", 900], ["Дзвінок із другою стороною", 1200], ["Терміново, за 4 години", 800]],
+  term: "до кінця наступного робочого дня", termFast: "4 робочі години",
+  priceNote: "Ціна остаточна після того, як побачимо документ. Якщо договір безпечний, так і скажемо.",
+  priceBtn: "Надіслати договір",
+
+  stepsTitle: "Три повідомлення замість трьох візитів",
+  steps: [["Ви надсилаєте файл або фото", "Імена й суми можна закрити."], ["Ми підтверджуємо ціну", "Починаємо лише після вашої згоди."], ["Ви отримуєте договір із помітками", "Простими словами і з готовими формулюваннями."]],
+  worksTitle: "Приходять із такими питаннями",
+  works: [
+    { name: "«Підписати треба сьогодні»", info: "Читаємо за 4 години й дзвонимо", price: "", photo: "foto/ruchka.webp" },
+    { name: "«Друга сторона не хоче змін»", info: "Пишемо правки, з якими легше погодитися", price: "", photo: "foto/dvi.webp" }
+  ],
+  faqTitle: "Перш ніж надіслати документ",
+  faq: [["Чи побачить хтось мій договір?", "Лише юрист, який його читає. За вашим проханням файл видалимо після роботи."], ["А якщо я вже підписав?", "Надсилайте. Скажемо, що ще можна змінити і як про це домовитися."], ["Ви даєте гарантію?", "Ми відповідаємо за перевірку. Поведінку другої сторони ніхто гарантувати не може."], ["Чи можна приїхати особисто?", "Так, за записом. Година розмови коштує 1 000 грн."]],
+  formTitle: "Який у вас договір?",
+  formLead: "Залиште номер, напишемо, куди надіслати файл.",
+  formPick: "Договір про",
+  formServices: ["Оренда", "Ремонт", "Робота", "Поставка", "Купівля житла", "Інше"],
+  formTimes: ["Зранку", "Удень", "Увечері"],
+  formDone: "Юрист напише протягом робочої години."
+};
+/* ===== ДАЛІ НІЧОГО МІНЯТИ НЕ ТРЕБА ===== */
+const PREVIEW=false,FOTO={"foto/pidpys.webp":[2000,1600,1100,"UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUABAAPu1iqU2ppaOiMAgBMB2JZACdMoACPG07RHwP/w0sKAAA/tAj/T/SnqGSTMGIB2XGoQpds3x8fl9spUqyEGe4Z6lQP7XoBOPxUrxXB9ysuAAUmfbA4di5LwYwfg6Rk9nNlalUau5+3nWkaVr8FTxgAA=="],"foto/pidpys-tel.webp":[1100,1173,820,"UklGRqAAAABXRUJQVlA4IJQAAAAQBACdASoUABUAPu1ur1IppiQiqAgBMB2JQBOmYdA4a1NO3LkEL5cKWAD+FcVKhHyG2OfBe1Tr+B5BM3h27yo0XdQLZV0LGf9YmmmRgZSBpkFqp9jrVA17Wf4oVKWsFqPFAPu/9Zm+io3g0FBgckEv6MGDt/VSDJ+kjtw95iod2uW/fxOHlCWxszj/i/2ftOAU0oAA"],"foto/ruchka.webp":[1500,1002,860,"UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JaACdMoMulCyNWmF6FBIHcrAA/uGi/8/0TtNGbwG3E96NvZ3wcNmhGP7I7WW7p5gYnADPwVq+ZCM2zf0kMe/ShDBN/tTfzLmDMug74yp/Yg8i1wDry0N7OmIAAA=="],"foto/stil.webp":[1700,1133,900,"UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JYwAAN0nRy9kc3ujdAAD5TZOOlcNh45bxtNwR9xyhy6YPtEvhi/lDC6XN0vvppNJXGq9ZCpF8KW7moenRrAWJ5wfufwivtPNWSTRpaUI2Mv+5CONAAA=="],"foto/dvi.webp":[1500,1000,860,"UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7CB5JujcB1gUmAAA/mEh48VqSD9LJpzOwejjJMndFHF8h1qmEV7dOHXP01YWylu6jTCXc6E05/IP4D8AAAA="]};
+{const r=document.documentElement;for(const [k,v] of Object.entries(CONFIG.colors))r.style.setProperty('--'+k,v);r.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)r.classList.add('intro')}
+</script>
+<style>
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--hh,76px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:var(--disp);font-weight:var(--dw,600);margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,5.4vw,84px);line-height:1.02;letter-spacing:var(--ls,-.02em)}
+h2{font-size:clamp(32px,4vw,60px);line-height:1.06;letter-spacing:var(--ls,-.02em)}
+h3{font-size:clamp(20px,1.7vw,25px);line-height:1.2}
+p{margin:0;text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}img{height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a,button,label,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input[type=range]{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.in{width:min(1400px,100% - 2*max(40px,env(safe-area-inset-left,0px) + 14px));margin-inline:auto}
+.band{padding-block:clamp(68px,8vw,124px)}
+.lead{font-size:clamp(17px,1.35vw,20px);line-height:1.5}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 28px;border:0;border-radius:var(--r,4px);background:var(--btn);color:var(--onbtn);font-weight:600;font-size:17px;line-height:1.2;text-align:center;text-decoration:none;transition:background .2s,color .2s,opacity .2s}
+.btn:active{opacity:.82}@media(hover:hover){.btn:hover{background:var(--btnh)}}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}@media(hover:hover){.btn.o:hover{background:var(--ink);color:var(--page)}}
+.link{min-height:44px;padding:0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+header.top{position:sticky;top:0;z-index:20;background:var(--page)}
+header.top .in{display:flex;align-items:center;gap:34px;height:76px}
+.skip{position:absolute;left:12px;top:-80px;z-index:40;padding:14px 20px;background:var(--ink);color:var(--page)}.skip:focus{top:10px}
+.logo{font-family:var(--disp);font-weight:var(--dw,600);font-size:24px;line-height:1;text-decoration:none;margin-right:auto;white-space:nowrap;padding:12px 0}
+nav{display:flex;gap:28px}nav a,.tel{text-decoration:none;padding:12px 0;white-space:nowrap}@media(hover:hover){nav a:hover,.tel:hover{text-decoration:underline;text-underline-offset:5px}}
+.tel{font-weight:600}header.top .btn{min-height:46px;padding:4px 20px;font-size:16px}
+/* форма */
+form{display:grid;gap:22px}form label.f{display:grid;gap:8px;font-weight:600;font-size:15px}
+form input:not([type=radio]),form select{width:100%;min-height:56px;padding:0 16px;border:1px solid var(--field);border-radius:var(--r,4px);background:var(--card,#fff);color:var(--ink);font-size:18px;font-weight:400;appearance:none}
+form select{padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+form input:focus,form select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+form input[aria-invalid=true]{border-color:var(--bad,#b3261e);outline-color:var(--bad,#b3261e)}.err{color:var(--bad,#b3261e);font-size:15px;font-weight:600}.err:empty{display:none}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 10px;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label,.chips button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:4px 18px;border-radius:var(--rc,var(--r,4px));border:1px solid var(--field);background:none;cursor:pointer;font-size:16px;line-height:1.2;transition:background .2s,color .2s,border-color .2s}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips label:has(:checked),.chips [aria-pressed=true],.chips [aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+.chips label:has(:focus-visible){outline:2px solid currentColor;outline-offset:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form small,.done small{color:var(--mute);font-size:14px;line-height:1.45}form small button{padding:12px 0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+form .btn:disabled{opacity:.65;cursor:progress}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 8px 14px 18px;background:var(--plane);border-radius:var(--r,4px);font-size:16px;line-height:1.4}.sum button{flex:none;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.done{outline:0;display:grid;gap:16px;justify-items:start}
+/* питання */
+.faq details{border-top:1px solid var(--line)}.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;cursor:pointer;padding:22px 0;list-style:none}.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;position:relative;width:18px;height:18px}.faq summary i::before,.faq summary i::after{content:"";position:absolute;background:currentColor;left:0;right:0;top:8px;height:2px;transition:transform .3s}.faq summary i::after{transform:rotate(90deg)}.faq [open] summary i::after{transform:none}
+.faq details p{padding:0 48px 26px 0;color:var(--mute);max-width:62ch;font-size:18px}.faq [open]>p{animation:up .4s}
+#pryv{border:0;border-radius:var(--r,4px);width:min(560px,100% - 32px);padding:clamp(24px,5vw,44px);background:var(--card,#fff);color:var(--ink)}#pryv::backdrop{background:#0c0c0cb3}#pryv p{margin:16px 0 0}#pryv .btn{margin-top:28px}
+/* повзунок */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(currentColor,currentColor) 0/var(--v,50%) 100% no-repeat,var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:3px;background:var(--line)}input[type=range]::-moz-range-progress{height:3px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-13.5px;border-radius:50%;border:0;background:var(--thumb,var(--ink));box-shadow:0 1px 6px #0004}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--thumb,var(--ink))}
+.rg{display:grid;gap:0}.rg>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.rg b{font-family:var(--disp);font-weight:var(--dw,600);font-size:22px;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.foot{padding:56px 0 40px}.foot .in{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 40px}.foot #note{flex-basis:100%;margin-top:18px;font-size:15px;opacity:.75;max-width:80ch}.foot .links{display:flex;gap:20px}
+.fab{display:none}
+@media(max-width:1180px){nav{display:none}}
+@media(max-width:760px){
+html{--hh:60px}.in{width:calc(100% - 40px)}.band{padding-block:62px}
+header.top .in{height:60px;gap:16px}header.top .btn{display:none}.logo{font-size:22px}
+.two{grid-template-columns:minmax(0,1fr);gap:18px}form .btn,.done .btn{width:100%}form{gap:18px}
+#times,#via{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#times label,#via label{padding:6px;min-height:50px;text-align:center}
+.faq summary{padding:18px 0}.faq details p{padding-right:20px;font-size:17px}h2{font-size:clamp(30px,8.6vw,40px)}
+.foot{padding:44px 0 calc(100px + env(safe-area-inset-bottom,0px))}.foot .in{display:grid;justify-items:start;gap:4px}
+.fab{position:fixed;z-index:29;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;transition:transform .3s,opacity .3s,visibility .3s}
+.fab.off{transform:translateY(24px);opacity:0;visibility:hidden}
+.fab a{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:var(--rf,50%);box-shadow:0 4px 18px #0000004d,0 0 0 1px #0000000f}.fab a:active{opacity:.85}
+.fab .fc{display:flex;align-items:center;gap:9px;width:auto;padding:0 20px 0 16px;border-radius:var(--rf,29px);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;background:var(--fabc,#fff);color:var(--fabi,var(--ink))}.fab .ft{background:var(--call,var(--btn));color:var(--oncall,var(--onbtn))}
+.fab .ft::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--call,var(--btn));opacity:0;animation:ring 2.2s 6s 4}
+.hero .go{display:none}
+html:has(dialog[open]){overflow:hidden}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{transition:none!important;animation:none!important}}
+@keyframes ring{0%{opacity:.8;transform:none}70%,100%{opacity:0;transform:scale(1.55)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{--e:cubic-bezier(.2,.7,.2,1)}
+.rv.rise{opacity:0;transform:translateY(34px)}.rv.rise.go{opacity:1;transform:none;transition:opacity .7s var(--d),transform .95s var(--e) var(--d)}
+.rv.words .w{display:inline-block;opacity:0;transform:translateY(.6em)}.rv.words.go .w{opacity:1;transform:none;transition:opacity .6s,transform .8s var(--e);transition-delay:calc(var(--i)*70ms)}
+.rv.wipe{clip-path:inset(0 100% 0 0)}.rv.wipe.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+.rv.up2{clip-path:inset(100% 0 0)}.rv.up2.go{clip-path:inset(0);transition:clip-path 1.1s var(--e) var(--d)}
+/* спільні блоки третьої черги; вигляд кожного сайту в його style.css */
+.m{color:var(--mute);font-size:15px;line-height:1.5}.fig{font-family:var(--disp);font-weight:var(--dw,600);line-height:1;letter-spacing:var(--ls,-.02em)}
+.hero{position:relative;overflow:hidden}.hero picture,.bg{position:absolute;inset:0}.hero picture img,.bg img{width:100%;height:100%;object-fit:cover}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sec>.lead,.hd .lead{margin-top:16px;color:var(--mute);max-width:56ch}:is(h2,h3)+.lead{margin-top:16px}.hd{margin-bottom:clamp(28px,3.4vw,52px)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,84px);align-items:center}
+.cp{display:grid;gap:24px;align-content:start}.cp .q{display:grid;gap:10px}.cp .q>span,.rg>span>span{font-weight:600}
+.sm{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}.sm b{font-size:clamp(36px,3.8vw,60px)}.sm span{color:var(--mute)}.sm+.btn{margin-top:18px}
+.col{display:flex;flex-direction:column}.fill{flex:1 1 0;min-height:0;height:0;width:100%;object-fit:cover;margin-top:clamp(28px,3vw,48px);border-radius:var(--r)}#pytannia{display:flex;flex-direction:column}
+.cp .btn{justify-self:start;min-width:min(320px,100%)}
+dl.dt{margin:0;display:grid}dl.dt div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid var(--line)}dl.dt dt{color:var(--mute)}dl.dt dd{margin:0;font-weight:600;text-align:right}
+#works{display:grid;gap:36px 20px;margin-bottom:18px}#works figure{margin:0}#works img{width:100%;object-fit:cover;border-radius:var(--r)}
+#works figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:13px;line-height:1.35}#works b{font-size:19px;font-weight:600}#works figcaption span{grid-row:2;color:var(--mute)}#works em{font-style:normal;font-weight:600;font-size:19px;white-space:nowrap}
+#steps{list-style:none;margin:0;padding:0}#steps p{margin-top:6px;color:var(--mute)}
+.ask .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:stretch}.ask .faq{margin-top:28px}.fm .lead{margin:14px 0 28px;color:var(--mute)}
+.intro .hero .hi>*{animation:up .8s .35s cubic-bezier(.2,.7,.2,1) both}.intro .hero .hi>:nth-child(2){animation-delay:.48s}.intro .hero .hi>:nth-child(3){animation-delay:.6s}.intro .hero .hi>:nth-child(n+4){animation-delay:.72s}
+@media(max-width:760px){
+.fill{display:none!important}.duo,.ask .in{grid-template-columns:minmax(0,1fr)}.cp .btn,.cp .go .btn{width:100%}
+#works{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-20px;padding-inline:20px;scroll-padding:20px;scrollbar-width:none}#works figure{flex:0 0 84%;scroll-snap-align:start}#works img{height:64vw}
+.bleed{margin-inline:-20px;width:calc(100% + 40px)!important;max-width:none;border-radius:0!important}
+}
+#bdays{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}#bdays::-webkit-scrollbar{display:none}#bdays button{flex:none;width:70px;display:grid;justify-items:center;gap:1px;padding:10px 0;border:1px solid var(--line);border-radius:var(--rc);background:none;color:inherit;line-height:1.2}#bdays b{font:var(--dw) 24px/1.2 var(--disp)}#bdays :is(small,span){font-size:14px}#btimes{display:flex;flex-wrap:wrap;gap:8px}#btimes button{min-width:72px;min-height:46px;border:1px solid var(--field);border-radius:var(--rc);background:none;color:inherit;font-weight:600}:is(#bdays,#btimes) [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--page)}
+@media(max-width:760px){#bdays{margin-inline:-20px;padding-inline:20px}#btimes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}#btimes button{min-width:0}}
+.btn+.m{margin-top:14px}
+.sg{container-type:size;position:absolute;inset:0;overflow:hidden}.sg>div{position:absolute;left:50%;top:var(--fy,50%);width:max(100cqw,calc(100cqh*var(--ar)));aspect-ratio:var(--ar);transform:translate(calc(-1*var(--fx,50%)),calc(-1*var(--fy,50%)))}.sg img,.sg canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;background:none!important}
+.st{list-style:none;margin:0;padding:0}.st li{display:flex;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line)}.st li>span{flex:1;min-width:0}.st small{display:block;color:var(--mute);font-size:15px}.st button{flex:none;width:46px;height:46px;border:1px solid var(--field);border-radius:var(--rc);background:none;color:inherit;font-size:22px;line-height:1}.st output{min-width:30px;text-align:center;font-weight:700;font-size:20px}
+[data-demo].m{margin-top:18px}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.mg .wd{color:var(--mute);font-size:15px;padding:6px 0}.mg button{min-height:52px;padding:2px 0;border:0;border-radius:var(--rc);background:none;color:inherit;font-weight:600;line-height:1.15}.mg small{display:block;font-size:12px;font-weight:400;color:var(--mute)}.mg button:disabled{opacity:.6;text-decoration:line-through;font-weight:400;color:var(--mute);cursor:default}.mn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.mn button{width:48px;height:48px;border:1px solid var(--field);border-radius:var(--rc);background:none;color:inherit;font-size:20px}.mn button:disabled{opacity:.35}
+:root{--disp:"Fira Sans","Fira Sans z",system-ui,sans-serif;--text:"Fira Sans","Fira Sans z",system-ui,sans-serif;--dw:600;--ls:-.045em;--r:6px;--rc:6px}
+h1{font-size:clamp(50px,5.8vw,108px);line-height:.98}h2{font-size:clamp(34px,4vw,70px);line-height:1.04}h3{font-size:22px}.logo{font-size:23px;font-weight:600;letter-spacing:-.03em}
+.hero{min-height:min(calc(100svh - 76px),880px);display:grid;align-items:center;background:var(--plane)}.hq{position:absolute;inset:0 0 0 48%;overflow:hidden}.hq picture{position:absolute;inset:0;animation:zm 9s ease-out both}.hq img{object-position:60% 45%}@keyframes zm{from{transform:scale(1.08)}}.hero .in{padding-block:48px;position:relative;z-index:1}.hero h1{max-width:7.2em}.hero .lead{max-width:30ch;margin-top:24px}
+.cl{position:absolute;z-index:2;left:43%;bottom:8%;width:min(520px,44%);background:#fff;padding:26px 30px;font-size:clamp(19px,1.6vw,25px);line-height:1.5;border-radius:3px;box-shadow:0 20px 50px #2a22363d;rotate:-1.500deg}.cl mark{color:inherit;background:linear-gradient(var(--mark),var(--mark)) 0 60%/100% 88% no-repeat;animation:mr 1.1s 1s cubic-bezier(.6,0,.2,1) both}.cl mark+mark{animation-delay:2.1s;animation-duration:.5s}@keyframes mr{from{background-size:0 88%}}
+#dk{margin-top:28px}.dg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);margin-top:26px;align-items:start}#dc{background:var(--card);padding:clamp(26px,4vw,64px);border-radius:3px;box-shadow:0 2px 0 var(--line),0 24px 60px #2a223614}#dc h3{text-align:center;margin-bottom:30px}#dc button{display:grid;grid-template-columns:46px 1fr;width:100%;font:inherit;font-size:clamp(18px,1.5vw,23px);line-height:1.6;color:inherit;text-align:left;background:none;border:0;padding:10px 0;margin-bottom:12px;cursor:pointer}#dc i{font-style:normal;color:var(--mute)}#dc mark{color:inherit;padding:3px 5px;margin:0 -2px;border-radius:3px;background:linear-gradient(var(--mark),var(--mark)) 0/0 100% no-repeat,var(--plane);transition:background-size .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}#dc .on mark{background-size:100% 100%,auto}#dc [aria-current=true] mark{box-shadow:inset 0 -3px var(--ink)}#dc div{display:flex;justify-content:space-between;margin-top:46px}#dc s{width:34%;border-top:1px solid var(--mute)}
+#nt{position:sticky;top:110px;display:grid;gap:20px;justify-items:start}.nn{border-top:3px solid var(--ink);padding-top:20px;animation:nn .45s both}@keyframes nn{from{opacity:0;transform:translateY(12px)}}.nn b{display:block;color:var(--mute);font-weight:400;font-size:17px}.nn p{font-size:clamp(21px,1.7vw,28px);line-height:1.3;margin:6px 0 24px;font-weight:600;letter-spacing:-.02em}
+.tz{background:var(--plane)}.tz .duo{margin-top:clamp(26px,3vw,46px);align-items:start}
+.yk{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(32px,6vw,100px);align-items:center}.yk img{width:100%;height:clamp(380px,40vw,640px);object-fit:cover}#steps{margin-top:30px;display:grid;gap:24px}
+#works{grid-template-columns:1.5fr 1fr;margin-top:clamp(26px,3vw,48px)}#works img{height:clamp(300px,34vw,560px)}#works figcaption b{font-size:clamp(20px,1.7vw,28px);letter-spacing:-.02em}
+.fm{background:var(--card);padding:clamp(22px,3vw,46px)}.foot{background:var(--dark);color:#fff}
+@media(prefers-reduced-motion:reduce){.cl mark,.hq picture,.nn{animation:none}}
+@media(max-width:1000px){.dg,.yk{grid-template-columns:minmax(0,1fr)}#nt{position:static}}
+@media(max-width:760px){
+.hero{min-height:calc(100svh - 60px);align-items:end}.hq{inset:0 0 262px}.hq img{object-position:46% 40%}.cl{left:20px;right:20px;width:auto;bottom:226px;padding:13px 16px;font-size:17px;line-height:1.45}.hero .in{padding-block:0 98px}h1,.hero h1{font-size:clamp(34px,10.300vw,48px);max-width:none}.hero .lead{display:none}.hero .go{display:none}
+#dc{margin-inline:-20px;padding:28px 20px 34px;border-radius:0;box-shadow:none}#dc button{grid-template-columns:38px 1fr}.yk img{width:calc(100% + 40px);max-width:none;margin-inline:-20px;height:68vw}#works img{height:62vw}.fm{margin-inline:-20px;padding:34px 20px 44px;border-radius:0}.ask{padding-bottom:0}
+}
+@font-face{font-family:"Fira Sans";font-weight:600;font-style:normal;font-display:swap;src:url(shryft/fira6.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans";font-weight:400;font-style:normal;font-display:swap;src:url(shryft/fira4.woff2) format("woff2")}
+@font-face{font-family:"Fira Sans z";src:local("Arial"),local("Liberation Sans"),local("Roboto");size-adjust:91.7%;ascent-override:101.9%;descent-override:28.9%;line-gap-override:0%}
+</style>
+<meta name="description" content="Прочитаємо договір перед підписом і покажемо ризики простими словами. Оренда, підряд, робота, поставка. Ціна залежить від кількості сторінок, рахуйте на сайті."><meta name="theme-color" content="#f6f4f8"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:site_name" content="Дрібний шрифт"><meta property="og:title" content="Перевірка договорів у Львові: ціна й строк | Дрібний шрифт"><meta property="og:description" content="Прочитаємо договір перед підписом і покажемо ризики простими словами. Оренда, підряд, робота, поставка. Ціна залежить від кількості сторінок, рахуйте на сайті."><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"LegalService","name":"Дрібний шрифт","description":"Прочитаємо договір перед підписом і покажемо ризики простими словами. Оренда, підряд, робота, поставка. Ціна залежить від кількості сторінок, рахуйте на сайті.","telephone":"+380670000000","address":{"@type":"PostalAddress","streetAddress":"вул. Зразкова, 17","addressLocality":"Львів","addressRegion":"Львівська область","addressCountry":"UA"},"areaServed":"Львівська область","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"}],"url":"https://mrfrocor.github.io/Test-base/pravo-2/","image":"https://mrfrocor.github.io/Test-base/pravo-2/foto/poshyryty.jpg"}</script><meta property="og:url" content="https://mrfrocor.github.io/Test-base/pravo-2/"><meta property="og:image" content="https://mrfrocor.github.io/Test-base/pravo-2/foto/poshyryty.jpg"><link rel="canonical" href="https://mrfrocor.github.io/Test-base/pravo-2/"></head>
+<body>
+<a class="skip" href="#dohovir">До змісту</a>
+<header class="top"><div class="in"><a class="logo" href="#top" data-t="name">Дрібний шрифт</a>
+<nav aria-label="Розділи"><a href="#dohovir">Приклад</a><a href="#tsina">Ціна</a><a href="#yak">Як працюємо</a><a href="#pytannia">Питання</a></nav>
+<a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><a class="btn" href="#zaiavka" data-t="cta">Надіслати договір</a></div></header>
+<main id="top">
+<section class="hero" id="hero"><div class="hq"><picture><source media="(max-width:760px)" id="hero-s" srcset="foto/pidpys-tel-820.webp 820w, foto/pidpys-tel.webp 1100w" sizes="(min-resolution:2.5dppx) 62vw, 100vw"><img data-p="hero" id="hero-i" data-s="100vw" alt="Рука з ручкою над договором" fetchpriority="high" src="foto/pidpys.webp" width="2000" height="1600" srcset="foto/pidpys-1100.webp 1100w, foto/pidpys.webp 2000w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, 100vw" style="background:url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUABAAPu1iqU2ppaOiMAgBMB2JZACdMoACPG07RHwP/w0sKAAA/tAj/T/SnqGSTMGIB2XGoQpds3x8fl9spUqyEGe4Z6lQP7XoBOPxUrxXB9ysuAAUmfbA4di5LwYwfg6Rk9nNlalUau5+3nWkaVr8FTxgAA==) 50%/cover" decoding="async"></picture></div><p class="cl" id="cl" aria-hidden="true">Орендодавець може <mark>змінити ціну в&nbsp;будь-який час</mark>, повідомивши орендаря <mark>після</mark> такої зміни.</p><div class="in"><h1 data-t="title">Прочитаємо договір до&nbsp;підпису</h1><p class="lead" data-t="lead">Покажемо, де&nbsp;ви ризикуєте, і&nbsp;напишемо, що&nbsp;просити змінити.</p><div class="go"><a class="btn" href="#dohovir" data-t="heroBtn">Знайти ризики в&nbsp;прикладі</a></div></div></section>
+<section class="band" id="dohovir" data-nofab=""><div class="in"><div class="hd"><h2 data-t="docTitle">Знайдіть, де&nbsp;тут пастка</h2><p class="lead" data-t="docLead">Торкніться виділених слів. Так виглядає наша перевірка.</p></div><div class="chips" id="dk" role="group" aria-label="Вид договору"><button type="button" data-d="0" aria-pressed="true">Оренда</button><button type="button" data-d="1" aria-pressed="false">Ремонт</button><button type="button" data-d="2" aria-pressed="false">Робота</button><button type="button" data-d="3" aria-pressed="false">Поставка</button></div><div class="dg"><div id="dc"><h3>Договір оренди приміщення</h3><button type="button" data-r="0" class="on" aria-current="true"><i>2.3</i><span>Орендодавець може <mark>змінити розмір оплати в&nbsp;будь-який час</mark>.</span></button><button type="button" data-r="1" aria-current="false"><i>4.1</i><span>Орендар виконує <mark>будь-який ремонт</mark> за&nbsp;власний рахунок.</span></button><button type="button" data-r="2" aria-current="false"><i>7.2</i><span>Гарантійний внесок <mark>не повертається у&nbsp;разі дострокового виїзду</mark>.</span></button><div aria-hidden="true"><s></s><s></s></div></div><div id="nt" aria-live="polite"><div class="nn"><b>Чому це ризик</b><p>Сьогодні платите 20&nbsp;000, через місяць попросять 30&nbsp;000, і&nbsp;це буде за&nbsp;договором.</p><b>Що просити</b><p>Зміна ціни раз на&nbsp;рік, за&nbsp;згодою обох сторін.</p></div><p class="m">Лишилося знайти: 2</p><button class="btn" type="button">Перевірити мій договір</button></div></div></div></section>
+<section class="band tz" id="tsina" data-nofab=""><div class="in"><h2 data-t="priceTitle">Порахуйте перевірку</h2><div class="duo"><div class="cp"><div class="q"><span>Який договір</span><div class="chips" id="ty" role="group" aria-label="Який договір"><button type="button" data-ty="0" aria-pressed="true">Оренда</button><button type="button" data-ty="1" aria-pressed="false">Ремонт</button><button type="button" data-ty="2" aria-pressed="false">Робота</button><button type="button" data-ty="3" aria-pressed="false">Поставка</button><button type="button" data-ty="4" aria-pressed="false">Купівля житла</button></div></div><label class="rg"><span><span>Сторінок</span><b id="pg-v">6</b></span><input type="range" id="pg" min="1" max="40" value="6" step="1" aria-valuetext="6" style="--v: 12.82051282051282%;"></label><div class="q"><p id="ex-l" data-t="extraTitle">Додати</p><div class="chips" id="ex" role="group" aria-labelledby="ex-l"><button type="button" data-x="0" aria-pressed="false">Текст правок для другої сторони</button><button type="button" data-x="1" aria-pressed="false">Дзвінок із&nbsp;другою стороною</button><button type="button" data-x="2" aria-pressed="false">Терміново, за&nbsp;4 години</button></div></div></div><div class="cp"><p class="sm"><b class="fig" id="c-p">1&nbsp;620&nbsp;грн</b></p><dl class="dt" id="c-f"><div><dt>Перевірка</dt><dd>1&nbsp;620&nbsp;грн</dd></div><div><dt>Готово</dt><dd>до&nbsp;кінця наступного робочого дня</dd></div></dl><button class="btn" type="button" id="c-go" data-t="priceBtn">Надіслати договір</button><p class="m" data-t="priceNote">Ціна остаточна після того, як&nbsp;побачимо документ. Якщо договір безпечний, так і&nbsp;скажемо.</p></div></div></div></section>
+<section class="band" id="yak"><div class="in yk"><div><h2 data-t="stepsTitle">Три повідомлення замість трьох візитів</h2><ol id="steps"><li><h3>Ви&nbsp;надсилаєте файл або фото</h3><p>Імена й&nbsp;суми можна закрити.</p></li><li><h3>Ми&nbsp;підтверджуємо ціну</h3><p>Починаємо лише після вашої згоди.</p></li><li><h3>Ви&nbsp;отримуєте договір із&nbsp;помітками</h3><p>Простими словами і&nbsp;з готовими формулюваннями.</p></li></ol></div><img data-p="table" data-s="(max-width:760px) 100vw, 55vw" alt="Двоє людей розбирають документи за столом" src="foto/stil.webp" width="1700" height="1133" srcset="foto/stil-900.webp 900w, foto/stil.webp 1700w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 62vw, (max-width:760px) 100vw, 55vw" style="background:url(data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoUAA0APu1iqU2ppaQiMAgBMB2JYwAAN0nRy9kc3ujdAAD5TZOOlcNh45bxtNwR9xyhy6YPtEvhi/lDC6XN0vvppNJXGq9ZCpF8KW7moenRrAWJ5wfufwivtPNWSTRpaUI2Mv+5CONAAA==) 50%/cover" loading="lazy" decoding="async"></div></section>
+<section id="roboty"><div class="in"><h2 data-t="worksTitle">Приходять із&nbsp;такими питаннями</h2><div id="works"><figure><img src="foto/ruchka.webp" alt="«Підписати треба сьогодні»" width="1500" height="1002" srcset="foto/ruchka-860.webp 860w, foto/ruchka.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 51vw, (max-width:760px) 82vw, 40vw" style="background:url(data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAwBACdASoUAA0APu1iqU2ppaQiMAgBMB2JaACdMoMulCyNWmF6FBIHcrAA/uGi/8/0TtNGbwG3E96NvZ3wcNmhGP7I7WW7p5gYnADPwVq+ZCM2zf0kMe/ShDBN/tTfzLmDMug74yp/Yg8i1wDry0N7OmIAAA==) 50%/cover" loading="lazy" decoding="async"><figcaption><b>«Підписати треба сьогодні»</b><span>Читаємо за&nbsp;4 години й&nbsp;дзвонимо</span></figcaption></figure><figure><img src="foto/dvi.webp" alt="«Друга сторона не хоче змін»" width="1500" height="1000" srcset="foto/dvi-860.webp 860w, foto/dvi.webp 1500w" sizes="(max-width:760px) and (min-resolution:2.5dppx) 51vw, (max-width:760px) 82vw, 40vw" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7CB5JujcB1gUmAAA/mEh48VqSD9LJpzOwejjJMndFHF8h1qmEV7dOHXP01YWylu6jTCXc6E05/IP4D8AAAA=) 50%/cover" loading="lazy" decoding="async"><figcaption><b>«Друга сторона не&nbsp;хоче змін»</b><span>Пишемо правки, з&nbsp;якими легше погодитися</span></figcaption></figure></div><p class="m" data-demo="">У&nbsp;зразку стоять фото з&nbsp;Unsplash. На&nbsp;вашому сайті тут будуть ваші приклади.</p></div></section>
+<section class="band ask"><div class="in"><div id="pytannia"><h2 data-t="faqTitle">Перш ніж надіслати документ</h2><div class="faq" id="faq"><details name="faq"><summary><h3>Чи&nbsp;побачить хтось мій договір?</h3><i aria-hidden="true"></i></summary><p>Лише юрист, який його читає. За&nbsp;вашим проханням файл видалимо після роботи.</p></details><details name="faq"><summary><h3>А&nbsp;якщо я&nbsp;вже підписав?</h3><i aria-hidden="true"></i></summary><p>Надсилайте. Скажемо, що&nbsp;ще можна змінити і&nbsp;як про це&nbsp;домовитися.</p></details><details name="faq"><summary><h3>Ви&nbsp;даєте гарантію?</h3><i aria-hidden="true"></i></summary><p>Ми&nbsp;відповідаємо за&nbsp;перевірку. Поведінку другої сторони ніхто гарантувати не&nbsp;може.</p></details><details name="faq"><summary><h3>Чи&nbsp;можна приїхати особисто?</h3><i aria-hidden="true"></i></summary><p>Так, за&nbsp;записом. Година розмови коштує 1&nbsp;000&nbsp;грн.</p></details></div><img class="fill" data-p="ask" data-s="(max-width:760px) 1px, 46vw" alt="" src="foto/dvi.webp" width="1500" height="1000" srcset="foto/dvi-860.webp 860w, foto/dvi.webp 1500w" sizes="(max-width:760px) 1px, 46vw" style="background:url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAA0APu1iqU2ppaOiMAgBMB2JYwCw7CB5JujcB1gUmAAA/mEh48VqSD9LJpzOwejjJMndFHF8h1qmEV7dOHXP01YWylu6jTCXc6E05/IP4D8AAAA=) 50%/cover" loading="lazy" decoding="async"></div><div class="fm" id="zaiavka"><h2 data-t="formTitle">Який у&nbsp;вас договір?</h2><p class="lead" data-t="formLead">Залиште номер, напишемо, куди надіслати файл.</p><form id="form" novalidate="">
+<div class="sum" id="sum" hidden=""><span id="sum-t"></span><button type="button" id="sum-x" aria-label="Прибрати вибране"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l12 12M14 2L2 14"></path></svg></button></div>
+<div class="two"><label class="f">Ваше ім'я<input type="text" id="f-name" name="name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next"></label>
+<label class="f">Телефон<input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="067 123 45 67" aria-describedby="f-err" required=""></label></div>
+<div class="err" id="f-err" role="alert"></div>
+<label class="f" id="f-pick"><span data-t="formPick">Договір про</span><select id="f-service" name="service"><option>Оренда</option><option>Ремонт</option><option>Робота</option><option>Поставка</option><option>Купівля житла</option><option>Інше</option></select></label>
+<fieldset><legend>Як з вами зв'язатися</legend><div class="chips" id="via"><label><input type="radio" name="via" id="via-0" value="Дзвінок" checked="">Дзвінок</label><label><input type="radio" name="via" id="via-1" value="Viber">Viber</label><label><input type="radio" name="via" id="via-2" value="Telegram">Telegram</label></div></fieldset>
+<fieldset id="f-when"><legend>Коли зручно говорити</legend><div class="chips" id="times"><label><input type="radio" name="time" id="time-0" value="Зранку" checked="">Зранку</label><label><input type="radio" name="time" id="time-1" value="Удень">Удень</label><label><input type="radio" name="time" id="time-2" value="Увечері">Увечері</label></div></fieldset>
+<label class="hp" aria-hidden="true">Компанія<input type="text" id="f-company" name="company" tabindex="-1" autocomplete="off"></label>
+<button class="btn" type="submit" id="f-send" data-t="cta">Надіслати договір</button>
+<small>Номер потрібен лише для цієї заявки. <button type="button" id="pryv-o">Як ми використовуємо дані</button></small>
+</form>
+<div class="done" id="done" tabindex="-1" hidden=""><h3 id="done-h">Дякуємо!</h3><p data-t="formDone">Юрист напише протягом робочої години.</p><small id="done-demo"></small><button class="btn" type="button" id="again">Залишити ще одну заявку</button></div></div></div></section>
+</main>
+<footer class="foot"><div class="in"><span class="logo" data-t="name">Дрібний шрифт</span><a class="tel" data-tel="" href="tel:+380670000000">067&nbsp;000&nbsp;00&nbsp;00</a><span data-t="hours">пн–пт 9:00–19:00</span><span data-t="address">Львів, вул. Зразкова, 17</span><span class="links" id="links"></span><p id="note">Зразок сайту. Назва, телефон, ціни й&nbsp;строки умовні, фото з&nbsp;Unsplash.</p></div></footer>
+<dialog id="pryv" aria-labelledby="pryv-h"><h2 id="pryv-h" style="font-size:26px">Як ми використовуємо ваші дані</h2><div id="pryv-t"><p>Через форму ми&nbsp;отримуємо лише те, що&nbsp;ви вписали: ім'я, телефон і&nbsp;вибране на&nbsp;сайті.</p><p>Дані потрібні, щоб передзвонити вам і&nbsp;домовитися про роботу. Ми&nbsp;не продаємо їх&nbsp;і не&nbsp;надсилаємо рекламних розсилок.</p><p>Щоб дізнатися, що&nbsp;ми зберігаємо, або видалити ці&nbsp;дані, подзвоніть нам: 067&nbsp;000 00 00.</p></div><button class="btn" type="button" id="pryv-x">Зрозуміло</button></dialog>
+<div class="fab" id="fab"><a class="fc" href="#tsina"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="17" height="21" rx="2.5"></rect><path d="M8.5 7h9v3.5h-9zM9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01"></path></svg><span>Скільки коштує</span></a><a class="ft" data-telh="" aria-label="Подзвонити" href="tel:+380670000000"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7.6 3H4.4A1.4 1.4 0 0 0 3 4.500C3.6 13.3 10.7 20.4 19.5 21a1.4 1.4 0 0 0 1.5-1.400v-3.200a1.4 1.4 0 0 0-1.1-1.400l-3.2-.7a1.4 1.4 0 0 0-1.3.4l-1.3 1.400a13 13 0 0 1-5.2-5.200l1.4-1.300a1.4 1.4 0 0 0 .4-1.300L9 4.100A1.4 1.4 0 0 0 7.6 3z"></path></svg></a></div>
+<script>
+{
+const C=CONFIG,$=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nb=s=>String(s).replace(/ × (?=\d)/g,'\u00a0×\u00a0').replace(/(^|[\s(])([а-яіїєґА-ЯІЇЄҐ]{1,2}) (?=\S)/g,'$1$2\u00a0').replace(/(\d) (?=\d{3}(\D|$)|грн|м²|см|м(?=[\s,.]|$))/g,'$1\u00a0');
+const uah=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g,'\u00a0')+'\u00a0грн';
+const num=(n,k=1)=>n.toFixed(k).replace(/\.0+$/,'').replace('.',',');
+const pl=(n,...f)=>n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=matchMedia('(max-width:760px)');
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease='cubic-bezier(.2,.7,.2,1)';
+/* вміст міняється, лише якщо відрізняється від готового в HTML */
+const put=(e,h)=>{if(!e)return;const t=document.createElement(e.nodeName);t.innerHTML=h;if(t.innerHTML!==e.innerHTML)e.innerHTML=h};
+const text=(e,t)=>{if(e&&e.textContent!==t)e.textContent=t};
+/* фото: розміри, менша копія для телефону і розмите мініфото беруться зі списку FOTO */
+const dense=s=>s.replace(/^(?:\(max-width:(\d+)px\) )?(\d+)vw/,(m,w,v)=>`(max-width:${Math.min(w||760,760)}px) and (min-resolution:2.5dppx) ${Math.round(v*.62)}vw, ${m}`);
+const attrs=(src,sizes='100vw')=>{const f=FOTO[src];return f?` width="${f[0]}" height="${f[1]}"${f[2]?` srcset="${src.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${src} ${f[0]}w" sizes="${dense(sizes)}"`:''} style="background:url(data:image/webp;base64,${f[3]}) 50%/cover"`:''};
+const pic=(src,alt='',sizes,cls='')=>`<img src="${esc(src)}" alt="${esc(alt)}"${cls&&` class="${cls}"`}${attrs(src,sizes)} loading="lazy" decoding="async">`;
+/* <img data-p="назва фото з CONFIG.photos"> */
+all('img[data-p]').forEach(e=>{const src=C.photos[e.dataset.p],t=document.createElement('div');t.innerHTML=pic(src,e.alt,e.dataset.s);for(const a of t.firstChild.attributes)if(!(a.name==='loading'&&e.hasAttribute('fetchpriority'))&&e.getAttribute(a.name)!==a.value)e.setAttribute(a.name,a.value)});
+/* опис для Google і месенджерів */
+if(!PREVIEW){
+  const G=C.google,H=document.head,B=G.business,abs=p=>G.url.replace(/\/?$/,'/')+p;
+  const tag=(sel,make,attr,val)=>{let e=H.querySelector(sel);if(!val){e?.remove();return}if(!e){e=document.createElement(make[0]);e.setAttribute(make[1],make[2]);H.append(e)}if(e.getAttribute(attr)!==val)e.setAttribute(attr,val)};
+  const meta=(k,n,v)=>tag(`meta[${k}="${n}"]`,['meta',k,n],'content',v);
+  document.title=G.title;meta('name','description',G.description);meta('name','theme-color',C.colors.page);
+  meta('property','og:type','website');meta('property','og:locale','uk_UA');meta('property','og:site_name',C.name);
+  meta('property','og:title',G.title);meta('property','og:description',G.description);
+  meta('property','og:url',G.url);meta('property','og:image',G.url&&abs('foto/poshyryty.jpg'));meta('name','twitter:card','summary_large_image');
+  tag('link[rel=canonical]',['link','rel','canonical'],'href',G.url);
+  const ld={'@context':'https://schema.org','@type':G.type||'HomeAndConstructionBusiness',name:C.name,description:G.description,telephone:'+38'+C.phone.replace(/\D/g,''),
+    address:{'@type':'PostalAddress',...(B.street&&{streetAddress:B.street}),addressLocality:B.city,addressRegion:B.region,addressCountry:'UA'},areaServed:B.region,
+    openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:B.days,opens:B.opens,closes:B.closes}],
+    ...(G.url&&{url:G.url,image:abs('foto/poshyryty.jpg')}),...(Object.values(C.links).some(Boolean)&&{sameAs:Object.values(C.links).filter(u=>/^https/.test(u))})};
+  let j=$('ld');if(!j){j=document.createElement('script');j.type='application/ld+json';j.id='ld';H.append(j)}
+  const txt=JSON.stringify(ld).replace(/</g,'\\u003c');if(j.textContent!==txt)j.textContent=txt;
+}
+/* тексти, телефон, посилання */
+all('[data-t]').forEach(e=>text(e,nb(C[e.dataset.t]??'')));
+const tel='tel:+38'+C.phone.replace(/\D/g,'');
+all('[data-telh]').forEach(e=>{e.href=tel});all('[data-tel]').forEach(e=>{e.href=tel;text(e,e.dataset.tel||C.phone.replace(/ /g,'\u00a0'))});
+put($('links'),Object.entries(C.links).filter(l=>l[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(''));
+if($('note')){text($('note'),C.demo?nb(C.demoNote):'');$('note').hidden=!C.demo}
+all('[data-demo]').forEach(e=>{e.hidden=!C.demo;text(e,nb(C.demoWorks))});
+if($('rev')){if(C.reviews.length)put($('rev'),C.reviews.map(r=>`<blockquote><p>${esc(nb(r.text))}</p><footer>${esc(r.name)}</footer></blockquote>`).join(''));else $('reviews').hidden=true}
+put($('steps'),(C.steps||[]).map(([a,b])=>`<li><h3>${esc(nb(a))}</h3><p>${esc(nb(b))}</p></li>`).join(''));
+put($('faq'),(C.faq||[]).map(([q,a])=>`<details name="faq"><summary><h3>${esc(nb(q))}</h3><i aria-hidden="true"></i></summary><p>${esc(nb(a))}</p></details>`).join(''));
+/* форма */
+const ph=$('f-phone');let picked='';
+put($('f-service'),C.formServices.map(n=>`<option>${esc(n)}</option>`).join(''));
+const radios=(n,a)=>put($(n==='time'?'times':'via'),a.map((t,i)=>`<label><input type="radio" name="${n}" id="${n}-${i}" value="${esc(t)}"${i?'':' checked'}>${esc(t)}</label>`).join(''));
+radios('time',C.formTimes);radios('via',C.formVia);$('f-when').hidden=!C.formTimes.length;
+const setSum=t=>{picked=t;$('sum').hidden=!t;$('f-pick').hidden=!!t;$('sum-t').textContent=t};
+$('sum-x').onclick=()=>setSum('');
+const toForm=(service,t)=>{const s=$('f-service');if(service&&[...s.options].some(o=>o.value===service))s.value=service;setSum(nb(t));if(phone.matches)$('form').scrollIntoView();else{$('zaiavka').scrollIntoView();$('f-name').focus({preventScroll:true})}};
+const norm=v=>{let d=v.replace(/\D/g,'');if(d.length===12&&d.startsWith('380'))d=d.slice(2);if(d.length===9&&d[0]!=='0')d='0'+d;return/^0[3-9]\d{8}$/.test(d)?d:''};
+const say=t=>{$('f-err').textContent=t;ph.setAttribute('aria-invalid',t?'true':'false')};
+ph.addEventListener('blur',()=>{const d=norm(ph.value);if(d){ph.value=d.replace(/(\d{3})(\d{3})(\d\d)(\d\d)/,'$1 $2 $3 $4');say('')}});
+ph.addEventListener('input',()=>{if($('f-err').textContent&&norm(ph.value))say('')});
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();const d=norm(ph.value);
+  if(!d){say('Перевірте номер: потрібно 10 цифр, наприклад 067 123 45 67.');ph.focus();return}
+  if($('f-company').value)return;   // приховане поле заповнюють лише боти
+  say('');const name=$('f-name').value.trim();
+  if(C.endpoint){
+    const lead={name,phone:'+38'+d,service:$('f-service').value,via:document.querySelector('[name=via]:checked')?.value,time:document.querySelector('[name=time]:checked')?.value,calc:[picked,C.extra?.()].filter(Boolean).join('. '),site:C.name};
+    const go=$('f-send');go.disabled=true;go.textContent='Надсилаємо…';const back=()=>{go.disabled=false;go.textContent=C.cta};
+    try{const q=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),signal:AbortSignal.timeout(15000)});if(!q.ok)throw 0}
+    catch{say(`Не вдалося надіслати. Подзвоніть нам: ${C.phone}`);back();return}
+    back();
+  }
+  $('done-h').textContent=!C.endpoint&&C.offTitle||(name?`${name}, дякуємо!`:'Дякуємо!');
+  $('done-demo').textContent=C.endpoint?'':C.offNote??'Це зразок сайту, тому заявка нікуди не надіслана.';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true});
+});
+$('again').onclick=()=>{$('done').hidden=true;$('form').hidden=false;ph.value='';setSum('');$('f-name').focus()};
+put($('pryv-t'),C.privacy.map(t=>`<p>${esc(nb(t.replace('{phone}',C.phone)))}</p>`).join(''));
+const pv=$('pryv');$('pryv-o').onclick=()=>pv.showModal();$('pryv-x').onclick=()=>pv.close();
+/* телефон: кнопки справа внизу ховаються біля форми і там, де вони вже не потрібні */
+{const fab=$('fab'),seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));fab.classList.toggle('off',seen.size>0)},{rootMargin:'-12% 0px -12%'});io.observe($('form').parentElement);all('[data-nofab]').forEach(e=>io.observe(e))}
+/* сума, що дораховується на очах */
+const Roll=(e,fmt)=>{let v=0,raf=0;return t=>{cancelAnimationFrame(raf);if(still||!v||document.hidden){v=t;e.textContent=fmt(t);return}const a=v;let t0;const run=n=>{t0??=n;const p=Math.min(1,(n-t0)/420);v=p<1?a+(t-a)*(1-(1-p)**3):t;e.textContent=fmt(p<1?Math.round(v/10)*10:t);if(p<1)raf=requestAnimationFrame(run)};raf=requestAnimationFrame(run)}};
+/* повзунки: тягнути можна з будь-якого місця смуги, гортання сторінки не чіпаємо */
+const track=r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%');
+const range=r=>{let p=null;const T=30;track(r);r.addEventListener('input',()=>track(r));
+  const set=x=>{const b=r.getBoundingClientRect(),k=clamp((x-b.left-T/2)/(b.width-T),0,1),was=r.value;r.value=+r.min+k*(r.max-r.min);if(r.value!==was)r.dispatchEvent(new Event('input',{bubbles:true}))};
+  r.addEventListener('pointerdown',e=>{p=e.pointerType==='touch'?{x:e.clientX,y:e.clientY,on:false,v:r.value}:null});
+  r.addEventListener('pointermove',e=>{if(!p)return;const dx=Math.abs(e.clientX-p.x);if(!p.on&&dx>5&&dx>Math.abs(e.clientY-p.y))p.on=true;if(p.on)set(e.clientX)});
+  r.addEventListener('pointerup',e=>{if(p&&!p.on&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<8)set(e.clientX);p=null});
+  r.addEventListener('pointercancel',()=>{if(p&&!p.on&&r.value!==p.v){r.value=p.v;r.dispatchEvent(new Event('input',{bubbles:true}))}p=null})};
+/* вибір одного з кількох: кнопки з data-<key> */
+const pick=(box,key,fn)=>box.addEventListener('click',e=>{const b=e.target.closest(`[data-${key}]`);if(!b||!box.contains(b))return;all(`[data-${key}]`,box).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset[key],b)});
+/* запис на день і час: Book({who:[...], hours:[9,19], step:60, closed:[0]}) */
+const DAYS=['нд','пн','вт','ср','чт','пт','сб'],MON=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+const Book=(dBox,tBox,o,on)=>{const now=new Date(),days=[];for(let i=0;days.length<o.days;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(o.closed.includes(d.getDay()))continue;if(!i&&now.getHours()+2>=o.hours[1])continue;days.push(d)}
+  let di=0,time='';const slots=()=>{const a=[];for(let m=o.hours[0]*60;m<=o.hours[1]*60-o.step;m+=o.step){if(days[di].toDateString()===now.toDateString()&&m<(now.getHours()+1)*60)continue;a.push(String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}return a};
+  const out=()=>on(time?`${DAYS[days[di].getDay()]}, ${days[di].getDate()} ${MON[days[di].getMonth()]}, ${time}`:'');
+  const times=()=>{const s=slots();if(!s.includes(time))time='';tBox.innerHTML=s.map(t=>`<button type="button" data-time="${t}" aria-pressed="${t===time}">${t}</button>`).join('');out()};
+  dBox.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" aria-pressed="${!i}"><small>${DAYS[d.getDay()]}</small><b>${d.getDate()}</b><span>${MON[d.getMonth()].slice(0,3)}</span></button>`).join('');
+  pick(dBox,'day',i=>{di=+i;times()});pick(tBox,'time',t=>{time=t;out()});times();return{set(d,t){di=d;time=t;all('[data-day]',dBox).forEach((x,i)=>x.setAttribute('aria-pressed',i===d));times()}}};
+/* решту фото вантажимо наперед, щойно відкрився перший екран */
+addEventListener('load',()=>{if(navigator.connection?.saveData)return;const q=all('img[loading=lazy]').filter(i=>i.offsetParent);
+  const next=()=>{const i=q.shift();if(!i)return;let t=0;const go=()=>{if(t){clearTimeout(t);t=0;next()}};t=setTimeout(go,8000);i.addEventListener('load',go,{once:true});i.addEventListener('error',go,{once:true});i.loading='eager';if(i.complete&&i.naturalWidth)go()};
+  next();next();next()});
+/* рух під час гортання. Якщо в телефоні вимкнено анімації, усе видно одразу */
+const when=(e,f,k=.45)=>{if(still||!e)return;new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){o.disconnect();f()}},{threshold:k}).observe(e)};
+const appear=L=>{if(still)return;
+  const end=(e,kind)=>{e.classList.remove('rv','go',kind);if(kind==='words')e.textContent=e.dataset.w};
+  /* чекають на свою чергу; перевіряємо положення самі, бо після переходу за посиланням спостерігач пропускає закриті блоки */
+  let wait=[],q=false;const look=()=>{q=false;const H=innerHeight*.91;wait=wait.filter(e=>{if(e.getBoundingClientRect().top>H)return true;e.classList.add('go');setTimeout(end,2600,e,e.dataset.rv);return false});if(!wait.length)removeEventListener('scroll',ask)},ask=()=>{if(!q){q=true;requestAnimationFrame(look)}};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+  for(const [sel,kind,n=1] of L)all(sel).forEach((e,i)=>{if(!e.offsetParent||e.getBoundingClientRect().top<innerHeight)return;
+    if(kind==='words'){e.dataset.w=e.textContent;e.innerHTML=e.textContent.split(' ').map((w,j)=>`<span class="w" style="--i:${j}">${esc(w)}</span>`).join(' ')}
+    e.dataset.rv=kind;e.classList.add('rv',kind);e.style.setProperty('--d',i%n*.12+'s');wait.push(e)})};
+/* поступ гортання через блок, 0..1 */
+const through=(e,f)=>{if(still||!e)return f(1);let on=false,q=false;const run=()=>{q=false;const b=e.getBoundingClientRect();f(clamp((innerHeight-b.top)/(innerHeight+b.height),0,1))};
+  new IntersectionObserver(es=>{on=es.at(-1).isIntersecting;if(on)run()}).observe(e);addEventListener('scroll',()=>{if(on&&!q){q=true;requestAnimationFrame(run)}},{passive:true})};
+/* менше фото для телефона на першому екрані */
+if($('hero-s')){const s=$('hero-s'),f=FOTO[C.photos.heroPhone];s.srcset=`${C.photos.heroPhone.replace('.webp','-'+f[2]+'.webp')} ${f[2]}w, ${C.photos.heroPhone} ${f[0]}w`;s.sizes='(min-resolution:2.5dppx) 62vw, 100vw'}
+const cap=w=>`<figcaption><b>${esc(nb(w.name))}</b><span>${esc(nb(w.info))}</span>${w.price?`<em>${esc(nb(w.price))}</em>`:''}</figcaption>`;
+if($('works'))put($('works'),C.works.map(w=>`<figure>${pic(w.photo,w.name,'(max-width:760px) 82vw, 40vw')}${cap(w)}</figure>`).join(''));
+/* повзунок із підписом і ряд кнопок вибору */
+const slide=(id,fmt,fn)=>{const r=$(id),o=()=>{const t=nb(fmt(+r.value));text($(id+'-v'),t);r.setAttribute('aria-valuetext',t)};range(r);o();r.addEventListener('input',()=>{o();fn?.(+r.value)});return{get v(){return+r.value},set(v,a,b,s){if(a!=null){if(s)r.step=s;r.min=a;r.max=b}r.value=v;track(r);o()}}};
+const chips=(id,key,L,on,fn)=>{const S={i:on};put($(id),L.map((t,i)=>`<button type="button" data-${key}="${i}" aria-pressed="${i===on}">${esc(nb(t))}</button>`).join(''));pick($(id),key,i=>{S.i=+i;fn?.(+i)});S.set=i=>{S.i=i;all(`[data-${key}]`,$(id)).forEach((x,j)=>x.setAttribute('aria-pressed',i===j))};return S};
+const rnd=(n,k=100)=>Math.round(n/k)*k;
+const facts=(id,L)=>put($(id),L.map(([a,b])=>`<div><dt>${esc(nb(a))}</dt><dd>${esc(nb(b))}</dd></div>`).join(''));
+const fresh=(...e)=>{if(!still)for(const x of e)x.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:380,easing:ease})};
+/* список із кнопками менше/більше: L=[[назва, підпис, кількість]] */
+const steps=(id,L,fn,max=60)=>{const n=L.map(x=>x[2]),b=$(id);put(b,L.map((x,i)=>`<li><span>${esc(nb(x[0]))}${x[1]?`<small>${esc(nb(x[1]))}</small>`:''}</span><button type="button" data-si="${i}" data-sd="-1" aria-label="Менше: ${esc(x[0])}">−</button><output>${n[i]}</output><button type="button" data-si="${i}" data-sd="1" aria-label="Більше: ${esc(x[0])}">+</button></li>`).join(''));b.addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;const i=+q.dataset.si;n[i]=clamp(n[i]+ +q.dataset.sd,0,max);text(all('output',b)[i],String(n[i]));fn()});return n};
+/* сітка місяця: cell(дата) повертає {a:атрибути,c:клас,t:підпис} */
+const month=(y,m,cell)=>{const n=new Date(y,m+1,0).getDate(),s=(new Date(y,m,1).getDay()+6)%7;let o=['пн','вт','ср','чт','пт','сб','нд'].map(d=>`<span class="wd">${d}</span>`).join('')+'<span></span>'.repeat(s);for(let d=1;d<=n;d++){const x=cell(new Date(y,m,d));o+=`<button type="button" class="${x.c||''}" ${x.a||''}>${d}${x.t?`<small>${x.t}</small>`:''}</button>`}return o};
+const MNAME=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'],isoD=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+/* маркер на першому екрані */
+const mk=(t,tag,cl='')=>esc(nb(t)).replace(/\[(.+?)\]/g,`<${tag}${cl}>$1</${tag.split(' ')[0]}>`);put($('cl'),mk(C.heroClause,'mark'));
+/* договір, у якому шукають ризики */
+let di=0,seen=[],cur=-1;const D=()=>C.docs[di],doc=()=>{seen=D().rows.map(()=>false);cur=-1;put($('dc'),`<h3>${esc(D().head)}</h3>`+D().rows.map((r,i)=>`<button type="button" data-r="${i}"><i>${esc(r[0])}</i><span>${mk(r[1],'mark')}</span></button>`).join('')+'<div aria-hidden="true"><s></s><s></s></div>');all('button',$('dk')).forEach((b,i)=>b.setAttribute('aria-pressed',i===di))},
+note=i=>{cur=i;seen[i]=true;all('button',$('dc')).forEach((b,k)=>{b.classList.toggle('on',seen[k]);b.setAttribute('aria-current',k===i)});const r=D().rows[i],n=seen.filter(x=>!x).length;put($('nt'),`<div class="nn"><b>${esc(C.noteLabel)}</b><p>${esc(nb(r[2]))}</p><b>${esc(C.askLabel)}</b><p>${esc(nb(r[3]))}</p></div><p class="m">${esc(nb(n?C.noteLeft.replace('{n}',n):C.noteDone))}</p><button class="btn" type="button">${esc(C.noteBtn)}</button>`)};
+put($('dk'),C.docs.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${!i}">${esc(d.name)}</button>`).join(''));doc();note(0);
+$('dk').addEventListener('click',e=>{const q=e.target.closest('button');if(q){di=+q.dataset.d;doc();note(0)}});$('dc').addEventListener('click',e=>{const q=e.target.closest('button');if(q)note(+q.dataset.r)});$('nt').addEventListener('click',e=>{if(e.target.closest('button'))toForm(D().name,`Договір: ${D().name.toLowerCase()}`)});
+/* ціна */
+const on=C.extras.map(()=>false),roll=Roll($('c-p'),n=>uah(n));let line='';put($('ex'),C.extras.map((x,i)=>`<button type="button" data-x="${i}" aria-pressed="false">${esc(nb(x[0]))}</button>`).join(''));
+const calc=()=>{if(!Pg)return;const t=C.types[Ty.i],p=Pg.v,L=C.extras.filter((_,i)=>on[i]),s=t[1]+Math.max(0,p-C.included)*t[2]+L.reduce((a,x)=>a+x[1],0);roll(s);facts('c-f',[['Перевірка',uah(s-L.reduce((a,x)=>a+x[1],0))],['Готово',on[2]?C.termFast:C.term]]);line=`${t[0]}, ${p} ${pl(p,'сторінка','сторінки','сторінок')}${L.length?', '+L.map(x=>x[0].toLowerCase()).join(', '):''}. ${uah(s)}`};
+const Ty=chips('ty','ty',C.types.map(t=>t[0]),0,()=>calc()),Pg=slide('pg',v=>`${v}`,()=>calc());calc();$('ex').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;const i=+q.dataset.x;on[i]=!on[i];q.setAttribute('aria-pressed',on[i]);calc()});$('c-go').onclick=()=>toForm(C.types[Ty.i][0],line);
+appear([['h2','words'],['#dc','rise'],['.yk img','wipe'],['#works figure','up2',2],['.fm','rise']]);
+}
+</script>
+
+
+
+</body></html>
